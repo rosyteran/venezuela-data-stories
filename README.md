@@ -16,14 +16,14 @@ Venezuela cut 3 zeros in 2008, 5 in 2018 and 6 in 2021. One bolívar today equal
 **Key findings**
 
 - Counted in pre-2008 bolívares, a US dollar cost about 43 trillion times more in November 2026 than at the end of 2007.
-- The 2018 cut removed 5 zeros. Prices added back 1.4 of them in two weeks and all 5 in 709 days, by 29 July 2020.
+- The 2018 cut removed 5 zeros. The official devaluation that launched the new currency added back 1.4 of them in two weeks. Measured from the rate on the day of the cut, all 5 were back in 709 days, by 29 July 2020.
 - The 2021 cut removed 6 zeros. 2.3 of them were back by November 2026.
 - 1,000,000 bolívares saved at the end of 2007 were worth $466. In November 2026 they were worth about one billionth of a cent.
-- By March 2021, cash was only 2% of the money supply. People paid in dollars instead: the share of commercial transactions in foreign currency grew from 5% in 2012 to about 66% in 2021.
+- By 2021, cash was only about 2–5% of the money supply, according to press reports and Ecoanalítica. People paid in dollars instead: Ecoanalítica found the share of commercial transactions in foreign currency grew from 5% in 2012 to about 66% in 2021.
 
 ![Zeros the dollar price added back after the 2018 and 2021 cuts](bolivar-14-zeros/charts/03-zeros-comeback.png)
 
-All six charts are in [`bolivar-14-zeros/charts/`](bolivar-14-zeros/charts/). The full research report, with a source for every number, is in [`reports/`](reports/Bol%C3%ADvar%20redenominations%2014%20zeros.md).
+All six charts are in [`bolivar-14-zeros/charts/`](bolivar-14-zeros/charts/). The full research report, with a source for every number, is in [`reports/`](reports/Bol%C3%ADvar%20redenominations%2014%20zeros.md). Every claim was re-checked in a [fact check](reports/Bol%C3%ADvar%20story%20fact%20check.md), which also lists the few figures that could not be verified.
 
 > [!NOTE]
 > The exchange rate is the official rate (FRED series `DEXVZUS`). The street rate was often much higher, so these numbers understate the loss. The comparison with other countries is entered by hand from the research notes.
