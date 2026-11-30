@@ -1,0 +1,33 @@
+# Check every story on each pull request and on main, before it reaches the live site.
+name: Check stories
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  stories:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        story: [bolivar-14-zeros, oil-collapse, wage-vs-basket]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: rosyteran/venezuela-in-data
+          path: vzdata
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Lint the notebook
+        run: uvx --from 'marimo>=0.26' marimo check "${{ matrix.story }}/${{ matrix.story }}.py"
+
+      # The stories read their data from raw.githubusercontent.com, so this run needs the network.
+      - name: Run the notebook and check its charts
+        working-directory: ${{ matrix.story }}
+        run: uv run --project ../vzdata --with 'marimo>=0.26' --with altair python ../scripts/check_story.py "${{ matrix.story }}"
