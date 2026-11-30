@@ -31,14 +31,14 @@ jobs:
       - name: Build the vzdata wheel
         run: |
           uv build --wheel vzdata -o wheel
-          for story in bolivar-14-zeros oil-collapse wage-vs-basket four-inflation-numbers street-dollar worse-than-war oil-customer gold-vault; do
+          for story in bolivar-14-zeros oil-collapse wage-vs-basket four-inflation-numbers street-dollar worse-than-war oil-customer gold-vault emigration; do
             mkdir -p "$story/public"
             cp wheel/vzdata-*.whl "$story/public/"
           done
 
       - name: Export the notebooks to WebAssembly
         run: |
-          for story in bolivar-14-zeros oil-collapse wage-vs-basket four-inflation-numbers street-dollar worse-than-war oil-customer gold-vault; do
+          for story in bolivar-14-zeros oil-collapse wage-vs-basket four-inflation-numbers street-dollar worse-than-war oil-customer gold-vault emigration; do
             uvx --from 'marimo>=0.26' marimo export html-wasm "$story/$story.py" -o "site/$story" --mode run
             # The Spanish version of each story is served at <story>/es/.
             uvx --from 'marimo>=0.26' marimo export html-wasm "$story/$story-es.py" -o "site/$story/es" --mode run

@@ -1,0 +1,54 @@
+year,country,refugees,asylum_seekers,other_in_need_of_protection,total,source_url
+2026,Colombia,1172,18586,2824730,2844488,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Peru,4961,544697,1080600,1630258,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Brazil,151789,36927,608583,797299,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Chile,118,6798,662492,669408,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Ecuador,2995,7660,429795,440450,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,United States of America,30181,377930,0,408111,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Spain,188561,122960,0,311521,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Argentina,361,212,184900,185473,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Mexico,26024,15831,64160,106015,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Dominican Rep.,0,208,99484,99692,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Panama,101,513,57022,57636,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Costa Rica,6942,3640,18913,29495,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Guyana,7,5,28244,28256,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Trinidad and Tobago,1690,20831,3911,26432,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Uruguay,2849,1354,19841,24044,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Aruba,0,0,11470,11470,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Bolivia (Plurinational State of),251,5,11097,11353,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Italy,4598,4596,0,9194,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Germany,3582,4744,0,8326,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Curacao ,0,0,6903,6903,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Canada,3578,2455,0,6033,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Paraguay,3245,823,0,4068,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,France,3157,329,0,3486,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Belgium,400,825,0,1225,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Iceland,1020,173,0,1193,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Guatemala,182,966,0,1148,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Netherlands (Kingdom of the),322,376,0,698,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Suriname,12,470,0,482,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Luxembourg,5,370,0,375,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Australia,95,239,0,334,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Portugal,5,295,0,300,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Austria,216,55,0,271,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Switzerland,139,120,0,259,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Norway,94,146,0,240,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Ireland,147,32,0,179,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Sint Maarten (Dutch part),5,121,0,126,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Finland,59,43,0,102,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,United Kingdom of Great Britain and Northern Ireland,93,5,0,98,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Sweden,49,11,0,60,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Poland,24,33,0,57,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,El Salvador,13,28,0,41,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Malta,5,35,0,40,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Greece,10,20,0,30,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Czechia,22,5,0,27,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Belize,11,6,0,17,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Denmark,5,6,0,11,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Honduras,10,0,0,10,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,India,5,5,0,10,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Liechtenstein,0,9,0,9,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Albania,5,0,0,5,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Croatia,0,5,0,5,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,New Zealand,5,0,0,5,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
+2026,Venezuela (Bolivarian Republic of),0,0,0,0,https://api.unhcr.org/population/v1/population/?coo=VEN&coa_all=true&yearFrom=2025&yearTo=2026&limit=500
