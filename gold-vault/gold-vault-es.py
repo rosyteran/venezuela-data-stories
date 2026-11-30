@@ -32,7 +32,7 @@ def _(events, gold_t, mes_anio, num, pd, tiles, trade):
         (f"{num(_y.max())} t", f"de oro en las reservas del Banco Central a fines de {_peak_year}"),
         (f"{num(_last['tonnes'])} t", f"quedaban en {mes_anio(pd.Timestamp(_last['period']))}, el último mes en que Venezuela lo informó al FMI"),
         (f"{num(_t18, 1)} t", "de oro de Venezuela registradas por las aduanas de los EAU y Turquía en 2018"),
-        ("832", "muertes violentas en la región minera de 2014 a 2022, registradas por una misión de la ONU"),
+        ("832", "muertes violentas en las zonas mineras del estado Bolívar, de 2014 a septiembre de 2022, registradas por una misión de la ONU"),
     ])
     return
 
@@ -336,7 +336,7 @@ def _(events, mo):
         rf"""
     Parte del oro nunca salió del Banco de Inglaterra. En noviembre de 2018, Reuters informó que Venezuela intentaba traer de vuelta 14 toneladas desde Londres, y que el traslado se había estancado ({_l('2018-11-05', 'Reuters vía Investing.com')}). En febrero de 2019, el Reino Unido reconoció al líder opositor Juan Guaidó como presidente interino ({_l('2019-02-04', 'Tribunal Supremo del Reino Unido')}), y dos juntas rivales del Banco Central fueron a los tribunales para saber quién podía darle instrucciones al Banco de Inglaterra.
 
-    En diciembre de 2021, el Tribunal Supremo del Reino Unido resumió lo que estaba en juego: "{_q}" (el Banco de Inglaterra guarda reservas de oro por unos 1.950 millones de dólares para el Banco Central de Venezuela) ({_l('2021-12-20', '[2021] UKSC 57')}). El Tribunal Superior (High Court) había fallado a favor de la junta de Guaidó en 2020; el Tribunal de Apelación revocó esa decisión; el Tribunal Supremo declaró concluyente el reconocimiento de Guaidó por parte del Reino Unido. Fallos posteriores también fueron contrarios a la junta nombrada por Maduro, y en noviembre de 2023 el Tribunal Supremo le negó el permiso para apelar ({_l('2023-11-20', 'Tribunal Supremo del Reino Unido')}). En agosto de 2026, tras la captura de Maduro, un plan mediado por EE. UU. propuso llevar el oro a una cuenta del Departamento del Tesoro de EE. UU. bajo auditoría ({_l('2026-08-17', 'Venezuelanalysis')}). Esta historia no encontró ningún informe de que se haya liberado nada.
+    En diciembre de 2021, el Tribunal Supremo del Reino Unido resumió lo que estaba en juego: "{_q}" (el Banco de Inglaterra guarda reservas de oro por unos 1.950 millones de dólares para el Banco Central de Venezuela) ({_l('2021-12-20', '[2021] UKSC 57')}). El Tribunal Superior (High Court) había fallado a favor de la junta de Guaidó en 2020; el Tribunal de Apelación revocó esa decisión; el Tribunal Supremo declaró concluyente el reconocimiento de Guaidó por parte del Reino Unido. Fallos posteriores también fueron contrarios a la junta nombrada por Maduro, y en noviembre de 2023 el Tribunal Supremo le negó el permiso para apelar ({_l('2023-11-20', 'Tribunal Supremo del Reino Unido')}). En agosto de 2026, tras la captura de Maduro, un plan mediado por EE. UU. propuso llevar el oro a una cuenta del Departamento del Tesoro de EE. UU. bajo auditoría ({_l('2026-08-17', 'Venezuelanalysis')}). En noviembre de 2026, un portavoz del Ministerio de Asuntos Exteriores británico dijo que el gobierno era "{_e.loc['2026-11-28', 'quote']}" (no es parte del juicio que decidirá quién controla el oro venezolano del Banco de Inglaterra) ({_l('2026-11-28', 'Latin Times')}). El juicio seguía abierto, y esta historia no encontró ningún informe de que se haya liberado el oro.
     """
     )
 
@@ -350,8 +350,8 @@ def _(LAST_LABEL, LAST_T, LOST_PCT, PEAK_T, PEAK_YEAR, c, mo, num, trade):
     - El oro del Banco Central cayó de {num(PEAK_T)} toneladas a fines de {PEAK_YEAR} a {num(LAST_T)} toneladas en {LAST_LABEL}, una pérdida de {num(LOST_PCT)}%. Luego Venezuela dejó de informarlo.
     - En 2018 el oro era {num(c.loc[2018, 'gold_share'])}% de las reservas del Banco Central, porque todo lo demás se había ido más rápido.
     - El Arco Minero del Orinoco se abrió en 2016. Transparencia Venezuela estima que cerca del 70% del oro extraído hasta 2019 salió de contrabando. Los EAU y Turquía registraron {num(trade[trade['year'] == 2018]['tonnes'].sum())} toneladas de Venezuela en 2018, antes de que las sanciones de EE. UU. cerraran esa ruta.
-    - Una misión de la ONU registró 832 muertes violentas en la región minera de 2014 a 2022, 237 de ellas presuntas privaciones arbitrarias de la vida por parte de agentes estatales.
-    - El oro en el Banco de Inglaterra, unos 1.950 millones de dólares en 2021, sigue congelado por un juicio.
+    - Una misión de la ONU registró 832 muertes violentas en las zonas mineras del estado Bolívar de 2014 a septiembre de 2022, 237 de ellas presuntas privaciones arbitrarias de la vida por parte de agentes estatales.
+    - El oro en el Banco de Inglaterra, unos 1.950 millones de dólares en 2021, no ha sido liberado. En noviembre de 2026 el juicio sobre quién lo controla seguía abierto.
 
     ## Señales a vigilar
 
@@ -379,7 +379,7 @@ def _(corta, events, mo):
     - **Oro en toneladas:** datos de Liquidez Internacional del FMI (conjunto IL), reservas de oro a 35 DEG por onza para Venezuela, leídos de la API de datos del FMI el 30 de noviembre de 2026. Al dividir entre 35 se obtienen onzas troy; 32.150,7 onzas hacen una tonelada. La serie termina en junio de 2018.
     - **Reservas en dólares:** Banco Central de Venezuela, "Posición de activos y pasivos de reservas del BCV por instrumentos", 1997-2018 (archivo 2_4_13a), y el archivo diario de reservas totales (2_1_1), descargados el 30 de noviembre de 2026. El oro está a valor de mercado, así que su valor en dólares se mueve con el precio del oro además de con las toneladas. "Operaciones de oro" es la línea del propio banco para el oro que sale o entra en las reservas.
     - **Exportaciones de oro:** UN Comtrade, oro (partida SA 7108) importado de Venezuela según lo informado por los Emiratos Árabes Unidos y Turquía, leído el 30 de noviembre de 2026. Son cifras de los importadores; Venezuela no publica ninguna. Los años con menos de una tonelada se omiten del gráfico.
-    - **Cronología:** escrita a mano en `public/events.csv`, con la URL de la fuente y el pasaje citado. Las sentencias se citan de los fallos publicados. Los canjes con bancos, el informe de Reuters de 2018 y el plan de 2026 se citan de la prensa.
+    - **Cronología:** escrita a mano en `public/events.csv`, con la URL de la fuente y el pasaje citado. Las sentencias se citan de los fallos publicados. Los canjes con bancos, el informe de Reuters de 2018, el plan de 2026 y la declaración del Ministerio de Asuntos Exteriores británico de noviembre de 2026 se citan de la prensa.
     - **Citas de la ONU:** las cuatro citas de la misión de la ONU (párrafos 24, 141, 142 y 154) vienen de la versión en español del documento A/HRC/51/CRP.2. El enlace de la cronología lleva a la versión en inglés. Los demás pasajes citados (sentencias, Departamento del Tesoro, Reuters, informe de Transparencia Venezuela) se dejan en su idioma original, con una explicación breve en español entre paréntesis.
     - **No usado:** la cifra de 31 toneladas en Londres que se repite en la prensa (solo prensa; las sentencias dan valores en dólares), la cifra de 73 toneladas vendidas en 2018 que da la oposición (sin pruebas), el caso de la refinería de Uganda y la historia del avión ruso (sin confirmar), y las estimaciones de ONG sobre la producción de 2023 y 2024.
     """
