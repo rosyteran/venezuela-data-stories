@@ -1,6 +1,6 @@
 # Venezuela data stories
 
-Four data stories on how economic mismanagement changed daily life in Venezuela: the bolívar lost 14 zeros in three cuts, the oil money vanished, a month of minimum wage now buys about 9 minutes of food, and in 2018 four inflation figures for the same year were more than ten times apart. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites its numbers to sources. **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)**
+Five data stories on how economic mismanagement changed daily life in Venezuela: the bolívar lost 14 zeros in three cuts, the oil money vanished, a month of minimum wage now buys about 9 minutes of food, in 2018 four inflation figures for the same year were more than ten times apart, and that year a dollar cost about 26,700 times more on the street than at the official rate. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites its numbers to sources. **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)**
 
 | Story | Question | Read it | Other versions | Status |
 |---|---|---|---|---|
@@ -8,6 +8,7 @@ Four data stories on how economic mismanagement changed daily life in Venezuela:
 | [The most oil on Earth](#the-most-oil-on-earth-and-almost-none-of-it-pumped) | Venezuela has the world's largest oil reserves. Why did its oil money vanish, and what did that do to its people? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/) | [Static notebook](oil-collapse/oil-collapse.ipynb)  [Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/oil_story.md) (a few open items) |
 | [A month of work, nine minutes of food](#a-month-of-work-nine-minutes-of-food) | In 2013, about two minimum wages fed a family for a month. By 2026 it took five thousand. How did a wage lose a race with a bag of groceries? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/wage-vs-basket/) | none | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/wage_story.md) (a few open items) |
 | [Four inflation numbers for one year](#four-inflation-numbers-for-one-year) | In 2018 the central bank said 130,060%, the IMF 929,790%, the National Assembly 833,997% and Steve Hanke 80,000%. Who do you believe? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/four-inflation-numbers/) | none | Draft, [sources and checks](research_notes/Four%20inflation%20numbers%20November%202026/sources_and_checks.md) (two figures low-confidence) |
+| [The dollar with two prices](#the-dollar-with-two-prices) | Venezuela fixed the price of a dollar in 2003, and the street set its own. How far apart did the two prices drift? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/street-dollar/) | none | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/street_dollar_snapshots.md) (a few open items) |
 
 ## Fourteen zeros
 
@@ -105,6 +106,21 @@ In 2018 Venezuela's central bank published no inflation figures, and four others
 - The IMF's figure for 2018 moved from about 13,000% (January 2018 forecast) to 1.37 million percent (October 2018) and 929,790% (reported May 2019). Its figures now match the central bank's: 65,374% as the annual average and 130,060.2% from December to December.
 - Three producers answered the same question, December 2017 to December 2018, and disagreed more than twentyfold: Hanke 80,000%, the central bank 130,060.2% and the National Assembly 1,698,844.2%.
 - The gap continues: over the 17 months both cover (January 2024 to May 2025), the independent Observatorio Venezolano de Finanzas counted 279% inflation and the central bank 175%.
+## The dollar with two prices
+
+**[Read the interactive story →](https://rosyteran.github.io/venezuela-data-stories/street-dollar/)**
+
+Venezuela's government fixed the price of a dollar in February 2003, and for fifteen years sold dollars only to some buyers. Everyone else paid the street price. The story lines up 50 dated street prices from press reports with the official rate on the same day.
+
+![In January 2018 a dollar cost about 26,730 times more on the street](street-dollar/charts/01-street-vs-official.png)
+
+**Key findings**
+
+- Six weeks after the rate was fixed, in March 2003, a dollar already cost 1.75 times the official price on the street.
+- In October 2015 DolarToday quoted Bs.F 821 per dollar against an official Bs.F 6.30, about 131 times more. In January 2018 the street price was about 26,730 times the protected official rate of Bs.F 10.
+- After the 2018 repeal of the exchange-crimes law and the 2019 bank currency desks, the two prices met: in February 2023 the street paid about 4% more.
+- The gap returned from 2024. In early January 2026 Binance P2P quoted up to 189% above the official rate; by September 2026 the premium was 16%.
+- The government blocked DolarToday (2013), sued it in a US court (2015) and in 2025 jailed the administrators of Monitor Dólar.
 
 **All charts** (click to open full size)
 
@@ -117,6 +133,12 @@ In 2018 Venezuela's central bank published no inflation figures, and four others
 
 > [!NOTE]
 > The 2018 figures were typed in by hand into [inflation_2018_figures.csv](four-inflation-numbers/public/inflation_2018_figures.csv), one row per figure with a source URL and a confidence flag. Two are low-confidence: the IMF's 929,790% (one source, Wikipedia citing The Wall Street Journal) and Hanke's 80,000% (the article could not be opened). The central bank's basis is inferred from the IMF's matching figures. vzdata's monthly series starts in 2023, so 2018 cannot be rebuilt month by month.
+| [<img src="street-dollar/charts/01-street-vs-official.png" width="260" alt="In January 2018 a dollar cost about 26,730 times more on the street">](street-dollar/charts/01-street-vs-official.png)<br>1. Twenty-three years in one ratio | [<img src="street-dollar/charts/02-menu-of-dollars.png" width="260" alt="The government had several official prices for a dollar. The street paid more than any of them">](street-dollar/charts/02-menu-of-dollars.png)<br>2. A menu of dollars | [<img src="street-dollar/charts/03-street-premium.png" width="260" alt="The street premium fell to a few percent in 2023, then came back">](street-dollar/charts/03-street-premium.png)<br>4. The gap closes, then comes back |
+
+**Behind the story:** a [research report](reports/Venezuela%20street%20dollar%20rate.md) on every source of the street rate, and fact checks of the [street prices](research_notes/Story%20fact%20check%20November%202026/street_dollar_snapshots.md) and the [exchange-control timeline](research_notes/Story%20fact%20check%20November%202026/street_dollar_timeline.md).
+
+> [!NOTE]
+> No free daily history of the street rate exists. Every street price ([street_snapshots.csv](street-dollar/public/street_snapshots.csv)) and official rate change ([fx_timeline.csv](street-dollar/public/fx_timeline.csv)) was typed in from a press report, with its URL, the quoted passage and a check status. Trackers measured the street price in different ways, so the story shows each report as its own dot. There is no street price for 2005.
 
 ## Repository layout
 
@@ -138,6 +160,10 @@ four-inflation-numbers/
   four-inflation-numbers.py  the interactive story (marimo), published to the website
   public/                  the 2018 inflation figures, typed in by hand with sources
   charts/                  the five charts as PNG files
+street-dollar/
+  street-dollar.py         the interactive story (marimo), published to the website
+  public/                  street prices and the exchange-control timeline, typed in by hand with sources
+  charts/                  the three charts as PNG files
 pages/index.html           home page of the browser apps
 .github/workflows/pages.yml  builds the browser apps on every push to main
 reports/                   research reports and fact checks, one per topic
@@ -181,4 +207,5 @@ uv run --project ../../ai-finance-projects/venezuela-in-data --with jupyter jupy
 - People abroad: [UNHCR Refugee Data Finder](https://www.unhcr.org/refugee-statistics/)
 - Minimum wage: Gaceta Oficial decrees as reported by the press and law firms, one source per row in [minimum_wage.csv](wage-vs-basket/public/minimum_wage.csv)
 - Food basket: CENDAS-FVM Canasta Alimentaria Familiar, from press reports, one source per row in [food_basket_cendas.csv](wage-vs-basket/public/food_basket_cendas.csv)
+- Street dollar rate: press and research reports, one source per row in [street_snapshots.csv](street-dollar/public/street_snapshots.csv); exchange-control dates in [fx_timeline.csv](street-dollar/public/fx_timeline.csv)
 - Decrees, dates and effects on people: listed with links in each report and its research notes
