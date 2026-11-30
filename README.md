@@ -1,6 +1,6 @@
 # Venezuela data stories
 
-Six data stories on how economic mismanagement changed daily life in Venezuela: the bolívar lost 14 zeros in three cuts, the oil money vanished, a month of minimum wage now buys about 9 minutes of food, in 2018 four inflation figures for the same year were more than ten times apart, that year a dollar cost about 26,700 times more on the street than at the official rate, and from 2013 to 2020 the economy shrank by about three quarters, more than Syria's in its civil war. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites its numbers to sources. **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)**
+Six data stories on how economic mismanagement changed daily life in Venezuela: the bolívar lost 14 zeros in three cuts, the oil money vanished, a month of minimum wage now buys about 9 minutes of food, in 2018 four inflation figures for the same year were more than ten times apart, that year a dollar cost about 26,700 times more on the street than at the official rate, and from 2013 to 2020 the economy shrank by about three quarters, more than Syria's in its civil war. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites its numbers to sources. **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)** · **[Léalas en español →](https://rosyteran.github.io/venezuela-data-stories/es/)**
 
 | Story | Question | Read it | Other versions | Status |
 |---|---|---|---|---|
@@ -197,7 +197,9 @@ worse-than-war/
   worse-than-war.py        the interactive story (marimo), published to the website
   public/                  GDP, electricity and oil data saved from the IMF, World Bank, FRED and EIA; corruption cases and NetBlocks readings typed in by hand with sources
   charts/                  the five charts as PNG files
+<story>/<story>-es.py       the Spanish version of each story, published at <story>/es/ (same data files)
 pages/index.html           home page of the browser apps
+pages/es/index.html        Spanish home page
 .github/workflows/pages.yml  builds the browser apps on every push to main
 reports/                   research reports and fact checks, one per topic
 research_notes/            cited notes behind each report

@@ -17,6 +17,8 @@ def _(mo):
     # A month of work, nine minutes of food
 
     *Venezuela's minimum wage ran a fourteen-year race against the price of food. This is how it lost, 2012-2026.*
+
+    [Leer en español](es/)
     """)
 
 
