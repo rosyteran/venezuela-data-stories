@@ -107,6 +107,19 @@ In 2018 Venezuela's central bank published no inflation figures, and four others
 - The IMF's figure for 2018 moved from about 13,000% (January 2018 forecast) to 1.37 million percent (October 2018) and 929,790% (reported May 2019). Its figures now match the central bank's: 65,374% as the annual average and 130,060.2% from December to December.
 - Three producers answered the same question, December 2017 to December 2018, and disagreed more than twentyfold: Hanke 80,000%, the central bank 130,060.2% and the National Assembly 1,698,844.2%.
 - The gap continues: over the 17 months both cover (January 2024 to May 2025), the independent Observatorio Venezolano de Finanzas counted 279% inflation and the central bank 175%.
+
+**All charts** (click to open full size)
+
+| | | |
+|---|---|---|
+| [<img src="four-inflation-numbers/charts/01-four-numbers.png" width="260" alt="Four figures for 2018, 11.6 times apart">](four-inflation-numbers/charts/01-four-numbers.png)<br>1. Four numbers, one year | [<img src="four-inflation-numbers/charts/02-same-prices-two-answers.png" width="260" alt="Same prices, two answers for 2025: 475% or 252%">](four-inflation-numbers/charts/02-same-prices-two-answers.png)<br>2. Same prices, two answers | [<img src="four-inflation-numbers/charts/03-imf-figure-moved.png" width="260" alt="The IMF's figure for 2018 went from 13,000% to 1,370,000%, then down to 65,374.1%">](four-inflation-numbers/charts/03-imf-figure-moved.png)<br>3. A forecast is not a result |
+| [<img src="four-inflation-numbers/charts/04-same-question-three-answers.png" width="260" alt="Same question, three answers: 80,000% to 1,698,844.2%">](four-inflation-numbers/charts/04-same-question-three-answers.png)<br>4. Same question, three answers | [<img src="four-inflation-numbers/charts/05-bcv-vs-ovf.png" width="260" alt="Same 17 months, two counts: 279% or 175%">](four-inflation-numbers/charts/05-bcv-vs-ovf.png)<br>5. The gap today | |
+
+**Behind the story:** the [sources and checks](research_notes/Four%20inflation%20numbers%20November%202026/sources_and_checks.md), with every figure's evidence and the claims that were refuted.
+
+> [!NOTE]
+> The 2018 figures were typed in by hand into [inflation_2018_figures.csv](four-inflation-numbers/public/inflation_2018_figures.csv), one row per figure with a source URL and a confidence flag. Two are low-confidence: the IMF's 929,790% (one source, Wikipedia citing The Wall Street Journal) and Hanke's 80,000% (the article could not be opened). The central bank's basis is inferred from the IMF's matching figures. vzdata's monthly series starts in 2023, so 2018 cannot be rebuilt month by month.
+
 ## The dollar with two prices
 
 **[Read the interactive story →](https://rosyteran.github.io/venezuela-data-stories/street-dollar/)**
@@ -127,13 +140,6 @@ Venezuela's government fixed the price of a dollar in February 2003, and for fif
 
 | | | |
 |---|---|---|
-| [<img src="four-inflation-numbers/charts/01-four-numbers.png" width="260" alt="Four figures for 2018, 11.6 times apart">](four-inflation-numbers/charts/01-four-numbers.png)<br>1. Four numbers, one year | [<img src="four-inflation-numbers/charts/02-same-prices-two-answers.png" width="260" alt="Same prices, two answers for 2025: 475% or 252%">](four-inflation-numbers/charts/02-same-prices-two-answers.png)<br>2. Same prices, two answers | [<img src="four-inflation-numbers/charts/03-imf-figure-moved.png" width="260" alt="The IMF's figure for 2018 went from 13,000% to 1,370,000%, then down to 65,374.1%">](four-inflation-numbers/charts/03-imf-figure-moved.png)<br>3. A forecast is not a result |
-| [<img src="four-inflation-numbers/charts/04-same-question-three-answers.png" width="260" alt="Same question, three answers: 80,000% to 1,698,844.2%">](four-inflation-numbers/charts/04-same-question-three-answers.png)<br>4. Same question, three answers | [<img src="four-inflation-numbers/charts/05-bcv-vs-ovf.png" width="260" alt="Same 17 months, two counts: 279% or 175%">](four-inflation-numbers/charts/05-bcv-vs-ovf.png)<br>5. The gap today | |
-
-**Behind the story:** the [sources and checks](research_notes/Four%20inflation%20numbers%20November%202026/sources_and_checks.md), with every figure's evidence and the claims that were refuted.
-
-> [!NOTE]
-> The 2018 figures were typed in by hand into [inflation_2018_figures.csv](four-inflation-numbers/public/inflation_2018_figures.csv), one row per figure with a source URL and a confidence flag. Two are low-confidence: the IMF's 929,790% (one source, Wikipedia citing The Wall Street Journal) and Hanke's 80,000% (the article could not be opened). The central bank's basis is inferred from the IMF's matching figures. vzdata's monthly series starts in 2023, so 2018 cannot be rebuilt month by month.
 | [<img src="street-dollar/charts/01-street-vs-official.png" width="260" alt="In January 2018 a dollar cost about 26,730 times more on the street">](street-dollar/charts/01-street-vs-official.png)<br>1. Twenty-three years in one ratio | [<img src="street-dollar/charts/02-menu-of-dollars.png" width="260" alt="The government had several official prices for a dollar. The street paid more than any of them">](street-dollar/charts/02-menu-of-dollars.png)<br>2. A menu of dollars | [<img src="street-dollar/charts/03-street-premium.png" width="260" alt="The street premium fell to a few percent in 2023, then came back">](street-dollar/charts/03-street-premium.png)<br>4. The gap closes, then comes back |
 
 **Behind the story:** a [research report](reports/Venezuela%20street%20dollar%20rate.md) on every source of the street rate, and fact checks of the [street prices](research_notes/Story%20fact%20check%20November%202026/street_dollar_snapshots.md) and the [exchange-control timeline](research_notes/Story%20fact%20check%20November%202026/street_dollar_timeline.md).

@@ -25,7 +25,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     # Fact check of the published page, 30 Nov 2026: 57 claims checked against the data files and their sources.
-    _chips = [("48", "verificadas", "#1a7f37"), ("6", "corregidas", "#bf8700"), ("2", "sin respaldo, reescritas", "#cf222e"), ("1", "no verificable", "#6e7781")]
+    _chips = [("49", "verificadas", "#1a7f37"), ("6", "corregidas", "#bf8700"), ("2", "sin respaldo, reescritas", "#cf222e")]
     _chip_html = "".join(
         f'<span style="display:inline-flex;gap:0.35rem;align-items:baseline;padding:0.2rem 0.6rem;border-radius:999px;'
         f'border:1px solid {c};color:{c};font-size:0.85rem"><b>{n}</b>{label}</span>'
@@ -38,7 +38,7 @@ def _(mo):
         "Apagón de marzo de 2019: \"los 23 estados\" pasa a \"la mayoría de los 23 estados\", y la hora de las 4:56 p. m. ahora cita su fuente.",
         "Lecturas de internet: el 11 de marzo eran 76 horas de apagón, no \"el cuarto día\"; la lectura de 63% del 12 de marzo fue en la tarde en Venezuela, como ya decía esta versión.",
         "Redacción ajustada: EE. UU. \"volvió a\" (no \"superó\") su nivel de 1929 en 1936, por 0,3%; el 74% de la CEPAL es de 2020; las causas del apagón y la declaración de Alex Saab siguen las palabras de las fuentes.",
-        "Sin verificar: los puntajes de Transparencia Internacional de 2012, 2016 y 2020 vienen de la copia de Our World in Data y no se contrastaron con Transparencia Internacional.",
+        "Puntajes de corrupción: los de 2012 a 2024, tomados de la copia de Our World in Data, se contrastaron con el archivo de datos de Transparencia Internacional y coinciden.",
     ]
     _items = "".join(f"<li>{c}</li>" for c in _changes)
     mo.Html(
@@ -339,14 +339,15 @@ def _(cpi, ledger, mo, num):
     _r = ledger.set_index("case")
     _cr = _r.loc["PDVSA-Cripto"]
     _s = cpi.set_index("year")["score"]
+    _rk = cpi.set_index("year")["rank"]
     _src = lambda case, name: f"[{name}]({_r.loc[case, 'source_url']})"
     mo.md(
         rf"""
     Cuatro casos del gráfico incluyen declaraciones de culpabilidad, todos en tribunales de EE. UU., y ninguno supera los 1.200 millones de dólares. En la Operación Money Flight, un esquema de 1.200 millones de dólares para lavar dinero sacado de PDVSA, un exdirector ejecutivo de PDVSA y un banquero suizo estuvieron entre quienes se declararon culpables; el banquero fue condenado a 10 años ([Departamento de Justicia de EE. UU.](https://www.justice.gov/opa/pr/former-swiss-bank-executive-sentenced-prison-role-billion-dollar-international-money)). Alejandro Andrade, extesorero nacional, admitió haber recibido más de **1.000 millones de dólares** en sobornos y fue condenado a 10 años de prisión ({_src('Alejandro Andrade, national treasurer', 'OCCRP')}). Odebrecht, la constructora brasileña, admitió haber pagado unos 98 millones de dólares en sobornos en Venezuela ({_src('Odebrecht bribes in Venezuela', 'acuerdo de culpabilidad')}). Alex Saab, aliado del gobierno de Nicolás Maduro, se declaró culpable en septiembre de 2026 de lavar sobornos vinculados a los CLAP, el programa estatal de distribución de alimentos, y aceptó entregar 195 millones de dólares ({_src('Alex Saab, CLAP food contracts', 'OCCRP')}).
 
-    El monto más grande no tiene sentencia. En el caso PDVSA-Cripto se acusa a funcionarios de la petrolera estatal y a otros de despachar petróleo cuyo pago nunca llegó al Tesoro. Al abrirse el juicio en Caracas en abril de 2026, la fiscalía calculó el daño en **{num(_cr['amount_usd_bn'] * 1000)} millones de dólares**, y luego la Procuraduría lo elevó a 23.000 millones ([CriptoNoticias]({_cr['source_url']})). Transparencia Venezuela estimó 16.960 millones de dólares.
+    El monto más grande no tiene sentencia. En el caso PDVSA-Cripto se acusa a funcionarios de la petrolera estatal y a otros de despachar petróleo cuyo pago nunca llegó al Tesoro. Al abrirse el juicio en Caracas en abril de 2026, la fiscalía calculó el daño en **{num(_cr['amount_usd_bn'] * 1000)} millones de dólares**, y luego la Procuraduría lo elevó a 23.000 millones ([CriptoNoticias]({_cr['source_url']})). Transparencia Venezuela y Ecoanalítica calcularon en 16.960 millones de dólares el ingreso petrolero que debió llegar al Estado entre 2020 y comienzos de 2023 y no llegó ([informe](https://transparenciave.org/wp-content/uploads/2023/10/informePDVSCRIPTO_OCT2023.pdf)).
 
-    Transparencia Internacional califica a los países de 0, muy corrupto, a 100, muy limpio. La puntuación de Venezuela fue bajando durante el colapso: {_s[2012]} en 2012, {_s[2016]} en 2016, {_s[2020]} en 2020 y {_s[2025]} en 2025, cuando ocupó el puesto 180 de 182 países ([Transparencia Internacional]({cpi['source_url'].iloc[-1]})).
+    Transparencia Internacional califica a los países de 0, muy corrupto, a 100, muy limpio. La puntuación de Venezuela fue bajando durante el colapso: {_s[2012]} en 2012, {_s[2016]} en 2016, {_s[2020]} en 2020 y {_s[2025]} en 2025. Su puesto bajó del {_rk[2012]} en 2012 al {_rk[2025]} de 182 países en 2025 ([Transparencia Internacional]({cpi['source_url'].iloc[-1]})).
     """
     )
 

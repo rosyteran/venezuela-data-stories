@@ -79,16 +79,33 @@ The figures are in `corruption_ledger.csv`.
 
 ## Open items
 
-- The DOJ releases for Money Flight, Andrade and Saab (2019) could not be opened. Their quotes come from search snippets or other outlets.
-- The number of Money Flight defendants charged and convicted is not confirmed.
-- No verdict was found for the PDVSA part of the Andorra case.
-- The original Transparencia Venezuela report on PDVSA-Cripto was not found.
-- CPI ranks for 2012-2024 are not in the story.
-- The ENCOVI 2025 figure should be checked against UCAB's own report.
+Worked on 30 November 2026. DOJ pages were read in full through the Internet Archive (`web.archive.org/web/2026id_/<url>`), because justice.gov blocks automated reads.
+
+- **DOJ releases: closed, confirmed.**
+  - [Krull sentencing](https://www.justice.gov/opa/pr/former-swiss-bank-executive-sentenced-prison-role-billion-dollar-international-money), 29 Oct 2018: "By May 2015, the conspiracy had doubled in amount to \$1.2 billion embezzled from PDVSA." Krull got 120 months.
+  - [Andrade sentencing](https://www.justice.gov/opa/pr/former-venezuelan-national-treasurer-sentenced-10-years-prison-money-laundering-conspiracy), 27 Nov 2018: "Andrade admitted that he received over \$1 billion in bribes". He was sentenced to 10 years and agreed to a \$1 billion forfeiture money judgment in his plea.
+  - [Saab and Pulido, 2019](https://www.justice.gov/usao-sdfl/pr/two-colombian-businessmen-charged-money-laundering-connection-venezuela-bribery-scheme): "seeks forfeiture in excess of \$350 million". The release date was not captured.
+- **Money Flight counts: still open, narrowed.** No official total exists.
+  - The Miami Herald (12 Jun 2023) wrote: "a dozen foreign and local defendants have been charged ... five have pleaded guilty". An undated Miami New Times snippet says 17 charged and 12 pleaded guilty; the page could not be opened.
+  - Confirmed sentences: Matthias Krull 120 months, Gustavo Hernández Frieri 46, Abraham Ortega 28, Carmelo Urdaneta Aqui 52, Álvaro Ledo Nass 36, Luis Fernando Vuteff 30.
+  - Marcelo Gutiérrez Acosta y Lara's charges were dismissed in Nov 2023.
+  - Francisco Convit Guruceaga, Ralph Steinmann and Raúl Gorrín are fugitives. Gorrín is charged in separate cases (2018 and Oct 2024), not the Aug 2018 indictment.
+  - Sources: [Stanford FCPA Clearinghouse](https://fcpa.stanford.edu/enforcement-action.html?id=721), case 18-cr-20685; DOJ and USAO releases. The story's wording ("several defendants pleaded guilty") stands.
+  - Next step: a docket check of 18-cr-20685 and 22-cr-20306 on CourtListener or PACER.
+- **Andorra, PDVSA branch: still open.** No trial or verdict was found through November 2026.
+  - About 29 people were summoned in Sep 2018 (Diari d'Andorra). Digital Andorra (11 Oct 2026) still describes one of them as "processat" since 2018.
+  - The July 2025 BPA verdict concerns a different client.
+  - Spain's Audiencia Nacional archived its related "connexió Maracaibo" case in Apr 2026.
+- **Transparencia Venezuela report: closed, corrected.**
+  - The \$16.96 billion comes from the second edition (["PDVSA-Cripto: un desfalco sin precedentes"](https://transparenciave.org/wp-content/uploads/2023/10/informePDVSCRIPTO_OCT2023.pdf), Oct 2023), written with Ecoanalítica. It is oil revenue the state should have received from 2020 to Q1 2023 but did not: \$30.45 billion expected, \$13.49 billion received.
+  - The first edition ([June 2023](https://transparenciave.org/wp-content/uploads/2023/06/informePDVSCRIPTO-final.pdf)) gave \$16.6 billion.
+  - The story now describes the figure as unreceived oil revenue and links the report.
+- **CPI ranks: closed.** Transparency International's own data files were used: [CPI2024-Results-and-trends.xlsx](https://images.transparencycdn.org/images/CPI2024-Results-and-trends.xlsx) and [CPI2025_Results.zip](https://images.transparencycdn.org/images/CPI2025_Results.zip). The 2012-2024 scores match Our World in Data's copy. Ranks were added to `cpi.csv`: 165th (2012), 160, 161, 158, 166, 169, 168, 173, 176, 177, 177, 177, 178, and 180th of 182 (2025). The story now gives the 2012 and 2025 ranks.
+- **ENCOVI 2025: closed.** UCAB's presentation of 7 May 2026 gives "Diariamente varias horas=39%" ([PDF](https://morfema.press/wp-content/uploads/2026/05/ENCOVI-2025_presentacion_UCAB-07-05-2026.pdf)). The story cites it directly.
 
 ## Fact check of the published page, 30 November 2026
 
-57 claims on the live page were checked: the numbers against the data files, and the outside facts against their sources, by a reviewer who had not written the story. Results: 48 verified, 6 corrected, 2 unsupported and reworded, 1 unverifiable. The page shows the same summary under its title.
+57 claims on the live page were checked: the numbers against the data files, and the outside facts against their sources, by a reviewer who had not written the story. Results: 48 verified, 6 corrected, 2 unsupported and reworded, 1 unverifiable. The unverifiable one, the 2012-2020 corruption scores, was checked the same day against Transparency International's data file (see Open items), making 49 verified. The page shows the same summary under its title.
 
 Corrected:
 - **Guilty pleas.** The text said three cases; the ledger shows four, including Operation Money Flight. One of its defendants, Swiss banker Matthias Krull, was sentenced to 120 months ([DOJ](https://www.justice.gov/opa/pr/former-swiss-bank-executive-sentenced-prison-role-billion-dollar-international-money)).
