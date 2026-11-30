@@ -1,16 +1,16 @@
 # Venezuela data stories
 
-Data stories about how economic mismanagement changed daily life in Venezuela: money, prices, wages, savings, oil and migration. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites every number to a source.
+Data stories about how economic mismanagement changed daily life in Venezuela: money, prices, wages, savings, oil and migration. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites every number to a source. **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)**
 
 | Story | Question | Read the full story | Run it | Status |
 |---|---|---|---|---|
-| [Fourteen zeros](#fourteen-zeros) | Venezuela removed 14 zeros from the bolívar in 2008, 2018 and 2021. Why did the zeros keep coming back? | [Notebook](bolivar-14-zeros/bolivar-14-zeros.ipynb) | [Locally](#run-the-notebooks) (Jupyter or marimo) | Done, [fact-checked](reports/Bol%C3%ADvar%20story%20fact%20check.md) |
-| [The most oil on Earth](#the-most-oil-on-earth-and-almost-none-of-it-pumped) | Venezuela has the world's largest oil reserves. Why did its oil money vanish, and what did that do to its people? | [Notebook](oil-collapse/oil-collapse.ipynb) | [Open in Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) | Written, not yet fact-checked |
+| [Fourteen zeros](#fourteen-zeros) | Venezuela removed 14 zeros from the bolívar in 2008, 2018 and 2021. Why did the zeros keep coming back? | [Notebook](bolivar-14-zeros/bolivar-14-zeros.ipynb) | [In your browser](https://rosyteran.github.io/venezuela-data-stories/bolivar-14-zeros/) · [locally](#run-the-notebooks) | Done, [fact-checked](reports/Bol%C3%ADvar%20story%20fact%20check.md) |
+| [The most oil on Earth](#the-most-oil-on-earth-and-almost-none-of-it-pumped) | Venezuela has the world's largest oil reserves. Why did its oil money vanish, and what did that do to its people? | [Notebook](oil-collapse/oil-collapse.ipynb) | [In your browser](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/) · [Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) | Written, not yet fact-checked |
 | [More ideas](reports/Venezuela%20data%20story%20ideas.md) | GDP, poverty, hunger, migration, crime and crypto | [Research report](reports/Venezuela%20data%20story%20ideas.md) | | Researched, not yet written |
 
 ## Fourteen zeros
 
-**[Read the full story →](bolivar-14-zeros/bolivar-14-zeros.ipynb)**
+**[Read the full story →](bolivar-14-zeros/bolivar-14-zeros.ipynb)** · **[Run it in your browser](https://rosyteran.github.io/venezuela-data-stories/bolivar-14-zeros/)**
 
 Venezuela cut 3 zeros in 2008, 5 in 2018 and 6 in 2021. One bolívar today equals 10<sup>14</sup> (100 trillion) bolívares from before 2008. Each cut changed the labels on the money. None of them stopped the government from printing it.
 
@@ -38,7 +38,7 @@ Venezuela cut 3 zeros in 2008, 5 in 2018 and 6 in 2021. One bolívar today equal
 
 ## The most oil on Earth, and almost none of it pumped
 
-**[Read the full story →](oil-collapse/oil-collapse.ipynb)** · **[Open in Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb)**
+**[Read the full story →](oil-collapse/oil-collapse.ipynb)** · **[Run it in your browser](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/)** · **[Open in Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb)**
 
 Venezuela has the largest proven oil reserves in the world. In 2013 the oil it pumped was worth about $99 billion a year at world prices. By 2020 it was worth about $8 billion. The story follows the chain from oil to money to people.
 
@@ -72,12 +72,18 @@ bolivar-14-zeros/
   charts/                  the six charts as PNG files
 oil-collapse/
   oil-collapse.ipynb       the story, ready for Google Colab
+  oil-collapse.py          the same story as a live marimo notebook
+  public/                  Brent prices saved from FRED, for the browser app
   charts/                  the three charts as PNG files
+pages/index.html           home page of the browser apps
+.github/workflows/pages.yml  builds the browser apps on every push to main
 reports/                   research reports and fact checks, one per topic
 research_notes/            cited notes behind each report
 ```
 
 ## Run the notebooks
+
+**In your browser:** open [the stories site](https://rosyteran.github.io/venezuela-data-stories/). Each story runs as an interactive marimo app, with Python running in your browser (WebAssembly). It needs no install or login. The first load takes about a minute.
 
 **Oil story:** [open it in Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) and choose *Runtime → Run all*. It loads its data from GitHub, so it needs no setup.
 

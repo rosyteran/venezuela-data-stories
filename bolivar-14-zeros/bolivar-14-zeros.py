@@ -50,25 +50,32 @@ def _(mo):
 
 
 @app.cell
-def _():
+async def _(mo):
     import math
-    from pathlib import Path
+    import sys
 
     import matplotlib.dates as mdates
     import matplotlib.pyplot as plt
     import pandas as pd
     from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter
 
+    # In the browser app (WASM), vzdata is not installed: load the wheel published next to this notebook.
+    # shortcut: the wheel name is pinned to vzdata 0.1.0; update it if vzdata's version changes.
+    if "pyodide" in sys.modules:
+        import micropip
+
+        await micropip.install(str(mo.notebook_location() / "public" / "vzdata-0.1.0-py3-none-any.whl"), deps=False)
+
     from vzdata import charts as vzcharts
     from vzdata.style import LIGHT as T, end_dot, end_label, new_figure, themed
     from vzdata.transform import FRED_2008_REBASE, REDENOMINATIONS, detect_redenominations
 
-    # '%matplotlib inline' command supported automatically in marimo
-
-    VZ = Path("../../ai-finance-projects/venezuela-in-data/data")
-    fx = pd.read_csv(VZ / "processed/bolivar_per_dollar_daily.csv", parse_dates=["date"])
-    imf = pd.read_csv(VZ / "processed/inflation_annual_imf.csv")
-    retrieved = (VZ / "raw/RETRIEVED.txt").read_text().strip()
+    # The data comes from the public vzdata repo on GitHub, so the notebook runs the same locally and in a browser.
+    # Locally refreshed data shows up here only after it is pushed to GitHub.
+    VZ = "https://raw.githubusercontent.com/rosyteran/venezuela-in-data/main/data"
+    fx = pd.read_csv(f"{VZ}/processed/bolivar_per_dollar_daily.csv", parse_dates=["date"])
+    imf = pd.read_csv(f"{VZ}/processed/inflation_annual_imf.csv")
+    retrieved = pd.read_csv(f"{VZ}/raw/RETRIEVED.txt", header=None).iloc[0, 0]
 
     print(f"Exchange rate: {fx['date'].min():%d %b %Y} to {fx['date'].max():%d %b %Y}, {len(fx):,} days")
     print(f"IMF inflation: {imf['year'].min()}-{imf['year'].max()}; data retrieved {retrieved}")

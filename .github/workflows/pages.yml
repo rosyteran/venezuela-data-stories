@@ -1,0 +1,58 @@
+# Publish the marimo stories as browser apps on GitHub Pages.
+# Each notebook runs in the reader's browser (WebAssembly), so the site needs no server.
+name: Publish stories
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: rosyteran/venezuela-in-data
+          path: vzdata
+      - uses: astral-sh/setup-uv@v6
+
+      # The apps install vzdata (chart style and helpers) in the browser from this wheel.
+      - name: Build the vzdata wheel
+        run: |
+          uv build --wheel vzdata -o wheel
+          for story in bolivar-14-zeros oil-collapse; do
+            mkdir -p "$story/public"
+            cp wheel/vzdata-*.whl "$story/public/"
+          done
+
+      - name: Export the notebooks to WebAssembly
+        run: |
+          for story in bolivar-14-zeros oil-collapse; do
+            uvx --from 'marimo>=0.26' marimo export html-wasm "$story/$story.py" -o "site/$story" --mode run
+          done
+          cp pages/index.html site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
