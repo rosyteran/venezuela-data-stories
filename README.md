@@ -1,12 +1,13 @@
 # Venezuela data stories
 
-Three data stories on how economic mismanagement changed daily life in Venezuela: the bolívar lost 14 zeros in three cuts, the oil money vanished, and a month of minimum wage now buys about 9 minutes of food. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites its numbers to sources. **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)**
+Four data stories on how economic mismanagement changed daily life in Venezuela: the bolívar lost 14 zeros in three cuts, the oil money vanished, a month of minimum wage now buys about 9 minutes of food, and in 2018 four inflation figures for the same year were more than ten times apart. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites its numbers to sources. **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)**
 
 | Story | Question | Read it | Other versions | Status |
 |---|---|---|---|---|
 | [Fourteen zeros](#fourteen-zeros) | Venezuela removed 14 zeros from the bolívar in 2008, 2018 and 2021. Why did the zeros keep coming back? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/bolivar-14-zeros/) | [Static notebook](bolivar-14-zeros/bolivar-14-zeros.ipynb)  [run locally](#run-the-stories) | Done, [fact-checked](reports/Bol%C3%ADvar%20story%20fact%20check.md) (a few open items) |
 | [The most oil on Earth](#the-most-oil-on-earth-and-almost-none-of-it-pumped) | Venezuela has the world's largest oil reserves. Why did its oil money vanish, and what did that do to its people? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/) | [Static notebook](oil-collapse/oil-collapse.ipynb)  [Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/oil_story.md) (a few open items) |
 | [A month of work, nine minutes of food](#a-month-of-work-nine-minutes-of-food) | In 2013, about two minimum wages fed a family for a month. By 2026 it took five thousand. How did a wage lose a race with a bag of groceries? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/wage-vs-basket/) | none | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/wage_story.md) (a few open items) |
+| [Four inflation numbers for one year](#four-inflation-numbers-for-one-year) | In 2018 the central bank said 130,060%, the IMF 929,790%, the National Assembly 833,997% and Steve Hanke 80,000%. Who do you believe? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/four-inflation-numbers/) | none | Draft, [sources and checks](research_notes/Four%20inflation%20numbers%20November%202026/sources_and_checks.md) (two figures low-confidence) |
 
 ## Fourteen zeros
 
@@ -89,6 +90,34 @@ Every month CENDAS-FVM, the research centre of Venezuela's teachers' federation,
 > [!NOTE]
 > No ready-made wage or basket series exists. Both tables ([minimum_wage.csv](wage-vs-basket/public/minimum_wage.csv), [food_basket_cendas.csv](wage-vs-basket/public/food_basket_cendas.csv)) were typed in from decrees and press reports. Every row has a source URL, a confidence flag and a `fact_check` result. Food bonus amounts before November 2015 could not be sourced and were removed. No CENDAS report was found for May to December 2025.
 
+## Four inflation numbers for one year
+
+**[Read the interactive story →](https://rosyteran.github.io/venezuela-data-stories/four-inflation-numbers/)**
+
+In 2018 Venezuela's central bank published no inflation figures, and four others filled the gap: 80,000% (Steve Hanke), 130,060% (the central bank, published in May 2019), 833,997% (the National Assembly) and 929,790% (the IMF). They are not four guesses at one number. Each answers a different question: December to December, the annual average, the 12 months to October, or an estimate with no stated basis. The story sorts them by question, then compares the ones that answer the same one.
+
+![Four figures for 2018, 11.6 times apart](four-inflation-numbers/charts/01-four-numbers.png)
+
+**Key findings**
+
+- The central bank's 130,060.2% is a December-to-December figure: the IMF's end-of-period series gives the same number, to the decimal, for 2016, 2017 and 2018. The IMF's annual average for 2018, from the same prices, is 65,374.1%.
+- The same prices give two answers when inflation speeds up. With the central bank's monthly figures, 2025 was 475% from December to December and 252% as an annual average; the IMF's figure is the average.
+- The IMF's figure for 2018 moved from about 13,000% (January 2018 forecast) to 1.37 million percent (October 2018) and 929,790% (reported May 2019). Its figures now match the central bank's: 65,374% as the annual average and 130,060.2% from December to December.
+- Three producers answered the same question, December 2017 to December 2018, and disagreed more than twentyfold: Hanke 80,000%, the central bank 130,060.2% and the National Assembly 1,698,844.2%.
+- The gap continues: over the 17 months both cover (January 2024 to May 2025), the independent Observatorio Venezolano de Finanzas counted 279% inflation and the central bank 175%.
+
+**All charts** (click to open full size)
+
+| | | |
+|---|---|---|
+| [<img src="four-inflation-numbers/charts/01-four-numbers.png" width="260" alt="Four figures for 2018, 11.6 times apart">](four-inflation-numbers/charts/01-four-numbers.png)<br>1. Four numbers, one year | [<img src="four-inflation-numbers/charts/02-same-prices-two-answers.png" width="260" alt="Same prices, two answers for 2025: 475% or 252%">](four-inflation-numbers/charts/02-same-prices-two-answers.png)<br>2. Same prices, two answers | [<img src="four-inflation-numbers/charts/03-imf-figure-moved.png" width="260" alt="The IMF's figure for 2018 went from 13,000% to 1,370,000%, then down to 65,374.1%">](four-inflation-numbers/charts/03-imf-figure-moved.png)<br>3. A forecast is not a result |
+| [<img src="four-inflation-numbers/charts/04-same-question-three-answers.png" width="260" alt="Same question, three answers: 80,000% to 1,698,844.2%">](four-inflation-numbers/charts/04-same-question-three-answers.png)<br>4. Same question, three answers | [<img src="four-inflation-numbers/charts/05-bcv-vs-ovf.png" width="260" alt="Same 17 months, two counts: 279% or 175%">](four-inflation-numbers/charts/05-bcv-vs-ovf.png)<br>5. The gap today | |
+
+**Behind the story:** the [sources and checks](research_notes/Four%20inflation%20numbers%20November%202026/sources_and_checks.md), with every figure's evidence and the claims that were refuted.
+
+> [!NOTE]
+> The 2018 figures were typed in by hand into [inflation_2018_figures.csv](four-inflation-numbers/public/inflation_2018_figures.csv), one row per figure with a source URL and a confidence flag. Two are low-confidence: the IMF's 929,790% (one source, Wikipedia citing The Wall Street Journal) and Hanke's 80,000% (the article could not be opened). The central bank's basis is inferred from the IMF's matching figures. vzdata's monthly series starts in 2023, so 2018 cannot be rebuilt month by month.
+
 ## Repository layout
 
 ```
@@ -105,6 +134,10 @@ wage-vs-basket/
   wage-vs-basket.py        the interactive story (marimo), published to the website
   public/                  minimum wage decrees and CENDAS food basket, typed in by hand with sources
   charts/                  the three main charts as PNG files
+four-inflation-numbers/
+  four-inflation-numbers.py  the interactive story (marimo), published to the website
+  public/                  the 2018 inflation figures, typed in by hand with sources
+  charts/                  the five charts as PNG files
 pages/index.html           home page of the browser apps
 .github/workflows/pages.yml  builds the browser apps on every push to main
 reports/                   research reports and fact checks, one per topic
@@ -115,7 +148,7 @@ research_notes/            cited notes behind each report
 
 **In your browser:** open [the stories site](https://rosyteran.github.io/venezuela-data-stories/). Each story runs as an interactive marimo app, with Python running in your browser (WebAssembly). Hover over any chart for exact values; the bolívar story has a savings calculator and the oil story a recovery slider. It needs no install or login. The first load takes about a minute.
 
-**Wage story:** browser only; it has no notebook.
+**Wage and inflation stories:** browser only; they have no static notebook.
 
 **Oil story:** [open it in Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) and choose *Runtime → Run all*. It loads its data from GitHub, so it needs no setup.
 
@@ -139,7 +172,9 @@ uv run --project ../../ai-finance-projects/venezuela-in-data --with jupyter jupy
 ## Sources
 
 - Exchange rate: [FRED `DEXVZUS`](https://fred.stlouisfed.org/series/DEXVZUS), Federal Reserve Bank of St. Louis
-- Inflation: [IMF World Economic Outlook](https://www.imf.org/en/Publications/WEO)
+- Inflation: [IMF World Economic Outlook](https://www.imf.org/en/Publications/WEO), annual average (`PCPIPCH`) and end of period (`PCPIEPCH`)
+- Monthly inflation, central bank and independent: [Observatorio Venezolano de Finanzas](https://www.observatoriodefinanzas.org/datos/inflacion-venezuela.csv), via venezuela-in-data
+- 2018 inflation figures (central bank, IMF, National Assembly, Steve Hanke): press reports and Wikipedia, one source per row in [inflation_2018_figures.csv](four-inflation-numbers/public/inflation_2018_figures.csv)
 - Oil production: [EIA International](https://www.eia.gov/international/data/country/VEN)
 - Oil price: [FRED `DCOILBRENTEU`](https://fred.stlouisfed.org/series/DCOILBRENTEU), Brent spot price
 - Income and remittances: World Bank, [`NY.GDP.PCAP.KD`](https://data.worldbank.org/indicator/NY.GDP.PCAP.KD?locations=VE) and [`BX.TRF.PWKR.CD.DT`](https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT?locations=VE)
