@@ -17,6 +17,8 @@ def _(mo):
     # The most oil on Earth, and almost none of it pumped
 
     *After 2013 the value of the oil Venezuela pumped fell by more than 90%, GDP per person fell by almost three quarters, and millions of Venezuelans left. Data, 1973-2026.*
+
+    [Leer en español](es/)
     """)
 
 

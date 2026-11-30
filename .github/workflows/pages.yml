@@ -40,8 +40,12 @@ jobs:
         run: |
           for story in bolivar-14-zeros oil-collapse wage-vs-basket four-inflation-numbers street-dollar worse-than-war; do
             uvx --from 'marimo>=0.26' marimo export html-wasm "$story/$story.py" -o "site/$story" --mode run
+            # The Spanish version of each story is served at <story>/es/.
+            uvx --from 'marimo>=0.26' marimo export html-wasm "$story/$story-es.py" -o "site/$story/es" --mode run
           done
           cp pages/index.html site/index.html
+          mkdir -p site/es
+          cp pages/es/index.html site/es/index.html
 
       - uses: actions/upload-pages-artifact@v3
         with:

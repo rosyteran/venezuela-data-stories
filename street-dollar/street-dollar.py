@@ -17,6 +17,8 @@ def _(mo):
     # The dollar with two prices
 
     *Venezuela's government fixed the price of a dollar in 2003. The street set its own. This is how far apart they drifted, 2003-2026.*
+
+    [Leer en español](es/)
     """)
 
 

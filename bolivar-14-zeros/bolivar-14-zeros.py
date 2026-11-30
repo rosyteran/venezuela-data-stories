@@ -17,6 +17,8 @@ def _(mo):
     # Fourteen zeros
 
     *How Venezuela cut zeros from its currency three times, and why they kept coming back. A data story, 2007-2026.*
+
+    [Leer en español](es/)
     """)
 
 

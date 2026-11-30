@@ -17,6 +17,8 @@ def _(mo):
     # Worse than a war
 
     *From 2013 to 2020 Venezuela's economy shrank by about three quarters. That is a deeper fall than the United States had in the Great Depression, or Syria in its civil war. Venezuela was not at war. This story follows three parts of the collapse: the size of it, the money, and the power grid that failed in March 2019.*
+
+    [Leer en español](es/)
     """)
 
 

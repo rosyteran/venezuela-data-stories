@@ -17,6 +17,8 @@ def _(mo):
     # Four inflation numbers for one year
 
     *In 2018 Venezuela's inflation was 80,000%, 130,060%, 833,997% or 929,790%, depending on who you asked. Each number answers a different question. This is how to read them.*
+
+    [Leer en español](es/)
     """)
 
 

@@ -24,10 +24,14 @@ jobs:
           path: vzdata
       - uses: astral-sh/setup-uv@v6
 
-      - name: Lint the notebook
-        run: uvx --from 'marimo>=0.26' marimo check "${{ matrix.story }}/${{ matrix.story }}.py"
+      - name: Lint the notebooks (English and Spanish)
+        run: uvx --from 'marimo>=0.26' marimo check "${{ matrix.story }}/${{ matrix.story }}.py" "${{ matrix.story }}/${{ matrix.story }}-es.py"
 
       # The stories read their data from raw.githubusercontent.com, so this run needs the network.
       - name: Run the notebook and check its charts
         working-directory: ${{ matrix.story }}
         run: uv run --project ../vzdata --with 'marimo>=0.26' --with altair python ../scripts/check_story.py "${{ matrix.story }}"
+
+      - name: Run the Spanish notebook and check its charts
+        working-directory: ${{ matrix.story }}
+        run: uv run --project ../vzdata --with 'marimo>=0.26' --with altair python ../scripts/check_story.py "${{ matrix.story }}-es"
