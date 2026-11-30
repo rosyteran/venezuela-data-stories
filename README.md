@@ -6,7 +6,6 @@ Data stories about how economic mismanagement changed daily life in Venezuela: m
 |---|---|---|---|---|
 | [Fourteen zeros](#fourteen-zeros) | Venezuela removed 14 zeros from the bolívar in 2008, 2018 and 2021. Why did the zeros keep coming back? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/bolivar-14-zeros/) | [Static notebook](bolivar-14-zeros/bolivar-14-zeros.ipynb) · [run locally](#run-the-notebooks) | Done, [fact-checked](reports/Bol%C3%ADvar%20story%20fact%20check.md) |
 | [The most oil on Earth](#the-most-oil-on-earth-and-almost-none-of-it-pumped) | Venezuela has the world's largest oil reserves. Why did its oil money vanish, and what did that do to its people? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/) | [Static notebook](oil-collapse/oil-collapse.ipynb) · [Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/oil_story.md) (a few open items) |
-| [More ideas](reports/Venezuela%20data%20story%20ideas.md) | GDP, poverty, hunger, migration, crime and crypto | [Research report](reports/Venezuela%20data%20story%20ideas.md) | | Researched, not yet written |
 
 ## Fourteen zeros
 
@@ -58,7 +57,7 @@ Venezuela has the largest proven oil reserves in the world. In 2013 the oil it p
 |---|---|---|
 | [<img src="oil-collapse/charts/01-fifty-years-of-oil.png" width="260" alt="Fifty years of Venezuelan oil">](oil-collapse/charts/01-fifty-years-of-oil.png)<br>1. Fifty years of Venezuelan oil | [<img src="oil-collapse/charts/02-price-vs-output.png" width="260" alt="When prices recovered, Venezuela's oil did not">](oil-collapse/charts/02-price-vs-output.png)<br>2. When prices recovered, Venezuela's oil did not | [<img src="oil-collapse/charts/03-oil-money-income-people.png" width="260" alt="First the oil money went, then income, then people">](oil-collapse/charts/03-oil-money-income-people.png)<br>3. First the oil money went, then income, then people |
 
-**Behind the story:** the oil section of the [story ideas report](reports/Venezuela%20data%20story%20ideas.md) and its [research notes](research_notes/Venezuela%20data%20story%20ideas/oil_gdp_corruption.md).
+**Behind the story:** the [research notes](research_notes/Venezuela%20data%20story%20ideas/oil_gdp_corruption.md) on oil, GDP and corruption.
 
 > [!NOTE]
 > Every claim was checked against its source on 29 November 2026 ([notes](research_notes/Story%20fact%20check%20November%202026/oil_story.md)). A few items stay open, such as a possible revision in EIA's output series. The oil value is output times the Brent price, an upper bound rather than revenue. UNHCR's migration count is charted from 2018 because a new category starts that year.
