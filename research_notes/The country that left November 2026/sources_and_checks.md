@@ -59,3 +59,22 @@ Story: [emigration/emigration.py](../../emigration/emigration.py), started 30 No
 - ENCOVI chart values were read from the PDF text, not from the rendered slides. A visual check of slide 33 (2024) is still worth doing.
 - What happened to returns after January 2026.
 - The share abroad uses only the UNHCR count, so it is a floor.
+
+## Fact check, 30 November 2026
+
+The README section was checked claim by claim with the `blog-factcheck` skill after the story was published. Every cited source was downloaded again on 30 November 2026: the UNHCR and World Bank APIs, V-Dem via Our World in Data, Transparency International's CPI 2025 workbook, the Pew page, the OPEC 2019 and 2025 bulletins, the ENCOVI 2021 and 2024 presentations, R4V's August 2026 map and IOM's 2026 Crisis Response Plan. The R4V, IOM and UNHCR sites refuse direct downloads, so a fetch agent retrieved them; the two PDFs it saved were read in full. UNHCR's definitions page could not be fetched.
+
+24 claims: 17 matched their source exactly, 6 matched with different wording or depended on revisions, 1 was weak. None was contradicted. The fixes below are in the README and in both the English and Spanish stories.
+
+| # | Claim as published | Finding | Fix |
+|---|---|---|---|
+| 1 | In 2018 UNHCR "began to count Venezuelans in need of protection who never applied for asylum" | The data back the start year: no figure in 2017, 2,592,947 in 2018. The definition ("never applied for asylum") rests on UNHCR's definitions page, which could not be fetched | Now says only that from 2018 UNHCR's data include a third group, "other people in need of international protection" |
+| 2 | IOM: \$10.6 billion a year "in eight Latin American countries" | The eight places studied include Aruba, a Caribbean territory | Now "eight countries and territories of Latin America and the Caribbean" |
+| 3 | "after the US ended Temporary Protected Status for Venezuelans" | IOM links the shift to "the lifting of the 2023 Temporary Protected Status (TPS) designation for Venezuelans (effective on April 2025)" | Now "the 2023 Temporary Protected Status designation ... in April 2025" |
+| 4 | In 2020 remittances were worth half the value of oil exports | 2,626 / 5,201 = 50.5% with OPEC's 2025 bulletin. Earlier bulletins gave 2020 oil exports of 5,738 (2023 edition) and 7,960 (2021 edition), which give 46% and 33% | Now "about half ... in OPEC's 2025 bulletin. OPEC revises these figures." The story adds that the shares are approximate |
+| 5 | "About one Venezuelan in five lives abroad" | 21.1% in 2025, but UNHCR does not count Venezuelans abroad on ordinary visas, so it is a floor | Now "At least one Venezuelan in five" |
+| 6 | Chart title "Half of Venezuelans in the US have a college degree" | Pew: "Roughly half ... (49%)", Hispanics of Venezuelan origin, including people born in the US | Now "Roughly half of Venezuelans in the US have a college degree" |
+
+Also found: Transparency International's CPI workbook lists the "Varieties of Democracy Project" among Venezuela's CPI sources. The V-Dem and CPI lines in chart 2 are therefore not independent measures. The story and its method note now say so.
+
+Not changed: the chart title "Income, democracy and clean government all fell after 2013". It holds for 2013 to 2025 as a whole, though V-Dem's index rose in 2016 (0.118, against 0.109 in 2013).
