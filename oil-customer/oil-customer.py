@@ -12,11 +12,11 @@ def _():
 
 
 @app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
+def _(LAST_HIGHER, TOP, mo):
+    mo.md(rf"""
     # The customer that came back
 
-    *For half a century the United States was the biggest buyer of Venezuela's oil. Sanctions cut that trade to zero in 2019. In the summer of 2026 American refineries were buying more Venezuelan crude than they had before the sanctions began. This story follows the barrels.*
+    *For half a century the United States was the main customer for Venezuela's oil. Sanctions on PDVSA stopped that trade in 2019. In {TOP:%B %Y} American refineries bought more Venezuelan crude than in any month since {LAST_HIGHER:%B %Y}. This story follows the barrels.*
 
     [Leer en español](es/)
     """)
@@ -261,7 +261,7 @@ def _(by, events, m, mo):
         rf"""
     The effect showed within months. In January 2019 the US imported {_jan:,.0f} thousand barrels a day from Venezuela. From {_zero.min():%B %Y} to {_zero.max():%B %Y} the EIA records none at all: {len(_zero)} months with no Venezuelan crude in US refineries. Venezuela sold to Asia instead. As of 2023, China received 69% of Venezuela's crude oil exports, according to the [EIA's country analysis](https://www.eia.gov/international/analysis/country/VEN).
 
-    The flow came back under licences, not because the sanctions ended. In November 2022 the Treasury let Chevron "resume limited natural resource extraction operations in Venezuela" ({_l('2022-11-26', 'Treasury')}), and Chevron's cargoes reached the Gulf Coast again from January 2023. In October 2023 a six-month licence opened oil sales more broadly ({_l('2023-10-18', 'General License 44')}); it was not renewed in April 2024. In March 2025 Chevron's licence was turned into a wind-down ({_l('2025-03-04', 'Federal Register')}), and in {_trough:%B %Y} imports fell to {m.loc[_trough, 'venezuela_kbd']:,.0f} thousand barrels a day. In late July AP reported that Chevron had a new six-month licence; the Treasury does not publish such licences ({_l('2025-07-26', 'AP via WLRN')}). For 2025 as a whole the US bought {by.loc[2025, 'venezuela_kbd']:,.0f} thousand barrels a day.
+    The flow came back under licences, not because the sanctions ended. In November 2022 the Treasury let Chevron "resume limited natural resource extraction operations in Venezuela" ({_l('2022-11-26', 'Treasury')}), and Chevron's cargoes reached the Gulf Coast again from January 2023. In October 2023 a six-month licence opened oil sales more broadly ({_l('2023-10-18', 'General License 44')}); it was not renewed in April 2024. In March 2025 Chevron's licence was turned into a wind-down ({_l('2025-03-04', 'Federal Register')}), and in {_trough:%B %Y} imports fell to {m.loc[_trough, 'venezuela_kbd']:,.0f} thousand barrels a day. In late July AP reported that Chevron had a new six-month licence ({_l('2025-07-26', 'AP via WLRN')}). For 2025 as a whole the US bought {by.loc[2025, 'venezuela_kbd']:,.0f} thousand barrels a day.
     """
     )
 
@@ -280,7 +280,7 @@ def _(LAST_HIGHER, TOP, events, m, mo):
     _last = m.index.max()
     mo.md(
         rf"""
-    On 3 January 2026 US forces captured President Nicolás Maduro in Caracas ({_l('2026-01-03', 'PBS NewsHour')}). Within weeks Washington moved from blocking Venezuela's oil to selling it. An executive order on 9 January set up accounts at the US Treasury to hold the oil money ({_l('2026-01-09', 'Executive Order 14373')}). On 29 January a licence let established US companies buy, ship and refine Venezuelan oil ({_l('2026-01-29', 'General License 46')}). More licences followed in February, March, June and September.
+    On 3 January 2026 US forces captured President Nicolás Maduro in Caracas ({_l('2026-01-03', 'PBS NewsHour')}). Within weeks Washington moved from blocking Venezuela's oil to selling it. An executive order on 9 January set up accounts at the US Treasury to hold the oil money ({_l('2026-01-09', 'Executive Order 14373')}). On 29 January a licence let established US companies buy, ship and refine Venezuelan oil ({_l('2026-01-29', 'General License 46')}). The Treasury reissued that licence five times. The version of 28 September still requires payments to blocked persons to go into the Treasury accounts ({_l('2026-09-28', 'General License 46E')}).
 
     US imports from Venezuela rose from {m.loc['2026-01-01', 'venezuela_kbd']:,.0f} thousand barrels a day in January to **{m.loc[TOP, 'venezuela_kbd']:,.0f}** in {TOP:%B}, more than in any month since {LAST_HIGHER:%B %Y}. In {_last:%B} they were {m.loc[_last, 'venezuela_kbd']:,.0f}. The EIA gives two reasons: "high crude oil demand from U.S. refineries because of high global refinery margins and the easing of U.S. government restrictions on purchases from the country." It also notes the reversal: "{_e.loc['2026-11-06', 'quote']}" ({_l('2026-11-06', 'EIA')})
 
