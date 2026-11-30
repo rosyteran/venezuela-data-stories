@@ -154,21 +154,13 @@ def _(
         widths="equal",
         gap=1,
     )
-    return detected, factor_today, saved_2007, total_zeros
+    return detected, factor_today, total_zeros
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Venezuela's government removed zeros from the currency three times, in 2008, 2018 and 2021: **14 zeros** in all. Each cut was meant to make prices readable again, and each time inflation brought the zeros back, because the government kept paying its bills by printing money.
-
-    The story has five sections:
-
-    1. The three cuts, each bigger than the last.
-    2. What one US dollar cost, counted in the bolívares of 2007.
-    3. How fast the removed zeros returned.
-    4. What happened to savings, wages, pensions and cash, with a calculator for your own savings.
-    5. How Venezuela compares with Germany, Hungary and Zimbabwe, and what the collapse did to its neighbours.
 
     Hover over any chart to read the exact values.
     """)
@@ -213,22 +205,17 @@ def _(NEW_NAME, REDENOMINATIONS, T, alt, frame, last, pd, show):
     show(fig_cuts, "Venezuelan redenomination decrees (dates as used by vzdata)")
 
 
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    | Cut | Took effect | Old → new | New currency |
-    |---|---|---|---|
-    | 1 | 1 January 2008 | 1,000 → 1 | *bolívar fuerte* ("strong bolívar") |
-    | 2 | 20 August 2018 | 100,000 → 1 | *bolívar soberano* ("sovereign bolívar") |
-    | 3 | 1 October 2021 | 1,000,000 → 1 | *bolívar digital* (informal name; the decree calls it a "new monetary expression" and keeps the Bs. symbol) |
-    """)
-
-
 @app.cell
 def _(detected, factor_today, mo, total_zeros):
     mo.accordion(
         {
             "How each cut worked: the decrees": mo.md(r"""
+    | Cut | Took effect | Old → new | New currency |
+    |---|---|---|---|
+    | 1 | 1 January 2008 | 1,000 → 1 | *bolívar fuerte* ("strong bolívar") |
+    | 2 | 20 August 2018 | 100,000 → 1 | *bolívar soberano* ("sovereign bolívar") |
+    | 3 | 1 October 2021 | 1,000,000 → 1 | *bolívar digital* (informal name; the decree calls it a "new monetary expression" and keeps the Bs. symbol) |
+
     In each case the government announced the cut weeks or months in advance by decree in the *Gaceta Oficial*. Shops had to show prices in both currencies for a while, and old and new notes circulated together.
 
     - **2008.** First announced by President Chávez on 15 February 2007. Decree 5.229 was published on 6 March 2007. New notes ran from Bs.F 2 to Bs.F 100. At the official rate of 2.15 Bs.F per dollar, the Bs.F 100 note was worth about \$46.50 at launch (my calculation).
@@ -425,8 +412,6 @@ def _(back_2018_2weeks, back_2021, fx, mo, undone):
 def _(mo):
     mo.md(r"""
     ### Inflation at each cut
-
-    The 2008 cut came with inflation at about 30% a year. The 2018 cut came in the middle of hyperinflation. The 2021 cut came as hyperinflation was ending, but prices still rose by more than 1,500% that year.
     """)
 
 
@@ -465,8 +450,6 @@ def _(REDENOMINATIONS, T, alt, frame, hover_rule, imf, pd, show):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Sources disagree on how high inflation was in 2018. The IMF's current series gives about 65,000% for 2018. The central bank (BCV) reported 130,060%, the opposition-led National Assembly about 1.7 million%, and an early IMF estimate 929,790% ([Wikipedia, Hyperinflation in Venezuela](https://en.wikipedia.org/wiki/Hyperinflation_in_Venezuela), a secondary source that collects all of them). The BCV stopped publishing inflation data for several years (sources date the gap from 2015 or 2016) and released it only in May 2019. Whichever source you trust, prices rose by tens of thousands of percent in one year.
-
     ## 4. The people: savings, wages, pensions and cash
 
     Removing zeros changes only the numbers printed on notes. The inflation that caused the zeros wiped out everything people held in bolívares.
@@ -556,17 +539,6 @@ def _(
     )
 
 
-@app.cell
-def _(big_number, end_2007, last, mo, saved_2007):
-    mo.md(
-        rf"""
-    **1,000,000 bolívares** saved at the end of 2007 were worth **\${saved_2007:,.0f}**. In {last['date']:%B %Y} they were worth about **one billionth of a cent**. To hold **one dollar** today, you would have needed to save about {big_number(last['rate_old_bolivares'])} bolívares in 2007: about **{big_number(last['rate_old_bolivares'] / end_2007['rate_old_bolivares'])} dollars** at 2007 rates.
-
-    The official rate makes these losses look smaller than they were. For most of the 2010s, people could only buy dollars on the street, at a far higher price.
-    """
-    )
-
-
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
@@ -587,15 +559,13 @@ def _(mo):
 
     ### Cash: from too many notes to no notes
 
-    - By October 2016 the largest note was worth less than 10 US cents. Shops began weighing stacks of notes instead of counting them ([Bloomberg headline](https://www.bloomberg.com/news/articles/2016-10-31/tired-of-counting-piles-of-cash-venezuelans-start-weighing-them)).
     - In September 2017 the ATM withdrawal limit was Bs. 20,000, under one US dollar, and people stood in long lines at cash machines ([Caracas Chronicles](https://www.caracaschronicles.com/2017/09/30/explainer-the-cash-drought/)).
-    - In 2019, artisans in Colombia wove handbags from up to 1,200 old notes and sold them to tourists for about \$12. The notes themselves were worth almost nothing ([Al Jazeera, Dec 2019](https://www.aljazeera.com/economy/2019/12/24/venezuelas-currency-worth-more-as-craft-paper-than-as-money)).
     - Just before the 2021 cut, one loaf of bread cost seven 1,000,000-bolívar notes ([Al Jazeera, Oct 2021](https://www.aljazeera.com/economy/2021/10/1/venezuela-introduces-new-currency-drops-six-zeros)).
     - By 2021 physical cash was only about **2-3% of the money supply**. Al Jazeera put it at 2% in March 2021, citing the central bank, down from 7% a few years earlier. The consultancy Ecoanalítica put it at just under 3% in February 2021 ([Al Jazeera, Mar 2021](https://www.aljazeera.com/economy/2021/3/15/cashless-venezuela-maduro-pushes-for-digital-money-amid-shortage); [El Diario, Feb 2021](https://eldiario.com/2021/02/13/no-hay-bolivar-venezuela-operaciones/)).
 
     ### People stopped using the bolívar
 
-    In 2012, about **5%** of commercial transactions in Venezuela were in foreign currency. By 2021 it was about **66%**, according to the consultancy Ecoanalítica ([Caracas Chronicles](http://www.caracaschronicles.com/2021/06/11/live-die-repeat-a-new-currency-redenomination-is-coming-to-venezuela/)). Its later surveys found 53% in May 2023 ([Bloomberg Línea](https://www.bloomberglinea.com/2023/06/09/en-venezuela-circulan-us4825-millones-en-efectivo-mientras-aumentan-transacciones-en-divisas/)) and 45% in February 2024 ([La Patilla](https://lapatilla.com/2024/03/20/dolarizacion-en-venezuela-el-45-de-las-transacciones-en-el-pais-son-en-divisas-segun-estudio/)). All four figures are Ecoanalítica's share of sampled transactions paid in foreign currency. The February 2024 survey covered 10 cities and about 41,000 transactions; the sources do not describe the earlier samples. The 2012 figure comes from a single secondary source. The samples change between surveys, so they are listed here as points and not drawn as one trend. In May 2023 Ecoanalítica estimated about **\$4.8 billion in US dollar notes** circulating in Venezuela, against the equivalent of \$1.3 billion in bolívar notes (Bloomberg Línea, same article).
+    In 2012, about **5%** of commercial transactions in Venezuela were in foreign currency. By 2021 it was about **66%**, according to the consultancy Ecoanalítica ([Caracas Chronicles](http://www.caracaschronicles.com/2021/06/11/live-die-repeat-a-new-currency-redenomination-is-coming-to-venezuela/)). Its later surveys found 53% in May 2023 ([Bloomberg Línea](https://www.bloomberglinea.com/2023/06/09/en-venezuela-circulan-us4825-millones-en-efectivo-mientras-aumentan-transacciones-en-divisas/)) and 45% in February 2024 ([La Patilla](https://lapatilla.com/2024/03/20/dolarizacion-en-venezuela-el-45-de-las-transacciones-en-el-pais-son-en-divisas-segun-estudio/)). In May 2023 Ecoanalítica estimated about **\$4.8 billion in US dollar notes** circulating in Venezuela, against the equivalent of \$1.3 billion in bolívar notes (Bloomberg Línea, same article).
 
     People with dollars from remittances, tips or exports got by. People paid only in bolívares, such as pensioners and public employees, did not.
 
@@ -647,20 +617,9 @@ def _(T, alt, frame, pd, show, total_zeros):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The number of zeros reflects how long inflation lasted. By peak monthly inflation, a measure of how intense it was, Venezuela was far from the extremes. In the Hanke-Krus table of world hyperinflations ([2012 edition, PDF](https://www.bcci.bg/resources/files/hanke-krus-hyperinflation-table.pdf)), prices at the worst moment doubled in:
+    The number of zeros reflects how long inflation lasted. By peak monthly inflation, a measure of how intense it was, Venezuela was far from the extremes.
 
-    | Episode | Peak month | Peak monthly inflation | Prices double every |
-    |---|---|---|---|
-    | Hungary | Jul 1946 | 4.19 × 10<sup>16</sup> % | 15 hours |
-    | Zimbabwe | Nov 2008 | 7.96 × 10<sup>10</sup> % | 24.7 hours |
-    | Yugoslavia | Jan 1994 | 313,000,000 % | 1.4 days |
-    | Germany | Oct 1923 | 29,500 % | 3.7 days |
-    | Peru | Aug 1990 | 397 % | 13.1 days |
-    | Argentina | Jul 1989 | 197 % | 19.4 days |
-    | Bolivia | Feb 1985 | 183 % | 20.3 days |
-    | **Venezuela** | **Sep 2018** | **233 %** (National Assembly) | **about 17 days** (my calculation) |
-
-    Venezuela's row is not in the 2012 table. Its peak comes from the National Assembly's index, via a secondary source ([Wikipedia](https://en.wikipedia.org/wiki/Hyperinflation_in_Venezuela)). The doubling time uses the same idea as the table: 30 × ln 2 ÷ ln(1 + 2.33) ≈ 17.3 days. The economist Steve Hanke ranked Venezuela's episode 23rd of 58 for severity, based on its peak in mid-2018. He also counted it among the longest: 29 months and counting when he wrote in 2019 ([Cato](https://www.cato.org/articles/venezuelas-hyperinflation-29-months-counting); snippet only, page not fetched).
+    At its peak, in September 2018, prices in Venezuela doubled about every 17 days (National Assembly index via [Wikipedia](https://en.wikipedia.org/wiki/Hyperinflation_in_Venezuela); calculated as 30 × ln 2 ÷ ln(1 + 2.33)). In the Hanke-Krus table of world hyperinflations, prices doubled every 3.7 days in Germany in October 1923, every 24.7 hours in Zimbabwe in November 2008 and every 15 hours in Hungary in July 1946 ([Hanke-Krus, 2012, PDF](https://www.bcci.bg/resources/files/hanke-krus-hyperinflation-table.pdf)).
 
     ### Cuts that held: Turkey and Brazil
 
@@ -675,12 +634,10 @@ def _(mo):
 
     - Venezuela's is the largest displacement crisis in the Americas. About **7.9 million** Venezuelans live abroad. More than 6.9 million of them are in 17 Latin American and Caribbean countries (the UNHCR series in `vzdata` counts 7.73 million for 2026; [UNHCR Global Appeal 2026, PDF](https://www.unhcr.org/sites/default/files/2025-12/Venezuela%20situation%20overview%20-%20Global%20Appeal%202026.pdf)). Colombia alone hosted about 2.9 million in 2023 and gave ten-year protection status to more than 1.9 million ([UNHCR 2024 summary, PDF](https://www.unhcr.org/sites/default/files/2025-06/Venezuela%20GR2024%20Situation%20Summary%20FINAL%20v3.pdf)). The World Bank put US\$1.6 billion into Colombia's response ([World Bank](https://www.worldbank.org/en/results/2021/10/31/supporting-colombian-host-communities-and-venezuelan-migrants-during-the-covid-19-pandemic)).
     - In Cúcuta, the Colombian city where most people cross the border, migrants made paper wallets, belts and purses from about 800-1,000 old bolívar notes each and sold them on the street ([AP via Fox News](https://www.foxnews.com/us/venezuelans-recycle-worthless-bolivar-bills-into-crafts)).
-    - Subsidised gasoline cost about 5 US cents a gallon in Venezuela, against \$4.36 in Colombia in 2014 (one outlet's figures), so fuel and goods were smuggled across the border on a large scale ([Christian Science Monitor](https://m.csmonitor.com/World/Americas/2014/0509/As-cost-of-Venezuelan-goods-go-up-Colombian-smugglers-feel-the-pinch)).
-    - In November 2017 Venezuela announced it would restructure its debt and then missed bond payments, and S&P declared a default ([Fortune/Reuters](https://fortune.com/2017/11/21/venezuela-debt-restructure-maduro-default/)). The IMF froze relations in 2019 over which government to recognise ([Bloomberg](https://www.bloomberg.com/news/articles/2019-04-10/imf-freezes-venezuela-funds-as-members-debate-who-s-president)). They were reported restored in April 2026 ([IMF FAQ](https://www.imf.org/en/countries/ven/faq-imf-reengagement-with-venezuela)).
 
     ## Conclusions
 
-    Each cut removed zeros from the notes and left their cause in place: a government paying its bills by printing money. Measured from the rate on the day of the 2018 cut, all five zeros were back in 709 days. Measured from the devalued rate, about 4.8 were back by September 2021.
+    Each cut removed zeros from the notes and left their cause in place: a government paying its bills by printing money. The 2018 cut was undone in under two years.
 
     The cost fell on people who held bolívares. Savings, pensions and wages paid in bolívares were wiped out. People with access to dollars got by, so the collapse also widened inequality.
 
@@ -705,8 +662,8 @@ def _(mo, retrieved):
     **Data:** FRED series `DEXVZUS` (Federal Reserve Bank of St. Louis), the official bolívar per US dollar rate, and IMF World Economic Outlook series `PCPIPCH`, annual inflation. Both are downloaded and cleaned by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) (data retrieved {retrieved}).
 
     - **Official rate.** Every dollar value here uses the official rate. Until 2018 the government fixed it, and the street rate was much higher, so these figures understate how fast bolívares lost value before 2018.
-    - **Inflation sources disagree.** BCV (130,060%), IMF and National Assembly (about 1.7 million %) figures for 2018 differ by more than an order of magnitude. The chart uses the IMF WEO series as downloaded by `vzdata` (65,374% for 2018, an annual average). Older IMF vintages differ widely: the October 2018 WEO projected 1.37 million %. The BCV and National Assembly figures are December over December.
-    - **Secondary and unfetched sources.** Several numbers come from news articles or Wikipedia rather than primary documents. Some pages blocked automated checks, so these figures rest on earlier research or search snippets: the Bloomberg 2016 and August 2018 articles, the Cato rankings ("of 58", "29 months"), the UNHCR and Colombia migration figures, the NPR article on Turkey and the 2014 gasoline prices. Check them against the original before republishing.
+    - **Inflation sources disagree.** Sources disagree on how high inflation was in 2018. The IMF's current series gives about 65,000% for 2018. The central bank (BCV) reported 130,060%, the opposition-led National Assembly about 1.7 million%, and an early IMF estimate 929,790% ([Wikipedia, Hyperinflation in Venezuela](https://en.wikipedia.org/wiki/Hyperinflation_in_Venezuela), a secondary source that collects all of them). The BCV stopped publishing inflation data for several years (sources date the gap from 2015 or 2016) and released it only in May 2019. Whichever source you trust, prices rose by tens of thousands of percent in one year. The chart uses the IMF WEO series as downloaded by `vzdata` (65,374% for 2018, an annual average). Older IMF vintages differ widely: the October 2018 WEO projected 1.37 million %. The BCV and National Assembly figures are December over December.
+    - **Secondary and unfetched sources.** Several numbers come from news articles or Wikipedia rather than primary documents. Some pages blocked automated checks, so these figures rest on earlier research or search snippets: the Bloomberg August 2018 article, the UNHCR and Colombia migration figures and the NPR article on Turkey. Check them against the original before republishing.
     - **Hand-entered comparisons.** The zeros-by-country chart uses ratios from Wikipedia's "Redenomination" page. Germany's total counts the single 1923 cut. Argentina and Peru are sums of their cuts.
     - **Research notes and fact check.** The notes with every URL are in [research_notes](https://github.com/rosyteran/venezuela-data-stories/tree/main/research_notes). The story was fact-checked twice, the second time on 29 November 2026 against every source that could be fetched ([first check](https://github.com/rosyteran/venezuela-data-stories/blob/main/reports/Bol%C3%ADvar%20story%20fact%20check.md); [second check, part 1](https://github.com/rosyteran/venezuela-data-stories/blob/main/research_notes/Story%20fact%20check%20November%202026/bolivar_part1.md) and [part 2](https://github.com/rosyteran/venezuela-data-stories/blob/main/research_notes/Story%20fact%20check%20November%202026/bolivar_part2.md)). The items above remain open.
     """
