@@ -60,11 +60,17 @@ async def _(mo):
 
     def frame(chart, title, subtitle, height=300, width="container"):
         """vzdata's look for an Altair chart: left-aligned title, quiet axes, no border."""
+        import textwrap
+
+        def wrap(text, width):
+            # Vega-Lite never wraps titles, so long lines are cut off on a phone (about 38 title or 56 subtitle characters fit).
+            return [part for line in ([text] if isinstance(text, str) else text) for part in textwrap.wrap(line, width)]
+
         if height is not None:
             chart = chart.properties(width=width, height=height)
         return (
             chart.properties(
-                title=alt.TitleParams(title, subtitle=subtitle, anchor="start", fontSize=17, fontWeight=600,
+                title=alt.TitleParams(wrap(title, 38), subtitle=wrap(subtitle, 56), anchor="start", fontSize=17, fontWeight=600,
                                       color=T.text, subtitleColor=T.text_secondary, subtitleFontSize=12, offset=14)
             )
             .configure(background=T.surface, font="Helvetica Neue, Helvetica, Arial, sans-serif")

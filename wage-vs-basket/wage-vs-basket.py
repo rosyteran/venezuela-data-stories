@@ -78,11 +78,17 @@ async def _(mo):
 
     def frame(chart, title, subtitle, height=300, width="container"):
         """vzdata's look for an Altair chart: left-aligned title, quiet axes, no border."""
+        import textwrap
+
+        def wrap(text, width):
+            # Vega-Lite never wraps titles, so long lines are cut off on a phone (about 38 title or 56 subtitle characters fit).
+            return [part for line in ([text] if isinstance(text, str) else text) for part in textwrap.wrap(line, width)]
+
         if height is not None:
             chart = chart.properties(width=width, height=height)
         return (
             chart.properties(
-                title=alt.TitleParams(title, subtitle=subtitle, anchor="start", fontSize=17, fontWeight=600,
+                title=alt.TitleParams(wrap(title, 38), subtitle=wrap(subtitle, 56), anchor="start", fontSize=17, fontWeight=600,
                                       color=T.text, subtitleColor=T.text_secondary, subtitleFontSize=12, offset=14)
             )
             .configure(background=T.surface, font="Helvetica Neue, Helvetica, Arial, sans-serif")
@@ -183,11 +189,11 @@ def _(T, alt, basket, frame, hover_rule, pd, show):
     _y = alt.Y("wages:Q", title="Minimum wages needed (log scale)", scale=alt.Scale(type="log", domain=[1, 10000]), axis=alt.Axis(format=",.0f"))
     _lines = alt.Chart(_long).mark_line(strokeWidth=2.5, point=alt.OverlayMarkDef(size=18, filled=True)).encode(x=_x, y=_y, color=_color)
     _events = pd.DataFrame(
-        [{"end": pd.Timestamp("2018-08-20"), "label": "Aug 2018: 5 zeros removed from the bolívar", "y": 8},
-         {"end": pd.Timestamp("2022-03-15"), "label": "Mar 2022: wage frozen at Bs 130", "y": 26}]
+        [{"end": pd.Timestamp("2018-08-20"), "label": "Aug 2018:\n5 zeros removed\nfrom the bolívar", "y": 8},
+         {"end": pd.Timestamp("2022-03-15"), "label": "Mar 2022:\nwage frozen\nat Bs 130", "y": 58}]
     )
     _event_rules = alt.Chart(_events).mark_rule(color=T.axis, strokeDash=[3, 3]).encode(x="end:T")
-    _event_text = alt.Chart(_events).mark_text(align="right", dx=-4, fontSize=11, color=T.text_secondary).encode(
+    _event_text = alt.Chart(_events).mark_text(align="right", dx=-4, baseline="top", lineBreak="\n", fontSize=11, color=T.text_secondary).encode(
         x="end:T", y=alt.Y("y:Q", scale=None), text="label:N"
     )
     _ends = _long[(_long["kind"] == "Base wage only") & _long["end"].isin([basket["end"].iloc[0], basket["end"].iloc[-1]])]
