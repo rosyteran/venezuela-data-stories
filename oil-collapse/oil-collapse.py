@@ -63,8 +63,12 @@ async def _(mo):
     gdp = pd.read_csv(f"{RAW}/gdp_per_capita.csv")                     # World Bank NY.GDP.PCAP.KD, 2015 US$
     abroad = pd.read_csv(f"{RAW}/displaced_abroad_unhcr.csv")          # UNHCR, Venezuelans abroad
     remit = pd.read_csv(f"{RAW}/remittances.csv")                      # World Bank BX.TRF.PWKR.CD.DT, US$
-    # Yearly average of FRED DCOILBRENTEU, saved next to the notebook: FRED blocks browser downloads (no CORS).
-    brent = pd.read_csv(str(mo.notebook_location() / "public" / "brent_annual.csv"), index_col="year")["brent_usd"]
+    # Yearly average of FRED DCOILBRENTEU, saved in this repo: FRED blocks browser downloads (no CORS).
+    # Read from raw GitHub, not GitHub Pages: Pages gzips CSVs and pandas in the browser then fails to read them.
+    brent = pd.read_csv(
+        "https://raw.githubusercontent.com/rosyteran/venezuela-data-stories/main/oil-collapse/public/brent_annual.csv",
+        index_col="year",
+    )["brent_usd"]
 
     kbd = oil.set_index("year")["crude_oil_kbd"]
     gdp_pc = gdp.set_index("year")["gdp_per_capita_2015usd"]
