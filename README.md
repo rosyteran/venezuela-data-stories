@@ -6,6 +6,7 @@ Data stories about how economic mismanagement changed daily life in Venezuela: m
 |---|---|---|---|---|
 | [Fourteen zeros](#fourteen-zeros) | Venezuela removed 14 zeros from the bolívar in 2008, 2018 and 2021. Why did the zeros keep coming back? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/bolivar-14-zeros/) | [Static notebook](bolivar-14-zeros/bolivar-14-zeros.ipynb) · [run locally](#run-the-notebooks) | Done, [fact-checked](reports/Bol%C3%ADvar%20story%20fact%20check.md) |
 | [The most oil on Earth](#the-most-oil-on-earth-and-almost-none-of-it-pumped) | Venezuela has the world's largest oil reserves. Why did its oil money vanish, and what did that do to its people? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/) | [Static notebook](oil-collapse/oil-collapse.ipynb) · [Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/oil_story.md) (a few open items) |
+| [A month of work, nine minutes of food](#a-month-of-work-nine-minutes-of-food) | In 2013, two minimum wages fed a family for a month. By 2026 it took five thousand. How did a wage lose a race with a bag of groceries? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/wage-vs-basket/) | — | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/wage_story.md) (a few open items) |
 
 ## Fourteen zeros
 
@@ -62,6 +63,32 @@ Venezuela has the largest proven oil reserves in the world. In 2013 the oil it p
 > [!NOTE]
 > Every claim was checked against its source on 29 November 2026 ([notes](research_notes/Story%20fact%20check%20November%202026/oil_story.md)). A few items stay open, such as a possible revision in EIA's output series. The oil value is output times the Brent price, an upper bound rather than revenue. UNHCR's migration count is charted from 2018 because a new category starts that year.
 
+## A month of work, nine minutes of food
+
+**[Read the interactive story →](https://rosyteran.github.io/venezuela-data-stories/wage-vs-basket/)**
+
+Every month CENDAS-FVM, the research centre of Venezuela's teachers' federation, prices the food a family of five needs. In January 2013 that basket cost 2.3 monthly minimum wages. In October 2026 it cost 5,040. The story follows the base wage and the bonuses separately, because since 2022 the government has frozen the wage at Bs 130 and paid bonuses instead.
+
+![Feeding a family took 2.2 minimum wages. Now it takes 5,040](wage-vs-basket/charts/01-wages-needed.png)
+
+**Key findings**
+
+- In October 2026 a month's base minimum wage (Bs 130, about 14 US cents) bought a family about 9 minutes of food.
+- Since the official rate stopped being fixed in February 2018, 9 of 14 wage raises lost half their dollar value before the next raise. Those that did took a median of 66 days.
+- The last raise, on 15 March 2022, set the wage at Bs 130, worth about $30 that day.
+- With every bonus (US$240 a month since May 2026), a public-sector worker earned about a third of the cost of the basket (US$745 in October 2026). Bonuses do not count toward severance or holiday pay.
+
+**All charts** (click to open full size)
+
+| | | |
+|---|---|---|
+| [<img src="wage-vs-basket/charts/01-wages-needed.png" width="260" alt="Two paychecks, then five thousand">](wage-vs-basket/charts/01-wages-needed.png)<br>1. Two paychecks, then five thousand | [<img src="wage-vs-basket/charts/02-every-raise-melted.png" width="260" alt="Raises with a half-life">](wage-vs-basket/charts/02-every-raise-melted.png)<br>2. Raises with a half-life | [<img src="wage-vs-basket/charts/03-paid-in-bonuses.png" width="260" alt="A wage in name only">](wage-vs-basket/charts/03-paid-in-bonuses.png)<br>3. A wage in name only |
+
+**Behind the story:** a [fact check](research_notes/Story%20fact%20check%20November%202026/wage_story.md) that re-opened the source of every row and claim, with the [per-fact evidence](research_notes/Story%20fact%20check%20November%202026/wage_story_evidence/).
+
+> [!NOTE]
+> No ready-made wage or basket series exists. Both tables ([minimum_wage.csv](wage-vs-basket/public/minimum_wage.csv), [food_basket_cendas.csv](wage-vs-basket/public/food_basket_cendas.csv)) were typed in from decrees and press reports. Every row has a source URL, a confidence flag and a `fact_check` result. Food bonus amounts before November 2015 could not be sourced and were removed. No CENDAS report was found for May to December 2025.
+
 ## What is in this repo
 
 ```
@@ -74,6 +101,10 @@ oil-collapse/
   oil-collapse.ipynb       an earlier static version, ready for Google Colab
   public/                  Brent prices saved from FRED, for the browser app
   charts/                  the three charts as PNG files
+wage-vs-basket/
+  wage-vs-basket.py        the interactive story (marimo), published to the website
+  public/                  minimum wage decrees and CENDAS food basket, typed in by hand with sources
+  charts/                  the three main charts as PNG files
 pages/index.html           home page of the browser apps
 .github/workflows/pages.yml  builds the browser apps on every push to main
 reports/                   research reports and fact checks, one per topic
@@ -111,4 +142,6 @@ uv run --project ../../ai-finance-projects/venezuela-in-data --with jupyter jupy
 - Oil price: [FRED `DCOILBRENTEU`](https://fred.stlouisfed.org/series/DCOILBRENTEU), Brent spot price
 - Income and remittances: World Bank, [`NY.GDP.PCAP.KD`](https://data.worldbank.org/indicator/NY.GDP.PCAP.KD?locations=VE) and [`BX.TRF.PWKR.CD.DT`](https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT?locations=VE)
 - People abroad: [UNHCR Refugee Data Finder](https://www.unhcr.org/refugee-statistics/)
+- Minimum wage: Gaceta Oficial decrees as reported by the press and law firms, one source per row in [minimum_wage.csv](wage-vs-basket/public/minimum_wage.csv)
+- Food basket: CENDAS-FVM Canasta Alimentaria Familiar, from press reports, one source per row in [food_basket_cendas.csv](wage-vs-basket/public/food_basket_cendas.csv)
 - Decrees, dates and effects on people: listed with links in each report and its research notes

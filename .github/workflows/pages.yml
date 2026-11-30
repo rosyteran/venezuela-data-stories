@@ -31,14 +31,14 @@ jobs:
       - name: Build the vzdata wheel
         run: |
           uv build --wheel vzdata -o wheel
-          for story in bolivar-14-zeros oil-collapse; do
+          for story in bolivar-14-zeros oil-collapse wage-vs-basket; do
             mkdir -p "$story/public"
             cp wheel/vzdata-*.whl "$story/public/"
           done
 
       - name: Export the notebooks to WebAssembly
         run: |
-          for story in bolivar-14-zeros oil-collapse; do
+          for story in bolivar-14-zeros oil-collapse wage-vs-basket; do
             uvx --from 'marimo>=0.26' marimo export html-wasm "$story/$story.py" -o "site/$story" --mode run
           done
           cp pages/index.html site/index.html
