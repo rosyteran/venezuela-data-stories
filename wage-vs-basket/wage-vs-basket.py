@@ -106,9 +106,24 @@ async def _(mo):
 
 
     def tiles(stats):
-        """Stat tiles in a grid: four across on a wide screen, two rows of two on a phone."""
-        cells = "".join(s.text for s in stats)
-        return mo.Html(f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem">{cells}</div>')
+        """Number tiles from (value, label) pairs: the number first, its label below.
+
+        Built by hand rather than with mo.stat: mo.stat draws its card inside a shadow root, so
+        tiles in one row cannot be made the same height, and it always puts the label first.
+        Colors follow the page's text color, so the tiles work in light and dark mode.
+        """
+        import html
+
+        cells = "".join(
+            '<div style="display:flex;flex-direction:column;gap:0.35rem;padding:1rem 1.1rem;'
+            'border:1px solid color-mix(in srgb, currentColor 18%, transparent);border-radius:0.75rem">'
+            f'<div style="font-size:1.45rem;font-weight:700;line-height:1.2">{html.escape(str(value))}</div>'
+            f'<div style="font-size:0.85rem;line-height:1.35;opacity:0.75">{html.escape(str(label))}</div>'
+            "</div>"
+            for value, label in stats
+        )
+        # Grid rows stretch every tile to the tallest one; tiles wrap onto new rows on a phone.
+        return mo.Html(f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:0.75rem">{cells}</div>')
 
 
     def hover_rule(data, x, field, tooltip):
@@ -144,10 +159,10 @@ def _(basket, dollars, latest, mo, tiles):
     minutes = 30 * 24 * 60 / latest["wages_base"]
     tiles(
         [
-            mo.stat(value=f"{first['wages_base']:.1f} → {latest['wages_base']:,.0f}", label=f"minimum wages per month of a family's food, {first['label']} → {latest['label']}", bordered=True),
-            mo.stat(value=f"{minutes:.0f} minutes", label=f"of a family's food paid for by a month's base wage, {latest['label']}", bordered=True),
-            mo.stat(value=dollars(latest["base_old"] / latest["rate_old"]), label=f"the base wage, Bs 130 (bolívares), in dollars, {latest['label']}", bordered=True),
-            mo.stat(value=f"{dollars(latest['total_old'] / latest['rate_old'])} vs {dollars(latest['basket_usd'])}", label=f"wage plus bonuses vs the food basket, {latest['label']}", bordered=True),
+            (f"{first['wages_base']:.1f} → {latest['wages_base']:,.0f}", f"minimum wages per month of a family's food, {first['label']} → {latest['label']}"),
+            (f"{minutes:.0f} minutes", f"of a family's food paid for by a month's base wage, {latest['label']}"),
+            (dollars(latest["base_old"] / latest["rate_old"]), f"the base wage, Bs 130 (bolívares), in dollars, {latest['label']}"),
+            (f"{dollars(latest['total_old'] / latest['rate_old'])} vs {dollars(latest['basket_usd'])}", f"wage plus bonuses vs the food basket, {latest['label']}"),
         ]
     )
     return first, minutes
