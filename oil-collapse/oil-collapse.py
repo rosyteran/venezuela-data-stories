@@ -89,9 +89,24 @@ async def _(mo):
 
 
     def tiles(stats):
-        """Stat tiles in a grid: four across on a wide screen, two rows of two on a phone."""
-        cells = "".join(s.text for s in stats)
-        return mo.Html(f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem">{cells}</div>')
+        """Number tiles from (value, label) pairs: the number first, its label below.
+
+        Built by hand rather than with mo.stat: mo.stat draws its card inside a shadow root, so
+        tiles in one row cannot be made the same height, and it always puts the label first.
+        Colors follow the page's text color, so the tiles work in light and dark mode.
+        """
+        import html
+
+        cells = "".join(
+            '<div style="display:flex;flex-direction:column;gap:0.35rem;padding:1rem 1.1rem;'
+            'border:1px solid color-mix(in srgb, currentColor 18%, transparent);border-radius:0.75rem">'
+            f'<div style="font-size:1.45rem;font-weight:700;line-height:1.2">{html.escape(str(value))}</div>'
+            f'<div style="font-size:0.85rem;line-height:1.35;opacity:0.75">{html.escape(str(label))}</div>'
+            "</div>"
+            for value, label in stats
+        )
+        # Grid rows stretch every tile to the tallest one; tiles wrap onto new rows on a phone.
+        return mo.Html(f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:0.75rem">{cells}</div>')
 
 
     def hover_rule(data, x, field, tooltip):
@@ -128,10 +143,10 @@ def _(gdp_pc, mo, oil_value, people, tiles):
     gdp_drop = 1 - gdp_pc[low_gdp] / gdp_pc[2013]
     tiles(
         [
-            mo.stat(value="303 billion barrels", label="proven reserves in 2023, the largest in the world", bordered=True),
-            mo.stat(value=f"${oil_value[2013]:.0f}bn → ${oil_value[2020]:.0f}bn", label="oil value, 2013 → 2020", bordered=True),
-            mo.stat(value=f"−{gdp_drop:.0%}", label=f"income per person, 2013 → {low_gdp}", bordered=True),
-            mo.stat(value=f"{people.iloc[-1] / 1e6:.1f} million", label=f"Venezuelans abroad, {int(people.index[-1])}", bordered=True),
+            ("303 billion barrels", "proven reserves in 2023, the largest in the world"),
+            (f"${oil_value[2013]:.0f}bn → ${oil_value[2020]:.0f}bn", "oil value, 2013 → 2020"),
+            (f"−{gdp_drop:.0%}", f"income per person, 2013 → {low_gdp}"),
+            (f"{people.iloc[-1] / 1e6:.1f} million", f"Venezuelans abroad, {int(people.index[-1])}"),
         ]
     )
     return gdp_drop, low_gdp, oil_drop

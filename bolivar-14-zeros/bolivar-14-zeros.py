@@ -80,9 +80,24 @@ async def _(mo):
 
 
     def tiles(stats):
-        """Stat tiles in a grid: four across on a wide screen, two rows of two on a phone."""
-        cells = "".join(s.text for s in stats)
-        return mo.Html(f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem">{cells}</div>')
+        """Number tiles from (value, label) pairs: the number first, its label below.
+
+        Built by hand rather than with mo.stat: mo.stat draws its card inside a shadow root, so
+        tiles in one row cannot be made the same height, and it always puts the label first.
+        Colors follow the page's text color, so the tiles work in light and dark mode.
+        """
+        import html
+
+        cells = "".join(
+            '<div style="display:flex;flex-direction:column;gap:0.35rem;padding:1rem 1.1rem;'
+            'border:1px solid color-mix(in srgb, currentColor 18%, transparent);border-radius:0.75rem">'
+            f'<div style="font-size:1.45rem;font-weight:700;line-height:1.2">{html.escape(str(value))}</div>'
+            f'<div style="font-size:0.85rem;line-height:1.35;opacity:0.75">{html.escape(str(label))}</div>'
+            "</div>"
+            for value, label in stats
+        )
+        # Grid rows stretch every tile to the tallest one; tiles wrap onto new rows on a phone.
+        return mo.Html(f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:0.75rem">{cells}</div>')
 
 
     def hover_rule(data, x, field, tooltip):
@@ -160,10 +175,10 @@ def _(
 
     tiles(
         [
-            mo.stat(value=f"${saved_2007:,.0f}", label="1,000,000 bolívares at the end of 2007", bordered=True),
-            mo.stat(value="1 billionth of a cent", label=f"the same savings, {last['date']:%B %Y}", bordered=True),
-            mo.stat(value=f"{total_zeros} zeros", label="removed from the currency, 2008-2021", bordered=True),
-            mo.stat(value=f"{big_number(rise)}×", label="rise in the price of a dollar since 2007", bordered=True),
+            (f"${saved_2007:,.0f}", "1,000,000 bolívares at the end of 2007"),
+            ("1 billionth of a cent", f"the same savings, {last['date']:%B %Y}"),
+            (f"{total_zeros} zeros", "removed from the currency, 2008-2021"),
+            (f"{big_number(rise)}×", "rise in the price of a dollar since 2007"),
         ]
     )
     return detected, factor_today, rise, total_zeros
@@ -549,9 +564,9 @@ def _(
         [
             tiles(
                 [
-                    mo.stat(value=f"${save_amount.value:,.0f}", label=f"changed into bolívares, end of {save_year.value}", bordered=True),
-                    mo.stat(value=money(worth_now), label=f"worth on {last['date']:%d %b %Y}", bordered=True),
-                    mo.stat(value=_lost, label="of the value lost", bordered=True),
+                    (f"${save_amount.value:,.0f}", f"changed into bolívares, end of {save_year.value}"),
+                    (money(worth_now), f"worth on {last['date']:%d %b %Y}"),
+                    (_lost, "of the value lost"),
                 ]
             ),
             show(fig_savings, "FRED series DEXVZUS via vzdata; no interest assumed"),
