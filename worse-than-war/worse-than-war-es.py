@@ -339,6 +339,7 @@ def _(cpi, ledger, mo, num):
     _r = ledger.set_index("case")
     _cr = _r.loc["PDVSA-Cripto"]
     _s = cpi.set_index("year")["score"]
+    _rk = cpi.set_index("year")["rank"]
     _src = lambda case, name: f"[{name}]({_r.loc[case, 'source_url']})"
     mo.md(
         rf"""
@@ -346,7 +347,7 @@ def _(cpi, ledger, mo, num):
 
     El monto más grande no tiene sentencia. En el caso PDVSA-Cripto se acusa a funcionarios de la petrolera estatal y a otros de despachar petróleo cuyo pago nunca llegó al Tesoro. Al abrirse el juicio en Caracas en abril de 2026, la fiscalía calculó el daño en **{num(_cr['amount_usd_bn'] * 1000)} millones de dólares**, y luego la Procuraduría lo elevó a 23.000 millones ([CriptoNoticias]({_cr['source_url']})). Transparencia Venezuela y Ecoanalítica calcularon en 16.960 millones de dólares el ingreso petrolero que debió llegar al Estado entre 2020 y comienzos de 2023 y no llegó ([informe](https://transparenciave.org/wp-content/uploads/2023/10/informePDVSCRIPTO_OCT2023.pdf)).
 
-    Transparencia Internacional califica a los países de 0, muy corrupto, a 100, muy limpio. La puntuación de Venezuela fue bajando durante el colapso: {_s[2012]} en 2012, {_s[2016]} en 2016, {_s[2020]} en 2020 y {_s[2025]} en 2025, cuando ocupó el puesto 180 de 182 países ([Transparencia Internacional]({cpi['source_url'].iloc[-1]})).
+    Transparencia Internacional califica a los países de 0, muy corrupto, a 100, muy limpio. La puntuación de Venezuela fue bajando durante el colapso: {_s[2012]} en 2012, {_s[2016]} en 2016, {_s[2020]} en 2020 y {_s[2025]} en 2025. Su puesto bajó del {_rk[2012]} en 2012 al {_rk[2025]} de 182 países en 2025 ([Transparencia Internacional]({cpi['source_url'].iloc[-1]})).
     """
     )
 
