@@ -78,8 +78,14 @@ async def _(mo):
 
 
     def show(chart, source):
-        note = f'<span style="font-size:0.8em;color:{T.text_secondary}">Source: {source}. Hover for exact values.</span>'
+        note = f'<span style="font-size:0.8em;color:{T.text_secondary}">Source: {source}. Hover or tap for exact values.</span>'
         return mo.vstack([chart, mo.md(note)], gap=0.25)
+
+
+    def tiles(stats):
+        """Stat tiles in a grid: four across on a wide screen, two rows of two on a phone."""
+        cells = "".join(s.text for s in stats)
+        return mo.Html(f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem">{cells}</div>')
 
 
     def hover_rule(data, x, field, tooltip):
@@ -105,23 +111,22 @@ async def _(mo):
         people,
         remittances,
         show,
+        tiles,
     )
 
 
 @app.cell
-def _(gdp_pc, mo, oil_value, people):
+def _(gdp_pc, mo, oil_value, people, tiles):
     low_gdp = int(gdp_pc.loc[2013:].idxmin())
     oil_drop = 1 - oil_value[2020] / oil_value[2013]
     gdp_drop = 1 - gdp_pc[low_gdp] / gdp_pc[2013]
-    mo.hstack(
+    tiles(
         [
             mo.stat(value="303 billion barrels", label="proven reserves in 2023, the largest in the world", bordered=True),
             mo.stat(value=f"${oil_value[2013]:.0f}bn → ${oil_value[2020]:.0f}bn", label="value of the oil pumped, 2013 → 2020", bordered=True),
             mo.stat(value=f"−{gdp_drop:.0%}", label=f"income per person, 2013 → {low_gdp}", bordered=True),
             mo.stat(value=f"{people.iloc[-1] / 1e6:.1f} million", label=f"Venezuelans abroad, {int(people.index[-1])}", bordered=True),
-        ],
-        widths="equal",
-        gap=1,
+        ]
     )
     return gdp_drop, low_gdp, oil_drop
 
@@ -133,7 +138,7 @@ def _(mo):
 
     After 2013 the value of the oil Venezuela pumped fell by more than 90%, and income per person by almost three quarters. Millions of Venezuelans left.
 
-    Hover over any chart to read the exact values.
+    Hover over or tap any chart to read the exact values.
     """)
 
 
@@ -229,7 +234,7 @@ def _(T, alt, frame, kbd, show):
 def _(before, kbd, mo, share_before):
     mo.md(
         rf"""
-    From 2013 to 2018, before the sanctions on PDVSA in January 2019, production fell from {kbd[2013]:,.0f} to {kbd[2018]:,.0f} thousand barrels a day, down **{before / kbd[2013]:.0%}**. That was **{share_before:.0%}**, just over half, of everything lost between 2013 and 2020. The 2013-2018 years include the August 2017 US financial sanctions. The sanctions then deepened the fall: output dropped by {1 - kbd[2019] / kbd[2018]:.0%} in 2019 and {1 - kbd[2020] / kbd[2019]:.0%} in 2020.
+    From 2013 to 2018, before the sanctions on PDVSA in January 2019, production fell from {kbd[2013]:,.0f} to {kbd[2018]:,.0f} thousand barrels a day, down **{before / kbd[2013]:.0%}**. That was **{share_before:.0%}**, just over half, of everything lost between 2013 and 2020. The 2013-2018 years include the 2017 US financial sanctions. The sanctions then deepened the fall: output dropped by {1 - kbd[2019] / kbd[2018]:.0%} in 2019 and {1 - kbd[2020] / kbd[2019]:.0%} in 2020.
 
     How much the 2017 US financial sanctions affected output is debated, so this story marks the year without measuring it.
     """
@@ -294,7 +299,7 @@ def _(mo):
 
     ## 4. From oil to people
 
-    The three panels show the value of the oil Venezuela pumped, the income of the average Venezuelan, and the number of Venezuelans living abroad. Hover over one panel to see the same year in all three.
+    The three panels show the value of the oil Venezuela pumped, the income of the average Venezuelan, and the number of Venezuelans living abroad. Hover over or tap one panel to see the same year in all three.
     """)
 
 
@@ -461,7 +466,7 @@ def _(mo):
     - **Remittances:** World Bank personal remittances received (`BX.TRF.PWKR.CD.DT`).
     - **Events:** the 2017 US financial sanctions and the January 2019 PDVSA sanctions are dated from the [research notes](https://github.com/rosyteran/venezuela-data-stories/blob/main/research_notes/Venezuela%20data%20story%20ideas/oil_gdp_corruption.md). The exact date of the 2017 order was not confirmed there. The PDVSA sanctions (28 January 2019, [US Treasury](https://home.treasury.gov/news/press-releases/sm594)) and the Chevron licence (26 November 2022, [US Treasury](https://home.treasury.gov/news/press-releases/jy1127)) are confirmed by Treasury press releases. The 2026 production figures come from secondary press.
     - **Indexed chart (section 3):** both lines are divided by their 2013 value, so they share one scale instead of two axes.
-    - **Fact check.** Every claim was checked against its source on 29 November 2026 ([notes](https://github.com/rosyteran/venezuela-data-stories/blob/main/research_notes/Story%20fact%20check%20November%202026/oil_story.md)). Still open: the Statista export share and the IDB page (both blocked), and whether EIA has revised its series (one EIA page gives 742,000 barrels a day for 2023, against 770,500 in the data used here).
+    - **Fact check.** Claims were checked against their sources on 29 November 2026 ([notes](https://github.com/rosyteran/venezuela-data-stories/blob/main/research_notes/Story%20fact%20check%20November%202026/oil_story.md)), except two pages that were blocked: the Statista export share and the IDB page. One check is open: whether EIA has revised its series. One EIA page gives 742,000 barrels a day for 2023, against 770,500 in the data used here.
     """
             )
         }

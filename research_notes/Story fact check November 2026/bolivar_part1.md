@@ -1,6 +1,6 @@
 # Fact check: bolivar-14-zeros, part 1 (intro through "Sources disagree on how bad 2018 was")
 
-File: /Users/christinestraub/Workstation/rosy-workspace/data-stories/bolivar-14-zeros/bolivar-14-zeros.py
+File: bolivar-14-zeros/bolivar-14-zeros.py
 Fetch date for all evidence: 2026-11-29. Method: blog-factcheck (tiers T1-T5). Story not edited.
 Fetch tool returns summaries, so quotes are what the tool returned. Bloomberg, KPMG, PwC, Focus Economics, WEF, Business Standard, Wayback returned 403/blocked/denied: marked accordingly.
 

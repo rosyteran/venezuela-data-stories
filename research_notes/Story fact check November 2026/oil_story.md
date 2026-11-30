@@ -1,6 +1,6 @@
 # Verification Report: The most oil on Earth, and almost none of it pumped
 
-**File**: /Users/christinestraub/Workstation/rosy-workspace/data-stories/oil-collapse/oil-collapse.py
+**File**: oil-collapse/oil-collapse.py
 **Run date / fetch date**: 2026-11-29
 **Claims found**: 31
 **Verified**: 15 | **Paraphrase**: 5 | **Weak**: 4 | **Not Found**: 2 | **Unverified**: 5

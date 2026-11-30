@@ -49,7 +49,7 @@
 
 ## Part 1: claims in the story text
 
-**File**: /Users/christinestraub/Workstation/rosy-workspace/data-stories/wage-vs-basket/wage-vs-basket.py
+**File**: wage-vs-basket/wage-vs-basket.py
 **Fetch date**: 2026-11-29. Scope: prose claims only (computed values skipped).
 **Claims found**: 15
 **Verified**: 4 | **Paraphrase**: 4 | **Weak**: 3 | **Not Found**: 0 | **Unverified**: 4 (1 contradicted in part, see #2)

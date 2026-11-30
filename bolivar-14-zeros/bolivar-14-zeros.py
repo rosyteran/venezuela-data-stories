@@ -69,8 +69,14 @@ async def _(mo):
 
 
     def show(chart, source):
-        note = f'<span style="font-size:0.8em;color:{T.text_secondary}">Source: {source}. Hover for exact values.</span>'
+        note = f'<span style="font-size:0.8em;color:{T.text_secondary}">Source: {source}. Hover or tap for exact values.</span>'
         return mo.vstack([chart, mo.md(note)], gap=0.25)
+
+
+    def tiles(stats):
+        """Stat tiles in a grid: four across on a wide screen, two rows of two on a phone."""
+        cells = "".join(s.text for s in stats)
+        return mo.Html(f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem">{cells}</div>')
 
 
     def hover_rule(data, x, field, tooltip):
@@ -117,6 +123,7 @@ async def _(mo):
         pd,
         retrieved,
         show,
+        tiles,
     )
 
 
@@ -131,6 +138,7 @@ def _(
     last,
     math,
     mo,
+    tiles,
 ):
     # Check the headline before telling it: the three cuts must multiply to 10^14.
     detected = detect_redenominations(fx.set_index("date")["rate_reported"])
@@ -144,15 +152,13 @@ def _(
     saved_2007 = 1_000_000 / end_2007["rate_old_bolivares"]
     saved_now = 1_000_000 / last["rate_old_bolivares"]
 
-    mo.hstack(
+    tiles(
         [
             mo.stat(value=f"${saved_2007:,.0f}", label="1,000,000 bolívares at the end of 2007", bordered=True),
             mo.stat(value="1 billionth of a cent", label=f"the same savings, {last['date']:%B %Y}", bordered=True),
             mo.stat(value=f"{total_zeros} zeros", label="removed from the currency, 2008-2021", bordered=True),
             mo.stat(value=f"{big_number(rise)}×", label="rise in the price of a dollar since 2007", bordered=True),
-        ],
-        widths="equal",
-        gap=1,
+        ]
     )
     return detected, factor_today, total_zeros
 
@@ -162,7 +168,7 @@ def _(mo):
     mo.md(r"""
     Venezuela's government removed zeros from the currency three times, in 2008, 2018 and 2021: **14 zeros** in all. Each cut was meant to make prices readable again, and each time inflation brought the zeros back, because the government kept paying its bills by printing money.
 
-    Hover over any chart to read the exact values.
+    Hover over or tap any chart to read the exact values.
     """)
 
 
@@ -228,7 +234,7 @@ def _(detected, factor_today, mo, total_zeros):
                 rf"""
     The exchange-rate series (FRED `DEXVZUS`) already quotes pre-2008 rates in the 2008 currency, so `vzdata` multiplies them by 1,000: that is the 2008 cut, 3 zeros. The 2018 and 2021 cuts show up in the data as one-day drops of the rate, found on **{detected[0][0]:%d %B %Y}** ({detected[0][1]} zeros) and **{detected[1][0]:%d %B %Y}** ({detected[1][1]} zeros). The 2021 date is the first trading day after the cut took effect on Friday 1 October.
 
-    3 + {detected[0][1]} + {detected[1][1]} = **{total_zeros} zeros**, and one bolívar today equals {factor_today:.0e} bolívares of 2007 (100 trillion). The notebook stops with an error if any of these checks fails.
+    3 + {detected[0][1]} + {detected[1][1]} = **{total_zeros} zeros**, and one bolívar today equals 100 trillion bolívares of 2007. The notebook stops with an error if any of these checks fails.
     """
             ),
         }
@@ -287,9 +293,10 @@ def _(
     )
     _cuts = pd.DataFrame([{"date": d, "label": f"{d:%b %Y}: −{z} zeros"} for d, z in REDENOMINATIONS])
     _cut_rules = alt.Chart(_cuts).mark_rule(color=T.axis, strokeDash=[3, 3]).encode(x="date:T")
+    # The 2018 label sits on a second row so it cannot run into the 2008 label on a narrow screen.
     _cut_text = alt.Chart(_cuts.iloc[[0, 2]]).mark_text(align="left", dx=4, y=8, fontSize=11, color=T.text_secondary).encode(
         x="date:T", text="label:N"
-    ) + alt.Chart(_cuts.iloc[[1]]).mark_text(align="right", dx=-4, y=8, fontSize=11, color=T.text_secondary).encode(x="date:T", text="label:N")
+    ) + alt.Chart(_cuts.iloc[[1]]).mark_text(align="right", dx=-4, y=24, fontSize=11, color=T.text_secondary).encode(x="date:T", text="label:N")
 
     # In February 2018 the official series stops quoting a fixed rate and starts quoting an auction rate (DICOM).
     _jump = fx.loc[[(fx["rate_reported"] / fx["rate_reported"].shift()).idxmax()]]
@@ -482,6 +489,7 @@ def _(
     save_amount,
     save_year,
     show,
+    tiles,
 ):
     _start = fx[fx["date"].dt.year == int(save_year.value)].iloc[-1]
     _path = fx[fx["date"] >= _start["date"]].set_index("date")["rate_old_bolivares"].resample("W").last().dropna()
@@ -525,14 +533,12 @@ def _(
     )
     mo.vstack(
         [
-            mo.hstack(
+            tiles(
                 [
                     mo.stat(value=f"${save_amount.value:,.0f}", label=f"changed into bolívares, end of {save_year.value}", bordered=True),
                     mo.stat(value=money(worth_now), label=f"worth on {last['date']:%d %b %Y}", bordered=True),
                     mo.stat(value=_lost, label="of the value lost", bordered=True),
-                ],
-                widths="equal",
-                gap=1,
+                ]
             ),
             show(fig_savings, "FRED series DEXVZUS via vzdata; no interest assumed"),
         ]
@@ -661,7 +667,7 @@ def _(mo, retrieved):
                 rf"""
     **Data:** FRED series `DEXVZUS` (Federal Reserve Bank of St. Louis), the official bolívar per US dollar rate, and IMF World Economic Outlook series `PCPIPCH`, annual inflation. Both are downloaded and cleaned by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) (data retrieved {retrieved}).
 
-    - **Official rate.** Every dollar value here uses the official rate. Until 2018 the government fixed it, and the street rate was much higher, so these figures understate how fast bolívares lost value before 2018.
+    - **Official rate.** Dollar values in the charts and the savings calculator use the official rate. Until 2018 the government fixed it, and the street rate was much higher, so these figures understate how fast bolívares lost value before 2018. Other dollar figures state which rate they use.
     - **Inflation sources disagree.** Sources disagree on how high inflation was in 2018. The IMF's current series gives about 65,000% for 2018. The central bank (BCV) reported 130,060%, the opposition-led National Assembly about 1.7 million%, and an early IMF estimate 929,790% ([Wikipedia, Hyperinflation in Venezuela](https://en.wikipedia.org/wiki/Hyperinflation_in_Venezuela), a secondary source that collects all of them). The BCV stopped publishing inflation data for several years (sources date the gap from 2015 or 2016) and released it only in May 2019. Whichever source you trust, prices rose by tens of thousands of percent in one year. The chart uses the IMF WEO series as downloaded by `vzdata` (65,374% for 2018, an annual average). Older IMF vintages differ widely: the October 2018 WEO projected 1.37 million %. The BCV and National Assembly figures are December over December.
     - **Secondary and unfetched sources.** Several numbers come from news articles or Wikipedia rather than primary documents. Some pages blocked automated checks, so these figures rest on earlier research or search snippets: the Bloomberg August 2018 article, the UNHCR and Colombia migration figures and the NPR article on Turkey. Check them against the original before republishing.
     - **Hand-entered comparisons.** The zeros-by-country chart uses ratios from Wikipedia's "Redenomination" page. Germany's total counts the single 1923 cut. Argentina and Peru are sums of their cuts.

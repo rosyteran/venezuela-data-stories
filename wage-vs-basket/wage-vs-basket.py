@@ -95,8 +95,14 @@ async def _(mo):
 
 
     def show(chart, source):
-        note = f'<span style="font-size:0.8em;color:{T.text_secondary}">Source: {source}. Hover for exact values.</span>'
+        note = f'<span style="font-size:0.8em;color:{T.text_secondary}">Source: {source}. Hover or tap for exact values.</span>'
         return mo.vstack([chart, mo.md(note)], gap=0.25)
+
+
+    def tiles(stats):
+        """Stat tiles in a grid: four across on a wide screen, two rows of two on a phone."""
+        cells = "".join(s.text for s in stats)
+        return mo.Html(f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem">{cells}</div>')
 
 
     def hover_rule(data, x, field, tooltip):
@@ -127,18 +133,16 @@ def _(basket):
 
 
 @app.cell
-def _(basket, dollars, latest, mo):
+def _(basket, dollars, latest, mo, tiles):
     first = basket.iloc[0]
     minutes = 30 * 24 * 60 / latest["wages_base"]
-    mo.hstack(
+    tiles(
         [
             mo.stat(value=f"{first['wages_base']:.1f} → {latest['wages_base']:,.0f}", label=f"minimum wages to buy a family's food for a month, {first['label']} → {latest['label']}", bordered=True),
             mo.stat(value=f"{minutes:.0f} minutes", label=f"of that food a month's base wage bought in {latest['label']}", bordered=True),
             mo.stat(value=dollars(latest["base_old"] / latest["rate_old"]), label=f"the base wage (Bs 130) in dollars, {latest['label']}", bordered=True),
             mo.stat(value=f"{dollars(latest['total_old'] / latest['rate_old'])} vs {dollars(latest['basket_usd'])}", label=f"wage plus bonuses vs the food basket, {latest['label']}", bordered=True),
-        ],
-        widths="equal",
-        gap=1,
+        ]
     )
     return first, minutes
 
@@ -153,7 +157,7 @@ def _(first, latest, minutes, mo):
 
     No worker lives on the base wage alone. Since 2022 the government has frozen the wage and paid bonuses instead. This story shows both, because the difference matters: bonuses do not count toward severance or holiday pay.
 
-    Hover over any chart to read the exact values.
+    Hover over or tap any chart to read the exact values.
     """
     )
 
@@ -163,7 +167,7 @@ def _(mo):
     mo.md(r"""
     ## 1. Two paychecks, then five thousand
 
-    The chart counts how many monthly minimum wages the CENDAS food basket cost. Both are in bolívares, so the count needs no exchange rate. The scale is logarithmic: each gridline is ten times the one below.
+    The chart counts how many monthly minimum wages the CENDAS food basket cost. Where CENDAS gave a bolívar figure, both are in bolívares and the count needs no exchange rate. Where it gave only dollars (most months from 2022), the wage is converted at the official rate. The scale is logarithmic: each gridline is ten times the one below.
     """)
 
 
@@ -256,7 +260,7 @@ def _(T, alt, dollars, frame, fx, hover_rule, in_force, pd, show, wages):
     _x = alt.X("date:T", title=None, axis=alt.Axis(format="%Y", tickCount=9))
     _y = alt.Y("usd:Q", title="US$ a month (log scale)", scale=alt.Scale(type="log", domain=[0.05, 100]), axis=alt.Axis(format="$,.2~f"))
     _line = alt.Chart(_days).mark_line(color=T.series[0], strokeWidth=2, interpolate="step-after").encode(x=_x, y=_y)
-    _dots = alt.Chart(_decrees).mark_point(filled=True, size=70, color=T.series[1], stroke=T.surface, strokeWidth=1.5, opacity=1).encode(
+    _dots = alt.Chart(_decrees[["date", "effective_date", "usd", "text"]]).mark_point(filled=True, size=70, color=T.series[1], stroke=T.surface, strokeWidth=1.5, opacity=1).encode(
         x=_x, y=_y, tooltip=[alt.Tooltip("effective_date:T", title="Raise", format="%d %b %Y"), alt.Tooltip("text:N", title="New wage")]
     )
     _rule, _pick = hover_rule(_days, _x, "date", [alt.Tooltip("date:T", title="Day", format="%d %b %Y"), alt.Tooltip("text:N", title="Base wage")])
@@ -284,7 +288,7 @@ def _(dollars, floating_from, halving, in_force, mo, pd, wages):
         rf"""
     Raises came fast: {len(halving)} since {floating_from:%B %Y}. Most did not last. A raise that lost half its value did so in a median of **{halving.median():.0f} days**.
 
-    The last raise, on 15 March 2022, set the base wage at Bs 130, worth about **{dollars(_then['base_old'] / _then['rate_old'])}** that day. At today's official rate the same Bs 130 is worth **{dollars(_now['base_old'] / _now['rate_old'])}**.
+    The last raise, on 15 March 2022, set the base wage at Bs 130, worth about **\{dollars(_then['base_old'] / _then['rate_old'])}** that day. At today's official rate the same Bs 130 is worth **\{dollars(_now['base_old'] / _now['rate_old'])}**.
     """
     )
 
@@ -320,7 +324,7 @@ def _(T, alt, basket, dollars, frame, fx, in_force, pd, show, wages):
     ).transform_calculate(part_order=f"indexof({_parts}, datum.part)")
     _b = basket[basket["end"] >= "2022-03-01"].dropna(subset=["basket_usd"]).assign(part="CENDAS food basket")
     _b["text"] = _b["basket_usd"].map(dollars)
-    _line = alt.Chart(_b).mark_line(color=T.text, strokeWidth=2, point=alt.OverlayMarkDef(size=30, filled=True, color=T.text)).encode(
+    _line = alt.Chart(_b[["end", "basket_usd", "part", "text", "label"]]).mark_line(color=T.text, strokeWidth=2, point=alt.OverlayMarkDef(size=30, filled=True, color=T.text)).encode(
         x=alt.X("yearmonth(end):T"), y=alt.Y("basket_usd:Q"), color=alt.Color("part:N"),
         tooltip=[alt.Tooltip("label:N", title="Month"), alt.Tooltip("text:N", title="Food basket")],
     )
@@ -391,7 +395,7 @@ def _(T, alt, basket, frame, mo, pd, pick_month, show):
         "Grey bar: a 30-day month. The basket feeds a family of five",
         height=110,
     )
-    mo.vstack([show(_fig, "CENDAS-FVM; minimum wage decrees"), mo.md(f"*{_row['notes']}* ([source]({_row['source_url']}), {_row['confidence']} confidence)")])
+    mo.vstack([show(_fig, "CENDAS-FVM; minimum wage decrees"), mo.md(f"CENDAS figure for {_row['label']}: [source]({_row['source_url']}).")])
 
 
 @app.cell(hide_code=True)

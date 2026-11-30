@@ -1,12 +1,12 @@
 # Venezuela data stories
 
-Data stories about how economic mismanagement changed daily life in Venezuela: money, prices, wages, savings, oil and migration. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites every number to a source. **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)**
+Data stories about how economic mismanagement changed daily life in Venezuela: money, prices, wages, savings, oil and migration. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites its numbers to sources. **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)**
 
 | Story | Question | Read it | Other versions | Status |
 |---|---|---|---|---|
 | [Fourteen zeros](#fourteen-zeros) | Venezuela removed 14 zeros from the bolívar in 2008, 2018 and 2021. Why did the zeros keep coming back? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/bolivar-14-zeros/) | [Static notebook](bolivar-14-zeros/bolivar-14-zeros.ipynb)  [run locally](#run-the-notebooks) | Done, [fact-checked](reports/Bol%C3%ADvar%20story%20fact%20check.md) |
 | [The most oil on Earth](#the-most-oil-on-earth-and-almost-none-of-it-pumped) | Venezuela has the world's largest oil reserves. Why did its oil money vanish, and what did that do to its people? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/) | [Static notebook](oil-collapse/oil-collapse.ipynb)  [Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/oil_story.md) (a few open items) |
-| [A month of work, nine minutes of food](#a-month-of-work-nine-minutes-of-food) | In 2013, two minimum wages fed a family for a month. By 2026 it took five thousand. How did a wage lose a race with a bag of groceries? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/wage-vs-basket/) | — | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/wage_story.md) (a few open items) |
+| [A month of work, nine minutes of food](#a-month-of-work-nine-minutes-of-food) | In 2013, two minimum wages fed a family for a month. By 2026 it took five thousand. How did a wage lose a race with a bag of groceries? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/wage-vs-basket/) | none | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/wage_story.md) (a few open items) |
 
 ## Fourteen zeros
 
@@ -22,7 +22,7 @@ Venezuela cut 3 zeros in 2008, 5 in 2018 and 6 in 2021. One bolívar today equal
 - The 2018 cut removed 5 zeros. The official devaluation that launched the new currency added back 1.4 of them in two weeks. Measured from the rate on the day of the cut, all 5 were back in 709 days, by 29 July 2020.
 - The 2021 cut removed 6 zeros. 2.3 of them were back by November 2026.
 - 1,000,000 bolívares saved at the end of 2007 were worth $466. In November 2026 they were worth about one billionth of a cent.
-- By 2021, cash was only about 2–3% of the money supply, according to Al Jazeera (citing the central bank) and Ecoanalítica. People paid in dollars instead: Ecoanalítica found the share of commercial transactions in foreign currency grew from 5% in 2012 to about 66% in 2021.
+- By 2021, cash was only about 2-3% of the money supply, according to Al Jazeera (citing the central bank) and Ecoanalítica. People paid in dollars instead: Ecoanalítica found the share of commercial transactions in foreign currency grew from 5% in 2012 to about 66% in 2021.
 
 **All charts** (click to open full size)
 
@@ -38,7 +38,7 @@ Venezuela cut 3 zeros in 2008, 5 in 2018 and 6 in 2021. One bolívar today equal
 
 ## The most oil on Earth, and almost none of it pumped
 
-**[Read the interactive story →](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/)** · [static notebook](oil-collapse/oil-collapse.ipynb) · [Open in Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb)**
+**[Read the interactive story →](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/)** · [static notebook](oil-collapse/oil-collapse.ipynb) · [Open in Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb)
 
 Venezuela has the largest proven oil reserves in the world. In 2013 the oil it pumped was worth about $99 billion a year at world prices. By 2020 it was worth about $8 billion. The story follows the chain from oil to money to people.
 
@@ -46,7 +46,7 @@ Venezuela has the largest proven oil reserves in the world. In 2013 the oil it p
 
 **Key findings**
 
-- Just over half (51%) of the 2013–2020 fall in output came before the January 2019 US sanctions on PDVSA, the state oil company.
+- Just over half (51%) of the 2013-2020 fall in output came before the January 2019 US sanctions on PDVSA, the state oil company.
 - From 2016 to 2018 the Brent oil price rose 63%, but Venezuela's output fell 34%. The fall was not just about price.
 - Between 2013 and 2020 the value of Venezuela's oil fell about 92%, and income per person fell about 73%, to its lowest level since the World Bank series began in 1960.
 - By 2026 UNHCR counted about 7.7 million Venezuelans abroad. In 2025 they sent home $4.3 billion, about 18% of the value of the country's oil output that year.
