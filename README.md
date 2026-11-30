@@ -1,6 +1,6 @@
 # Venezuela data stories
 
-Seven data stories, in English and Spanish, on how economic mismanagement changed daily life in Venezuela. Each one is an interactive notebook that runs in your browser, draws its charts from public data (much of it downloaded by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data), a Python pipeline that fetches the official series) and cites every number to a source.
+Eight data stories, in English and Spanish, on how economic mismanagement changed daily life in Venezuela. Each one is an interactive notebook that runs in your browser, draws its charts from public data (much of it downloaded by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data), a Python pipeline that fetches the official series) and cites every number to a source.
 
 Several series here exist nowhere else as free data: the street dollar rate, the minimum wage against the food basket, and the four 2018 inflation figures were typed in by hand from decrees and press reports, one source per row. Each story links its sources and fact checks below.
 
@@ -17,6 +17,7 @@ Nothing to install: the stories run in the browser. Code is [MIT](LICENSE); text
 | [The dollar with two prices](#the-dollar-with-two-prices) | Venezuela fixed the price of a dollar in 2003, and the street set its own. How far apart did the two prices drift? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/street-dollar/) | [Español](https://rosyteran.github.io/venezuela-data-stories/street-dollar/es/) | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/street_dollar_snapshots.md) (a few open items) |
 | [Worse than a war](#worse-than-a-war) | Venezuela's economy shrank more than in the Great Depression or in a civil war. Where did it go? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/worse-than-war/) | [Español](https://rosyteran.github.io/venezuela-data-stories/worse-than-war/es/) | Done, [fact-checked](research_notes/Worse%20than%20a%20war%20November%202026/sources_and_checks.md) (two open items) |
 | [The customer that came back](#the-customer-that-came-back) | For decades the US bought more of Venezuela's oil than anyone. Sanctions cut it to zero. Why was the US buying more again in 2026 than in 2017? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/oil-customer/) | [Español](https://rosyteran.github.io/venezuela-data-stories/oil-customer/es/) | Draft, [sources and checks](research_notes/The%20customer%20that%20came%20back%20November%202026/sources_and_checks.md) |
+| [Gold leaving the vault](#gold-leaving-the-vault) | In 2013 Venezuela's central bank held 368 tonnes of gold. Where did more than half of it go, and who paid for the gold that came out of the mines? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/gold-vault/) | [Español](https://rosyteran.github.io/venezuela-data-stories/gold-vault/es/) | Draft, [sources and checks](research_notes/Gold%20leaving%20the%20vault%20November%202026/sources_and_checks.md) |
 
 ## Fourteen zeros
 
@@ -202,6 +203,32 @@ For half a century the United States was the biggest buyer of Venezuela's oil. S
 
 **About the data:** US imports are the EIA's own series ([us_crude_imports_monthly.csv](oil-customer/public/us_crude_imports_monthly.csv)). The EIA has no figure for June 2019 to December 2022; the story counts those months as zero. Every executive order and licence in [events.csv](oil-customer/public/events.csv) has its source and the quoted passage; the 2025 Chevron licence and Maduro's capture are cited to the press.
 
+## Gold leaving the vault
+
+**[Read the interactive story →](https://rosyteran.github.io/venezuela-data-stories/gold-vault/)**
+
+In 2013 Venezuela's central bank held 368 tonnes of gold. By June 2018 it held 161, and then it stopped reporting the figure. The story follows the gold out of the vault, out of the mines of the Orinoco Mining Arc, and into a court case over the gold held at the Bank of England.
+
+![The central bank lost 56% of its gold between 2013 and 2018](gold-vault/charts/01-the-vault.png)
+
+**Key findings**
+
+- The central bank's gold fell from 367.6 tonnes at the end of 2013 to 161.2 tonnes in June 2018, the last month it reported the figure to the IMF. Its own accounts record $6.9 billion of gold transactions out of the reserves from 2014 to 2016.
+- By 2018 gold was 64% of the central bank's reserves ($5.7 billion of $8.8 billion), because everything else had gone faster. In 2008 it had been 22%.
+- In 2018 the customs of the United Arab Emirates and Turkey recorded 68.3 tonnes of gold from Venezuela, worth about $2.7 billion. After US sanctions on the gold sector, the central bank and Minerven, those records fall to almost nothing.
+- A UN fact-finding mission recorded 832 possible violent deaths in the mining region from 2014 to 2022, 237 of them alleged killings by state agents, and reported child labour and a malaria epidemic in the mines.
+- The gold at the Bank of England, about $1.95 billion according to the UK Supreme Court in 2021, is still frozen by a court case over who controls the central bank.
+
+**All charts** (click to open full size)
+
+| | | |
+|---|---|---|
+| [<img src="gold-vault/charts/01-the-vault.png" width="260" alt="The central bank lost 56% of its gold between 2013 and 2018">](gold-vault/charts/01-the-vault.png)<br>1. The vault empties | [<img src="gold-vault/charts/02-gold-share.png" width="260" alt="By 2018 gold was 64% of the reserves left">](gold-vault/charts/02-gold-share.png)<br>2. Gold became most of what was left | [<img src="gold-vault/charts/03-gold-exports.png" width="260" alt="The UAE and Turkey logged 68 tonnes of Venezuelan gold in 2018">](gold-vault/charts/03-gold-exports.png)<br>3. Where the gold went |
+
+**Behind the story:** the [sources and checks](research_notes/Gold%20leaving%20the%20vault%20November%202026/sources_and_checks.md), with every figure's evidence and the claims left out.
+
+**About the data:** Tonnes come from the IMF's International Liquidity data ([gold_tonnes_imf.csv](gold-vault/public/gold_tonnes_imf.csv)), which end in June 2018 because Venezuela stopped reporting. Dollar values come from the central bank's own files. Exports are the importers' customs figures from UN Comtrade, because Venezuela publishes none. Each event in [events.csv](gold-vault/public/events.csv) has its source and the quoted passage.
+
 ## Repository layout
 
 ```
@@ -233,6 +260,10 @@ worse-than-war/
 oil-customer/
   oil-customer.py          the interactive story (marimo), published to the website
   public/                  US crude imports saved from the EIA; US decisions typed in by hand with sources
+  charts/                  the three charts as PNG files
+gold-vault/
+  gold-vault.py            the interactive story (marimo), published to the website
+  public/                  gold tonnes (IMF), reserves (central bank), gold imports from Venezuela (UN Comtrade), events typed in with sources
   charts/                  the three charts as PNG files
 <story>/<story>-es.py       the Spanish version of each story, published at <story>/es/ (same data files)
 pages/index.html           home page of the browser apps
@@ -284,6 +315,7 @@ To refresh the data first, run `uv run vzdata all` inside `ai-finance-projects/v
 - Internet connectivity in March 2019: [NetBlocks](https://netblocks.org/reports/slow-recovery-as-venezuela-power-outage-approaches-4th-day-GXADaLBg) reports, typed into [connectivity_march_2019.csv](worse-than-war/public/connectivity_march_2019.csv)
 - Corruption cases: court documents and press reports, one source per row in [corruption_ledger.csv](worse-than-war/public/corruption_ledger.csv); [Transparency International CPI](https://www.transparency.org/en/countries/venezuela)
 - US crude oil imports from Venezuela: [EIA](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MCRIMUSVE1&f=M) (`MCRIMUSVE1`, `MCRIMUSVE2`, `MCRIMUS1`, `MCRIMUS2`); US sanctions and licences from the [US Treasury (OFAC)](https://ofac.treasury.gov/sanctions-programs-and-country-information/venezuela-related-sanctions) and the Federal Register, one source per row in [events.csv](oil-customer/public/events.csv)
+- Venezuela's gold: [IMF International Liquidity data](https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IL/VEN..?startPeriod=2000) (`GOLD35P_REVS`); [Banco Central de Venezuela](https://www.bcv.org.ve/estadisticas/reservas-internacionales) reserve files; gold imports from Venezuela from [UN Comtrade](https://comtradeplus.un.org/) (HS 7108); UK court judgments and the UN fact-finding mission's report A/HRC/51/CRP.2, one source per row in [events.csv](gold-vault/public/events.csv)
 - Decrees, dates and effects on people: listed with links in each report and its research notes
 
 ## Licence
