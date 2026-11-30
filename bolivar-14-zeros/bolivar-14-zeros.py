@@ -16,7 +16,7 @@ def _(mo):
     mo.md(r"""
     # Fourteen zeros
 
-    *How Venezuela erased its currency three times, and why the zeros kept coming back. A data story, 2007–2026.*
+    *How Venezuela erased its currency three times, and why the zeros kept coming back. A data story, 2007-2026.*
     """)
 
 
@@ -148,7 +148,7 @@ def _(
         [
             mo.stat(value=f"${saved_2007:,.0f}", label="1,000,000 bolívares at the end of 2007", bordered=True),
             mo.stat(value="1 billionth of a cent", label=f"the same savings, {last['date']:%B %Y}", bordered=True),
-            mo.stat(value=f"{total_zeros} zeros", label="removed from the currency, 2008–2021", bordered=True),
+            mo.stat(value=f"{total_zeros} zeros", label="removed from the currency, 2008-2021", bordered=True),
             mo.stat(value=f"{big_number(rise)}×", label="rise in the price of a dollar since 2007", bordered=True),
         ],
         widths="equal",
@@ -160,17 +160,17 @@ def _(
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Nobody stole the money. Venezuela's government removed zeros from the currency three times, in 2008, 2018 and 2021: **14 zeros** in all. Each cut was meant to make prices readable again. Each time, inflation brought the zeros back, because the government kept paying its bills by printing money.
+    Venezuela's government removed zeros from the currency three times, in 2008, 2018 and 2021: **14 zeros** in all. Each cut was meant to make prices readable again, and each time inflation brought the zeros back, because the government kept paying its bills by printing money.
 
-    This story follows the zeros in five steps:
+    The story has five sections:
 
-    1. **The cuts.** Three in 13 years, each bigger than the last.
-    2. **The dollar.** What one US dollar cost, counted in the bolívares of 2007.
-    3. **The comeback.** How fast the removed zeros returned.
-    4. **The people.** What happened to savings, wages, pensions and cash. You can try it with your own savings.
-    5. **The world.** How Venezuela compares with Germany, Hungary and Zimbabwe, and what the collapse did to its neighbours.
+    1. The three cuts, each bigger than the last.
+    2. What one US dollar cost, counted in the bolívares of 2007.
+    3. How fast the removed zeros returned.
+    4. What happened to savings, wages, pensions and cash, with a calculator for your own savings.
+    5. How Venezuela compares with Germany, Hungary and Zimbabwe, and what the collapse did to its neighbours.
 
-    Every chart is interactive: hover over it to read the exact values.
+    Hover over any chart to read the exact values.
     """)
 
 
@@ -232,10 +232,10 @@ def _(detected, factor_today, mo, total_zeros):
     In each case the government announced the cut weeks or months in advance by decree in the *Gaceta Oficial*. Shops had to show prices in both currencies for a while, and old and new notes circulated together.
 
     - **2008.** First announced by President Chávez on 15 February 2007. Decree 5.229 was published on 6 March 2007. New notes ran from Bs.F 2 to Bs.F 100. At the official rate of 2.15 Bs.F per dollar, the Bs.F 100 note was worth about \$46.50 at launch (my calculation).
-    - **2018.** In March 2018 the government decreed a cut of only three zeros (Decree 3.332, Gaceta Oficial 41.366), postponed it twice (from 4 June to 4 August, then to 20 August), and on 25 July replaced it with a five-zero cut. The five-zero cut is Decree 3.548 (Gaceta Oficial 41.446). That is why some outlets say "three zeros" for 2018, and others count "eight zeros" by 2021 (3 + 5). On the same weekend, the bolívar was devalued by about 95–96%, to about 60 per dollar, and pegged to the government's cryptocurrency, the Petro (1 Petro = 3,600 Bs.S).
+    - **2018.** In March 2018 the government decreed a cut of only three zeros (Decree 3.332, Gaceta Oficial 41.366) and postponed it twice (from 4 June to 4 August, then to 20 August). On 25 July it replaced the plan with a five-zero cut. The five-zero cut is Decree 3.548 (Gaceta Oficial 41.446). That is why some outlets say "three zeros" for 2018, and others count "eight zeros" by 2021 (3 + 5). On the same weekend, the bolívar was devalued by about 95-96%, to about 60 per dollar, and pegged to the government's cryptocurrency, the Petro (1 Petro = 3,600 Bs.S).
     - **2021.** Announced 5 August 2021. Decree 4.553 was published the next day, 6 August 2021 (Gaceta Oficial 42.185). Dual pricing began on 1 September 2021.
 
-    **Notes worth less than their paper.** The largest note before the 2018 cut, Bs.F 100,000, was worth about \$2.42 at the street rate when it was announced in November 2017 ([Bloomberg](https://www.bloomberg.com/news/articles/2017-11-02/new-100-000-bolivar-note-worth-2-42-now-coming-to-venezuela)). In March 2021 the new Bs.S 1,000,000 note was worth about \$0.52 at the official rate. By 2016 notes of Bs. 20 and below cost more to print than they were worth, and Venezuela imported banknotes by the planeload, mostly printed abroad. These printing figures come from secondary press. See the research notes before you reuse them.
+    The largest note before the 2018 cut, Bs.F 100,000, was worth about \$2.42 at the street rate when it was announced in November 2017 ([Bloomberg](https://www.bloomberg.com/news/articles/2017-11-02/new-100-000-bolivar-note-worth-2-42-now-coming-to-venezuela)). In March 2021 the new Bs.S 1,000,000 note was worth about \$0.52 at the official rate. By 2016 notes of Bs. 20 and below cost more to print than they were worth, and Venezuela imported banknotes by the planeload, mostly printed abroad. These printing figures come from secondary press. See the research notes before you reuse them.
     """),
             "How the data confirms 14 zeros": mo.md(
                 rf"""
@@ -338,7 +338,7 @@ def _(big_number, end_2007, last, mo):
         rf"""
     At the end of 2007 a dollar cost about **{end_2007['rate_old_bolivares']:,.0f}** bolívares, at a rate the government fixed. By {last['date']:%B %Y} it cost about **{big_number(last['rate_old_bolivares'])}** bolívares of 2007. In today's money that is about {last['rate_reported']:,.0f} bolívares digitales.
 
-    One caveat makes the real story worse, not better. Until February 2018 the government fixed the official rate, and it hid most of the fall. The street (parallel) rate was much higher, so the real collapse started years before this line shows it.
+    The official rate understates the collapse. Until February 2018 the government fixed the official rate, and the fixed rate hid most of the fall. The street (parallel) rate was much higher, so the real collapse started years before this line shows it.
     """
     )
 
@@ -348,7 +348,7 @@ def _(mo):
     mo.md(r"""
     ## 3. The zeros came back
 
-    Removing zeros changes the units, not the economy. If the central bank keeps printing money, prices and the dollar keep rising, and the new currency fills up with zeros again.
+    Removing zeros changes the units that prices are written in. If the central bank keeps printing money, prices and the dollar keep rising, and the new currency fills up with zeros again.
 
     This chart measures that directly. On the day of each cut, the line starts at zero. Then it counts how many zeros the price of a dollar has added back since that day. When a line reaches its dashed line, that cut has been undone.
 
@@ -414,9 +414,9 @@ def _(T, alt, detected, frame, fx, hover_rule, math, pd, show):
 def _(back_2018_2weeks, back_2021, fx, mo, undone):
     mo.md(
         rf"""
-    **The 2018 cut was swallowed twice.** On the day of the cut, the old rate of 248,210 bolívares per dollar became **2.48** sovereign bolívares. The next day the government devalued the new currency by about 95%, to **59.85** per dollar. That devaluation alone brought back {back_2018_2weeks:.1f} zeros within two weeks ([Bloomberg, 18 Aug 2018](https://www.bloomberg.com/news/articles/2018-08-18/venezuela-hikes-salaries-in-95-devaluation-amid-hyperinflation)). Inflation did the rest. Measured from the rate on the day of the cut, all five zeros were back in **{undone[2018]['day']} days**: on {undone[2018]['date']:%d %B %Y} a dollar cost {fx.set_index('date').loc[undone[2018]['date'], 'rate_reported']:,.0f} sovereign bolívares, more than the 248,210 bolívares fuertes of the day before the cut. Measured from the devalued rate of 59.85, about 3.7 zeros were back after two years and about 4.8 by September 2021, just before the next cut.
+    The 2018 cut was undone in two stages. On the day of the cut, the old rate of 248,210 bolívares per dollar became **2.48** sovereign bolívares. The next day the government devalued the new currency by about 95%, to **59.85** per dollar. That devaluation alone brought back {back_2018_2weeks:.1f} zeros within two weeks ([Bloomberg, 18 Aug 2018](https://www.bloomberg.com/news/articles/2018-08-18/venezuela-hikes-salaries-in-95-devaluation-amid-hyperinflation)). Inflation did the rest. Measured from the rate on the day of the cut, all five zeros were back in **{undone[2018]['day']} days**. On {undone[2018]['date']:%d %B %Y} a dollar cost {fx.set_index('date').loc[undone[2018]['date'], 'rate_reported']:,.0f} sovereign bolívares, more than the 248,210 bolívares fuertes of the day before the cut. Measured from the devalued rate of 59.85, about 3.7 zeros were back after two years and about 4.8 by September 2021, just before the next cut.
 
-    **The 2021 cut is slower, but not stopped.** About five years later, {back_2021['back']:.1f} of its six zeros are back. Inflation fell from hyperinflation to "only" a few hundred percent a year, so the zeros return more slowly. They are still returning.
+    The 2021 cut is being undone more slowly. About five years later, {back_2021['back']:.1f} of its six zeros are back. Inflation fell from hyperinflation to a few hundred percent a year, so the zeros return more slowly, but they still return.
     """
     )
 
@@ -424,9 +424,9 @@ def _(back_2018_2weeks, back_2021, fx, mo, undone):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ### Why the zeros came back: inflation
+    ### Inflation at each cut
 
-    Every cut came in the middle of high inflation. The 2008 cut came with inflation at about 30% a year. The 2018 cut came in the middle of hyperinflation. The 2021 cut came as hyperinflation was ending, but prices still rose by more than 1,500% that year.
+    The 2008 cut came with inflation at about 30% a year. The 2018 cut came in the middle of hyperinflation. The 2021 cut came as hyperinflation was ending, but prices still rose by more than 1,500% that year.
     """)
 
 
@@ -465,13 +465,13 @@ def _(REDENOMINATIONS, T, alt, frame, hover_rule, imf, pd, show):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **Sources disagree on how bad 2018 was.** The IMF's current series gives about 65,000% for 2018. The central bank (BCV) reported 130,060%, the opposition-led National Assembly about 1.7 million%, and an early IMF estimate 929,790% ([Wikipedia, Hyperinflation in Venezuela](https://en.wikipedia.org/wiki/Hyperinflation_in_Venezuela), a secondary source that collects all of them). The BCV stopped publishing inflation data for several years (sources date the gap from 2015 or 2016) and released it only in May 2019. Whichever source you trust, prices rose by tens of thousands of percent in one year.
+    Sources disagree on how high inflation was in 2018. The IMF's current series gives about 65,000% for 2018. The central bank (BCV) reported 130,060%, the opposition-led National Assembly about 1.7 million%, and an early IMF estimate 929,790% ([Wikipedia, Hyperinflation in Venezuela](https://en.wikipedia.org/wiki/Hyperinflation_in_Venezuela), a secondary source that collects all of them). The BCV stopped publishing inflation data for several years (sources date the gap from 2015 or 2016) and released it only in May 2019. Whichever source you trust, prices rose by tens of thousands of percent in one year.
 
     ## 4. The people: savings, wages, pensions and cash
 
     Removing zeros changes only the numbers printed on notes. The inflation that caused the zeros wiped out everything people held in bolívares.
 
-    ### Try it: what would your savings be worth?
+    ### Savings calculator
 
     Pick a year and an amount. The calculator changes your dollars into bolívares at the end of that year, keeps them as cash with no interest, and converts them back at the official rate on each day since.
     """)
@@ -560,9 +560,9 @@ def _(
 def _(big_number, end_2007, last, mo, saved_2007):
     mo.md(
         rf"""
-    The default story is starker still. **1,000,000 bolívares** saved at the end of 2007 were worth **\${saved_2007:,.0f}**. In {last['date']:%B %Y} they were worth about **one billionth of a cent**. To hold **one dollar** today, you would have needed to save about {big_number(last['rate_old_bolivares'])} bolívares in 2007: about **{big_number(last['rate_old_bolivares'] / end_2007['rate_old_bolivares'])} dollars** at 2007 rates.
+    **1,000,000 bolívares** saved at the end of 2007 were worth **\${saved_2007:,.0f}**. In {last['date']:%B %Y} they were worth about **one billionth of a cent**. To hold **one dollar** today, you would have needed to save about {big_number(last['rate_old_bolivares'])} bolívares in 2007: about **{big_number(last['rate_old_bolivares'] / end_2007['rate_old_bolivares'])} dollars** at 2007 rates.
 
-    The official rate makes these figures, if anything, too kind. For most of the 2010s, people could only buy dollars on the street, at a far higher price.
+    The official rate makes these losses look smaller than they were. For most of the 2010s, people could only buy dollars on the street, at a far higher price.
     """
     )
 
@@ -575,33 +575,33 @@ def _(mo):
     | When | Pay | In US dollars | Source |
     |---|---|---|---|
     | Sep 2017 | Bs. 150,000 a month, one motorcycle messenger's pay (not the minimum wage) | about \$5.55, at about Bs. 27,000 per dollar | [Caracas Chronicles](https://www.caracaschronicles.com/2017/09/30/explainer-the-cash-drought/) |
-    | Sep 2018, after the 2018 cut | Bs.S 1,800 a month | about \$28–30 (official rate) | [Bloomberg](https://www.bloomberg.com/news/articles/2018-08-18/venezuela-hikes-salaries-in-95-devaluation-amid-hyperinflation) |
+    | Sep 2018, after the 2018 cut | Bs.S 1,800 a month | about \$28-30 (official rate) | [Bloomberg](https://www.bloomberg.com/news/articles/2018-08-18/venezuela-hikes-salaries-in-95-devaluation-amid-hyperinflation) |
     | Jan 2019 | Bs.S 18,000 minimum wage | about \$6 (parallel rate) | [UPI](https://www.upi.com/Top_News/World-News/2019/01/15/Maduro-raises-minimum-wage-in-Venezuela-to-6-per-month/9171547575404/) |
-    | Jun 2021, before the 2021 cut | Bs.S 10,000,000 "integral" minimum income (7,000,000 wage + 3,000,000 food bonus) | about \$3.30–3.54, depending on the rate | [Caracas Chronicles](http://www.caracaschronicles.com/2021/06/11/live-die-repeat-a-new-currency-redenomination-is-coming-to-venezuela/); [EFE via Chilevisión](https://www.chilevision.cl/noticias/internacional/venezuela-aumenta-el-salario-minimo-integral-en-17778-y-lo-ubica-en-10-millones-de-bolivares-equivalen-a-us-354/) |
+    | Jun 2021, before the 2021 cut | Bs.S 10,000,000 "integral" minimum income (7,000,000 wage + 3,000,000 food bonus) | about \$3.30-3.54, depending on the rate | [Caracas Chronicles](http://www.caracaschronicles.com/2021/06/11/live-die-repeat-a-new-currency-redenomination-is-coming-to-venezuela/); [EFE via Chilevisión](https://www.chilevision.cl/noticias/internacional/venezuela-aumenta-el-salario-minimo-integral-en-17778-y-lo-ubica-en-10-millones-de-bolivares-equivalen-a-us-354/) |
     | Mar 2022 to today | Bs. 130 base wage, frozen | about \$30 then, under \$0.50 in Apr 2026 | [Rio Times](https://www.riotimesonline.com/venezuela-minimum-wage-increase-may-2026) |
     | From 30 Apr 2026 | "integral" minimum income, paid as bonuses (base wage still Bs. 130) | \$240, up from about \$190 | [El Diario](https://eldiario.com/2026/04/30/gobierno-aumento-salario-minimo/); [Infobae](https://www.infobae.com/venezuela/2026/05/05/venezuela-aplaza-de-nuevo-la-reforma-salarial-el-aumento-a-240-dolares-ira-en-bonos-no-en-salario/) |
 
     The base wage still exists, but almost nobody lives on it. Income now comes as bonuses fixed in dollars, and those bonuses **do not count toward pensions, severance or vacation pay** ([Rio Times](https://www.riotimesonline.com/venezuela-minimum-wage-increase-may-2026)).
 
-    Pensions are tied to the base wage. In April 2026 the state pension was **130 bolívares, about \$0.30 a month**, plus a bonus of about \$58 ([Latin Times](https://www.latintimes.com/inflation-devastates-venezuelas-elderly-monthly-pensions-become-worthless-596519)). A charity for the elderly estimates that a pensioner needs \$450–500 a month for food alone (same source). A basic food basket for a family of five costs about \$570 a month ([Rio Times](https://www.riotimesonline.com/venezuela-minimum-wage-increase-may-2026)).
+    Pensions are tied to the base wage. In April 2026 the state pension was **130 bolívares, about \$0.30 a month**, plus a bonus of about \$58 ([Latin Times](https://www.latintimes.com/inflation-devastates-venezuelas-elderly-monthly-pensions-become-worthless-596519)). A charity for the elderly estimates that a pensioner needs \$450-500 a month for food alone (same source). A basic food basket for a family of five costs about \$570 a month ([Rio Times](https://www.riotimesonline.com/venezuela-minimum-wage-increase-may-2026)).
 
     ### Cash: from too many notes to no notes
 
-    - **Weighing money.** By October 2016 the largest note was worth less than 10 US cents. Shops began weighing stacks of notes instead of counting them ([Bloomberg headline](https://www.bloomberg.com/news/articles/2016-10-31/tired-of-counting-piles-of-cash-venezuelans-start-weighing-them)).
-    - **ATM queues.** In September 2017 the ATM withdrawal limit was Bs. 20,000, under one US dollar, and people stood in long lines at cash machines ([Caracas Chronicles](https://www.caracaschronicles.com/2017/09/30/explainer-the-cash-drought/)).
-    - **Notes worth less than paper.** In 2019, artisans in Colombia wove handbags from up to 1,200 old notes and sold them to tourists for about \$12. The notes themselves were worth almost nothing ([Al Jazeera, Dec 2019](https://www.aljazeera.com/economy/2019/12/24/venezuelas-currency-worth-more-as-craft-paper-than-as-money)).
-    - **Bread by the stack.** Just before the 2021 cut, one loaf of bread cost seven 1,000,000-bolívar notes ([Al Jazeera, Oct 2021](https://www.aljazeera.com/economy/2021/10/1/venezuela-introduces-new-currency-drops-six-zeros)).
-    - **Cash disappears.** By 2021 physical cash was only about **2–3% of the money supply**: Al Jazeera put it at 2% in March 2021, citing the central bank, down from 7% a few years earlier, and the consultancy Ecoanalítica at just under 3% in February 2021 ([Al Jazeera, Mar 2021](https://www.aljazeera.com/economy/2021/3/15/cashless-venezuela-maduro-pushes-for-digital-money-amid-shortage); [El Diario, Feb 2021](https://eldiario.com/2021/02/13/no-hay-bolivar-venezuela-operaciones/)).
+    - By October 2016 the largest note was worth less than 10 US cents. Shops began weighing stacks of notes instead of counting them ([Bloomberg headline](https://www.bloomberg.com/news/articles/2016-10-31/tired-of-counting-piles-of-cash-venezuelans-start-weighing-them)).
+    - In September 2017 the ATM withdrawal limit was Bs. 20,000, under one US dollar, and people stood in long lines at cash machines ([Caracas Chronicles](https://www.caracaschronicles.com/2017/09/30/explainer-the-cash-drought/)).
+    - In 2019, artisans in Colombia wove handbags from up to 1,200 old notes and sold them to tourists for about \$12. The notes themselves were worth almost nothing ([Al Jazeera, Dec 2019](https://www.aljazeera.com/economy/2019/12/24/venezuelas-currency-worth-more-as-craft-paper-than-as-money)).
+    - Just before the 2021 cut, one loaf of bread cost seven 1,000,000-bolívar notes ([Al Jazeera, Oct 2021](https://www.aljazeera.com/economy/2021/10/1/venezuela-introduces-new-currency-drops-six-zeros)).
+    - By 2021 physical cash was only about **2-3% of the money supply**. Al Jazeera put it at 2% in March 2021, citing the central bank, down from 7% a few years earlier. The consultancy Ecoanalítica put it at just under 3% in February 2021 ([Al Jazeera, Mar 2021](https://www.aljazeera.com/economy/2021/3/15/cashless-venezuela-maduro-pushes-for-digital-money-amid-shortage); [El Diario, Feb 2021](https://eldiario.com/2021/02/13/no-hay-bolivar-venezuela-operaciones/)).
 
     ### People stopped using the bolívar
 
-    When a currency loses value this fast, people stop using it. In 2012, about **5%** of commercial transactions in Venezuela were in foreign currency. By 2021 it was about **66%**, according to the consultancy Ecoanalítica ([Caracas Chronicles](http://www.caracaschronicles.com/2021/06/11/live-die-repeat-a-new-currency-redenomination-is-coming-to-venezuela/)). Its later surveys found 53% in May 2023 ([Bloomberg Línea](https://www.bloomberglinea.com/2023/06/09/en-venezuela-circulan-us4825-millones-en-efectivo-mientras-aumentan-transacciones-en-divisas/)) and 45% in February 2024 ([La Patilla](https://lapatilla.com/2024/03/20/dolarizacion-en-venezuela-el-45-de-las-transacciones-en-el-pais-son-en-divisas-segun-estudio/)). All four figures are Ecoanalítica's share of sampled transactions paid in foreign currency. The February 2024 survey covered 10 cities and about 41,000 transactions; the sources do not describe the earlier samples. The 2012 figure comes from a single secondary source. The samples change between surveys, so they are listed here as points and not drawn as one trend. In May 2023 Ecoanalítica estimated about **\$4.8 billion in US dollar notes** circulating in Venezuela, against the equivalent of \$1.3 billion in bolívar notes (Bloomberg Línea, same article).
+    In 2012, about **5%** of commercial transactions in Venezuela were in foreign currency. By 2021 it was about **66%**, according to the consultancy Ecoanalítica ([Caracas Chronicles](http://www.caracaschronicles.com/2021/06/11/live-die-repeat-a-new-currency-redenomination-is-coming-to-venezuela/)). Its later surveys found 53% in May 2023 ([Bloomberg Línea](https://www.bloomberglinea.com/2023/06/09/en-venezuela-circulan-us4825-millones-en-efectivo-mientras-aumentan-transacciones-en-divisas/)) and 45% in February 2024 ([La Patilla](https://lapatilla.com/2024/03/20/dolarizacion-en-venezuela-el-45-de-las-transacciones-en-el-pais-son-en-divisas-segun-estudio/)). All four figures are Ecoanalítica's share of sampled transactions paid in foreign currency. The February 2024 survey covered 10 cities and about 41,000 transactions; the sources do not describe the earlier samples. The 2012 figure comes from a single secondary source. The samples change between surveys, so they are listed here as points and not drawn as one trend. In May 2023 Ecoanalítica estimated about **\$4.8 billion in US dollar notes** circulating in Venezuela, against the equivalent of \$1.3 billion in bolívar notes (Bloomberg Línea, same article).
 
     People with dollars from remittances, tips or exports got by. People paid only in bolívares, such as pensioners and public employees, did not.
 
-    ## 5. The world: how 14 zeros compare
+    ## 5. Venezuela's 14 zeros compared with other countries
 
-    Venezuela is not the worst case in history. Zimbabwe removed 25 zeros in three cuts, and Hungary in 1946 ended with a ratio of about 4 × 10<sup>29</sup> old pengő per forint. But Venezuela removed more zeros than Germany in 1923.
+    Zimbabwe removed 25 zeros in three cuts, and Hungary in 1946 ended with a ratio of about 4 × 10<sup>29</sup> old pengő per forint. Venezuela removed more zeros than Germany in 1923.
     """)
 
 
@@ -612,11 +612,11 @@ def _(T, alt, frame, pd, show, total_zeros):
     zeros_by_country = pd.DataFrame(
         [
             ("Hungary (1946)", 29.6, "1 cut, theoretical ratio"),
-            ("Zimbabwe (2006–09)", 25, "3 cuts"),
-            ("Venezuela (2008–21)", 14, "3 cuts"),
+            ("Zimbabwe (2006-09)", 25, "3 cuts"),
+            ("Venezuela (2008-21)", 14, "3 cuts"),
             ("Germany (1923)", 12, "1 cut"),
-            ("Argentina (1983–92)", 11, "3 cuts"),
-            ("Peru (1985–91)", 9, "2 cuts"),
+            ("Argentina (1983-92)", 11, "3 cuts"),
+            ("Peru (1985-91)", 9, "2 cuts"),
             ("Turkey (2005)", 6, "1 cut"),
             ("Bolivia (1987)", 6, "1 cut"),
             ("Ghana (2007)", 4, "1 cut"),
@@ -638,7 +638,7 @@ def _(T, alt, frame, pd, show, total_zeros):
     fig_world = frame(
         _bars + _text,
         "Venezuela's 14 zeros among selected currency cuts",
-        "Zeros removed through redenominations. Not shown: Brazil (about 12, 1986–94), Yugoslavia",
+        "Zeros removed through redenominations. Not shown: Brazil (about 12, 1986-94), Yugoslavia",
         height=300,
     )
     show(fig_world, 'Wikipedia, "Redenomination" and "Hyperinflation in Zimbabwe" (secondary sources)')
@@ -647,7 +647,7 @@ def _(T, alt, frame, pd, show, total_zeros):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **Zeros measure how long inflation lasted, not how intense it was.** By peak monthly inflation, Venezuela was far from the extremes. In the Hanke–Krus table of world hyperinflations ([2012 edition, PDF](https://www.bcci.bg/resources/files/hanke-krus-hyperinflation-table.pdf)), prices at the worst moment doubled in:
+    The number of zeros reflects how long inflation lasted. By peak monthly inflation, a measure of how intense it was, Venezuela was far from the extremes. In the Hanke-Krus table of world hyperinflations ([2012 edition, PDF](https://www.bcci.bg/resources/files/hanke-krus-hyperinflation-table.pdf)), prices at the worst moment doubled in:
 
     | Episode | Peak month | Peak monthly inflation | Prices double every |
     |---|---|---|---|
@@ -660,37 +660,39 @@ def _(mo):
     | Bolivia | Feb 1985 | 183 % | 20.3 days |
     | **Venezuela** | **Sep 2018** | **233 %** (National Assembly) | **about 17 days** (my calculation) |
 
-    Venezuela's row is not in the 2012 table. Its peak comes from the National Assembly's index, via a secondary source ([Wikipedia](https://en.wikipedia.org/wiki/Hyperinflation_in_Venezuela)). The doubling time uses the same idea as the table: 30 × ln 2 ÷ ln(1 + 2.33) ≈ 17.3 days. The economist Steve Hanke ranked Venezuela's episode 23rd of 58 for severity, based on its peak in mid-2018, but among the longest: 29 months and counting when he wrote in 2019 ([Cato](https://www.cato.org/articles/venezuelas-hyperinflation-29-months-counting); snippet only, page not fetched). Venezuela's was a long, grinding hyperinflation, not a short explosion.
+    Venezuela's row is not in the 2012 table. Its peak comes from the National Assembly's index, via a secondary source ([Wikipedia](https://en.wikipedia.org/wiki/Hyperinflation_in_Venezuela)). The doubling time uses the same idea as the table: 30 × ln 2 ÷ ln(1 + 2.33) ≈ 17.3 days. The economist Steve Hanke ranked Venezuela's episode 23rd of 58 for severity, based on its peak in mid-2018. He also counted it among the longest: 29 months and counting when he wrote in 2019 ([Cato](https://www.cato.org/articles/venezuelas-hyperinflation-29-months-counting); snippet only, page not fetched).
 
-    ### Why other cuts worked and Venezuela's did not
+    ### Cuts that held: Turkey and Brazil
 
-    Removing zeros has worked elsewhere, but only **after** inflation was brought under control:
+    Turkey and Brazil removed zeros after inflation was brought under control:
 
     - **Turkey, 2005.** Turkey removed six zeros after an IMF-backed program, signed in 2002, had cut inflation from rates often above 60% in the 1990s to about 9% by late 2004 ([NPR, May 2005](https://www.npr.org/2005/05/05/4632069/turkey-to-drop-currency-zeros-to-battle-inflation)). The new lira kept its value for years.
     - **Brazil, 1994.** The *Plano Real* first introduced a temporary unit tied to the dollar, the URV, alongside a fiscal clean-up, and only then launched the new currency. Monthly inflation fell from 48% in June 1994 to 1.9% in August ([Wikipedia, Hyperinflation in Brazil](https://en.wikipedia.org/wiki/Hyperinflation_in_Brazil); background in [Wikipedia, Plano Real](https://en.wikipedia.org/wiki/Plano_Real)).
 
     In this story's reading, none of Venezuela's cuts came with a stabilisation plan like Turkey's or Brazil's, and money printing kept financing government spending. The economist José Manuel Puente told Reuters in 2021 that the zeros "being removed today will soon return" ([Reuters via Yahoo](https://www.yahoo.com/news/venezuela-subtract-six-zeros-currency-110646118.html)). Section 3 shows they did.
 
-    ### What it did to the neighbours
+    ### Effects on neighbouring countries
 
-    - **The largest displacement crisis in the Americas.** About **7.9 million** Venezuelans live abroad, and more than 6.9 million of them are in 17 Latin American and Caribbean countries (the UNHCR series in `vzdata` counts 7.73 million for 2026; [UNHCR Global Appeal 2026, PDF](https://www.unhcr.org/sites/default/files/2025-12/Venezuela%20situation%20overview%20-%20Global%20Appeal%202026.pdf)). Colombia alone hosted about 2.9 million in 2023 and gave ten-year protection status to more than 1.9 million ([UNHCR 2024 summary, PDF](https://www.unhcr.org/sites/default/files/2025-06/Venezuela%20GR2024%20Situation%20Summary%20FINAL%20v3.pdf)). The World Bank put US\$1.6 billion into Colombia's response ([World Bank](https://www.worldbank.org/en/results/2021/10/31/supporting-colombian-host-communities-and-venezuelan-migrants-during-the-covid-19-pandemic)).
-    - **A border economy built on worthless notes.** In Cúcuta, the Colombian city where most people cross the border, migrants made paper wallets, belts and purses from about 800–1,000 old bolívar notes each and sold them on the street ([AP via Fox News](https://www.foxnews.com/us/venezuelans-recycle-worthless-bolivar-bills-into-crafts)).
-    - **Smuggling.** Subsidised gasoline cost about 5 US cents a gallon in Venezuela, against \$4.36 in Colombia in 2014 (one outlet's figures), so fuel and goods were smuggled across the border on a large scale ([Christian Science Monitor](https://m.csmonitor.com/World/Americas/2014/0509/As-cost-of-Venezuelan-goods-go-up-Colombian-smugglers-feel-the-pinch)).
-    - **Default.** In November 2017 Venezuela announced it would restructure its debt and then missed bond payments, and S&P declared a default ([Fortune/Reuters](https://fortune.com/2017/11/21/venezuela-debt-restructure-maduro-default/)). The IMF froze relations in 2019 over which government to recognise ([Bloomberg](https://www.bloomberg.com/news/articles/2019-04-10/imf-freezes-venezuela-funds-as-members-debate-who-s-president)). They were reported restored in April 2026 ([IMF FAQ](https://www.imf.org/en/countries/ven/faq-imf-reengagement-with-venezuela)).
+    - Venezuela's is the largest displacement crisis in the Americas. About **7.9 million** Venezuelans live abroad. More than 6.9 million of them are in 17 Latin American and Caribbean countries (the UNHCR series in `vzdata` counts 7.73 million for 2026; [UNHCR Global Appeal 2026, PDF](https://www.unhcr.org/sites/default/files/2025-12/Venezuela%20situation%20overview%20-%20Global%20Appeal%202026.pdf)). Colombia alone hosted about 2.9 million in 2023 and gave ten-year protection status to more than 1.9 million ([UNHCR 2024 summary, PDF](https://www.unhcr.org/sites/default/files/2025-06/Venezuela%20GR2024%20Situation%20Summary%20FINAL%20v3.pdf)). The World Bank put US\$1.6 billion into Colombia's response ([World Bank](https://www.worldbank.org/en/results/2021/10/31/supporting-colombian-host-communities-and-venezuelan-migrants-during-the-covid-19-pandemic)).
+    - In Cúcuta, the Colombian city where most people cross the border, migrants made paper wallets, belts and purses from about 800-1,000 old bolívar notes each and sold them on the street ([AP via Fox News](https://www.foxnews.com/us/venezuelans-recycle-worthless-bolivar-bills-into-crafts)).
+    - Subsidised gasoline cost about 5 US cents a gallon in Venezuela, against \$4.36 in Colombia in 2014 (one outlet's figures), so fuel and goods were smuggled across the border on a large scale ([Christian Science Monitor](https://m.csmonitor.com/World/Americas/2014/0509/As-cost-of-Venezuelan-goods-go-up-Colombian-smugglers-feel-the-pinch)).
+    - In November 2017 Venezuela announced it would restructure its debt and then missed bond payments, and S&P declared a default ([Fortune/Reuters](https://fortune.com/2017/11/21/venezuela-debt-restructure-maduro-default/)). The IMF froze relations in 2019 over which government to recognise ([Bloomberg](https://www.bloomberg.com/news/articles/2019-04-10/imf-freezes-venezuela-funds-as-members-debate-who-s-president)). They were reported restored in April 2026 ([IMF FAQ](https://www.imf.org/en/countries/ven/faq-imf-reengagement-with-venezuela)).
 
-    ## What the 14 zeros teach
+    ## Conclusions
 
-    1. **Zeros are a symptom.** Each cut removed zeros from the notes but not the cause, which was a government paying its bills by printing money. Measured from the rate on the day of the 2018 cut, all five zeros were back in 709 days. Measured from the devalued rate, about 4.8 were back by September 2021.
-    2. **The cost fell on people who held bolívares.** Savings, pensions and wages paid in bolívares were wiped out. People with access to dollars got by, so the collapse also widened inequality.
-    3. **Fix inflation first, then cut zeros.** Turkey and Brazil show that a new currency holds its value only when it follows a real stabilisation.
+    Each cut removed zeros from the notes and left their cause in place: a government paying its bills by printing money. Measured from the rate on the day of the 2018 cut, all five zeros were back in 709 days. Measured from the devalued rate, about 4.8 were back by September 2021.
 
-    **Where things stand (November 2026).** The 2021 bolívar has lost a bit more than two of its six zeros. The IMF projects inflation of about 470% for 2026, as an annual average (about 337% December to December; dashed line in the inflation chart). Unless that changes, this story's view is that a fourth cut is likely.
+    The cost fell on people who held bolívares. Savings, pensions and wages paid in bolívares were wiped out. People with access to dollars got by, so the collapse also widened inequality.
 
-    ### What to watch next
+    Turkey and Brazil brought inflation under control first and cut zeros after it; their new currencies held their value.
 
-    - **The dollar rate.** When `vzdata` refreshes its data, section 3 updates on its own and shows how many zeros are back.
-    - **Monthly inflation from the BCV.** Gaps in the data have come before every crisis.
-    - **Any new currency plan.** Whether it comes with a fiscal plan decided the outcome in Turkey and Brazil.
+    By November 2026 the 2021 bolívar has lost a bit more than two of its six zeros. The IMF projects inflation of about 470% for 2026, as an annual average (about 337% December to December; dashed line in the inflation chart). Unless that changes, this story's view is that a fourth cut is likely.
+
+    ### Indicators to watch
+
+    - The dollar rate: when `vzdata` refreshes its data, section 3 updates on its own and shows how many zeros are back.
+    - Monthly inflation from the BCV: gaps in the data have come before every crisis.
+    - Any new currency plan: whether it comes with a fiscal plan decided the outcome in Turkey and Brazil.
     """)
 
 

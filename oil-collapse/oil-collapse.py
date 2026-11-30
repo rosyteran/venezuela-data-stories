@@ -16,7 +16,7 @@ def _(mo):
     mo.md(r"""
     # The most oil on Earth, and almost none of it pumped
 
-    *What the collapse of Venezuela's oil did to Venezuelans, 1973–2026. A data story.*
+    *How the collapse of Venezuela's oil affected Venezuelans, 1973-2026.*
     """)
 
 
@@ -131,15 +131,15 @@ def _(mo):
     mo.md(r"""
     Venezuela sits on about **303 billion barrels** of proven oil reserves (2023), the largest in the world and roughly 17% of the global total ([EIA](https://www.eia.gov/international/analysis/country/VEN)). Oil was almost all of what the country sold abroad: nearly 96% of its exports in 2013 ([Statista](https://www.statista.com/statistics/1241042/venezuela-petroleum-industry-share-exports/)).
 
-    Then the oil money went. Income went with it, and then people left. This story follows that chain in five steps:
+    After 2013 the value of the oil Venezuela pumped fell by more than 90%, and income per person by almost three quarters. Millions of Venezuelans left. The story has five sections:
 
-    1. **The long view.** Fifty years of production.
-    2. **Before the sanctions.** Just over half of the fall came before the January 2019 sanctions on PDVSA, the state oil company.
-    3. **Not just the price.** Output kept falling while the oil price rose.
-    4. **From oil to people.** Oil money, then income, then emigration.
-    5. **The way back.** How long a recovery would take. You can try your own growth rate.
+    1. Fifty years of production.
+    2. The share of the fall that came before the January 2019 sanctions on PDVSA, the state oil company: just over half.
+    3. Output that kept falling while the oil price rose.
+    4. Oil money, income and emigration, side by side.
+    5. How long a recovery would take, with a slider for your own growth rate.
 
-    Every chart is interactive: hover over it to read the exact values.
+    Hover over any chart to read the exact values.
     """)
 
 
@@ -148,7 +148,7 @@ def _(mo):
     mo.md(r"""
     ## 1. Fifty years of oil, and two collapses
 
-    Production fell twice. The first fall, from the 1970s to the mid-1980s, was followed by a recovery in the 1990s. The second fall, after 2013, is deeper, and it has not recovered.
+    The first fall, from the 1970s to the mid-1980s, was followed by a recovery in the 1990s. The second fall, after 2013, is deeper, and it has not recovered.
     """)
 
 
@@ -197,7 +197,7 @@ def _(T, alt, frame, hover_rule, kbd, last_year, pd, show):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **A data caveat.** EIA's values for 2008–2014 are round numbers (2,500, 2,510, 2,410). They look like estimates, not measurements, so read that flat stretch as "about 2.5 million", not as a real plateau.
+    EIA's values for 2008-2014 are round numbers (2,500, 2,510, 2,410). They look like estimates, not measurements, so read that flat stretch as "about 2.5 million", not as a real plateau.
 
     ## 2. Just over half the fall came before the sanctions on PDVSA
     """)
@@ -225,7 +225,7 @@ def _(T, alt, frame, kbd, show):
     )
     fig_sanctions = frame(
         _bars + _labels,
-        f"{share_before:.0%} of the 2013–2020 fall came before the sanctions on PDVSA",
+        f"{share_before:.0%} of the 2013-2020 fall came before the sanctions on PDVSA",
         "Crude oil production per year, thousand barrels a day",
         height=300,
     )
@@ -237,7 +237,7 @@ def _(T, alt, frame, kbd, show):
 def _(before, kbd, mo, share_before):
     mo.md(
         rf"""
-    From 2013 to 2018, before the sanctions on PDVSA in January 2019, production fell from {kbd[2013]:,.0f} to {kbd[2018]:,.0f} thousand barrels a day, down **{before / kbd[2013]:.0%}**. That was **{share_before:.0%}**, just over half, of everything lost between 2013 and 2020. The 2013–2018 years include the August 2017 US financial sanctions. The sanctions then deepened the fall: output dropped by {1 - kbd[2019] / kbd[2018]:.0%} in 2019 and {1 - kbd[2020] / kbd[2019]:.0%} in 2020. The EIA lists low prices and mismanagement among the causes of the earlier decline ([EIA, 2018](https://www.eia.gov/todayinenergy/detail.php?id=35312)). OPEC's monthly data show an even sharper drop *within* 2017, of about 28% ([Americas Society/COA](https://as-coa.org/articles/chart-collapse-venezuelas-oil-production)). Annual averages smooth that out.
+    From 2013 to 2018, before the sanctions on PDVSA in January 2019, production fell from {kbd[2013]:,.0f} to {kbd[2018]:,.0f} thousand barrels a day, down **{before / kbd[2013]:.0%}**. That was **{share_before:.0%}**, just over half, of everything lost between 2013 and 2020. The 2013-2018 years include the August 2017 US financial sanctions. The sanctions then deepened the fall: output dropped by {1 - kbd[2019] / kbd[2018]:.0%} in 2019 and {1 - kbd[2020] / kbd[2019]:.0%} in 2020. The EIA lists low prices and mismanagement among the causes of the earlier decline ([EIA, 2018](https://www.eia.gov/todayinenergy/detail.php?id=35312)). OPEC's monthly data show an even sharper drop *within* 2017, of about 28% ([Americas Society/COA](https://as-coa.org/articles/chart-collapse-venezuelas-oil-production)). Annual averages smooth that out.
 
     How much the 2017 US financial sanctions affected output is debated, so this story marks the year without measuring it.
     """
@@ -247,9 +247,9 @@ def _(before, kbd, mo, share_before):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## 3. Not just the price: output fell while the price rose
+    ## 3. Output fell while the oil price rose
 
-    The oil price and Venezuela's output are in different units, so this chart puts both on the same footing: each line shows its level as a share of 2013, the last year before the price crash. A value of 50 means half the 2013 level.
+    The oil price and Venezuela's output are in different units, so this chart shows each line as a share of its 2013 level, the last year before the price crash. A value of 50 means half the 2013 level.
     """)
 
 
@@ -273,7 +273,7 @@ def _(T, alt, brent, frame, hover_rule, kbd, last_year, pd, show):
     _band = alt.Chart(pd.DataFrame({"start": [2016], "end": [2018]})).mark_rect(color=T.grid, opacity=0.8).encode(
         x=alt.X("start:Q", scale=_scale, title=None), x2="end:Q"
     )
-    _band_text = alt.Chart(pd.DataFrame({"x": [2017], "label": ["2016–2018"]})).mark_text(y=8, fontSize=11, color=T.text_secondary).encode(
+    _band_text = alt.Chart(pd.DataFrame({"x": [2017], "label": ["2016-2018"]})).mark_text(y=8, fontSize=11, color=T.text_secondary).encode(
         x=alt.X("x:Q", scale=_scale, title=None), text="label:N"
     )
     _base = alt.Chart(pd.DataFrame({"y": [100]})).mark_rule(color=T.axis, strokeDash=[3, 3]).encode(y="y:Q")
@@ -298,11 +298,11 @@ def _(T, alt, brent, frame, hover_rule, kbd, last_year, pd, show):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The 2014 price crash hit every oil exporter. But in the shaded years, 2016 to 2018, the oil price rose by about 60% and Venezuela's output still fell by about a third. So the fall was not just about price. The EIA points to mismanagement at PDVSA as well as low prices ([EIA, 2018](https://www.eia.gov/todayinenergy/detail.php?id=35312)).
+    The 2014 price crash hit every oil exporter. But in the shaded years, 2016 to 2018, the oil price rose by about 60% while Venezuela's output fell by about a third, so the price does not explain the whole fall. The EIA points to mismanagement at PDVSA as well as low prices ([EIA, 2018](https://www.eia.gov/todayinenergy/detail.php?id=35312)).
 
     ## 4. From oil to people
 
-    This is the core of the story. Three numbers, side by side: the value of the oil Venezuela pumped, the income of the average Venezuelan, and the number of Venezuelans living abroad. Hover over one panel to see the same year in all three.
+    The three panels show the value of the oil Venezuela pumped, the income of the average Venezuelan, and the number of Venezuelans living abroad. Hover over one panel to see the same year in all three.
     """)
 
 
@@ -339,8 +339,8 @@ def _(T, alt, frame, gdp_pc, last_year, low_gdp, oil_value, pd, people, show):
     ).properties(width=155, height=220)
     fig_chain = frame(
         _layers.facet(column=alt.Column("panel:N", sort=[p[0] for p in _panels], title=None)).resolve_scale(y="independent"),
-        "First the oil money went, then income, then people",
-        "Venezuela, 2005–2026. Oil money: output × Brent price. People abroad: UNHCR, from 2018",
+        "Oil money and income fell from 2014; the number abroad rose from 2017",
+        "Venezuela, 2005-2026. Oil money: output × Brent price. People abroad: UNHCR, from 2018",
         height=None,
     )
     show(fig_chain, "EIA and FRED (oil value at the Brent price); World Bank NY.GDP.PCAP.KD; UNHCR. Via vzdata")
@@ -352,11 +352,11 @@ def _(gdp_drop, gdp_pc, low_gdp, mo, oil_drop, oil_value, people, remittances):
     remit_share = remittances.iloc[-1] / 1e9 / oil_value[remit_year]
     mo.md(
         rf"""
-    **The chain.** Between 2013 and 2020 the value of Venezuela's oil fell by about **{oil_drop:.0%}**. Over the same years, the income of the average Venezuelan fell by about **{gdp_drop:.0%}**, to about \${gdp_pc[low_gdp]:,.0f} a year in 2015 dollars, the lowest in the World Bank's series, which starts in 1960. And people left: by {int(people.index[-1])} UNHCR counted about **{people.iloc[-1] / 1e6:.1f} million** Venezuelans abroad.
+    Between 2013 and 2020 the value of Venezuela's oil fell by about **{oil_drop:.0%}**. Over the same years, the income of the average Venezuelan fell by about **{gdp_drop:.0%}**, to about \${gdp_pc[low_gdp]:,.0f} a year in 2015 dollars, the lowest in the World Bank's series, which starts in 1960. And people left: by {int(people.index[-1])} UNHCR counted about **{people.iloc[-1] / 1e6:.1f} million** Venezuelans abroad.
 
     The timing lines up: oil money and income both began to fall in 2014, the oil money fell furthest in 2015, and UNHCR's count of Venezuelans abroad began its steep rise from 2017. A chart cannot prove that one caused the next. But a country that earned almost all its dollars from oil lost almost all of those dollars, and the bolívar collapsed as inflation took off (see the bolívar story, [Fourteen zeros](../bolivar-14-zeros/)).
 
-    One number shows how far the roles have reversed. In {remit_year}, Venezuelans abroad sent home about **\${remittances.iloc[-1] / 1e9:.1f} billion** in remittances (World Bank). That is about {remit_share:.0%} of the value of all the oil the country pumped that year, and a major source of dollars for the families who receive it.
+    In {remit_year}, Venezuelans abroad sent home about **\${remittances.iloc[-1] / 1e9:.1f} billion** in remittances (World Bank). That is about {remit_share:.0%} of the value of all the oil the country pumped that year, and a major source of dollars for the families who receive it.
     """
     )
 
@@ -434,23 +434,25 @@ def _(T, alt, frame, hover_rule, kbd, last_year, math, pace, pd, show):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    At its current pace of about 13% a year, production would get back to its 2013 level around **2033**, and to its 1997 peak around **2035**. That is a big *if*: growth from a very low base is the easy part, and keeping it up for a decade would likely need large investment in fields and refineries. Treat these years as a yardstick, not a forecast.
+    At its current pace of about 13% a year, production would get back to its 2013 level around **2033**, and to its 1997 peak around **2035**. Growth from a very low base is the easy part; keeping it up for a decade would likely need large investment in fields and refineries. These years are arithmetic from a constant growth rate, not a forecast.
 
     For 2026, early figures point to about 1 million barrels a day. OilPrice reports output of 900,000 to 1.1 million barrels a day since the start of the year, and just over 1 million in June by OPEC's secondary sources ([OilPrice](https://oilprice.com/Energy/Crude-Oil/Venezuelas-Oil-Production-Grows-at-a-Crucial-Time-Despite-Challenges.html)). A government presentation citing PDVSA gave 1.1 million for March, but that figure includes condensate and gas liquids, which EIA's crude series leaves out ([BOE Report](https://boereport.com/2026/03/25/venezuela-oil-production-has-reached-1-1-mln-bpd-in-march/amp)).
 
-    ## Conclusion: what Venezuela's oil teaches
+    ## Conclusions
 
-    1. **Reserves are not income.** Venezuela still has the largest proven reserves on Earth. What paid for food and medicine was oil *pumped and sold*, and that fell by more than four fifths from its 1997 peak to its 2020 low.
-    2. **The fall began before the PDVSA sanctions.** Just over half of the loss came before January 2019, and output kept falling in 2016–2018 while the oil price rose by about 60%. The EIA names mismanagement and low prices as causes; how much the 2017 financial sanctions added is debated. The 2019 sanctions deepened a collapse that was already under way.
-    3. **The bill went to people.** When the oil money fell by about 92%, the average Venezuelan's income fell by about 73%, and about 7.7 million people left. Today the money they send home is worth about 18% of the value of the country's oil output, and more than that against what the oil actually earns.
+    Venezuela still has the largest proven reserves on Earth. What paid for food and medicine was oil *pumped and sold*, and that fell by more than four fifths from its 1997 peak to its 2020 low.
 
-    Venezuela's problem was not a lack of oil. It was a state that depended on one company for almost all its dollars, and that company's output collapsed. Barrels can come back faster than people: even at today's growth rate, output would need until about 2033 to return to its 2013 level, and the 7.7 million who left are a separate, slower story.
+    The fall began before the PDVSA sanctions. Just over half of the loss came before January 2019, and output kept falling in 2016-2018 while the oil price rose by about 60%. The EIA names mismanagement and low prices as causes; how much the 2017 financial sanctions added is debated. The 2019 sanctions deepened a collapse that was already under way.
 
-    ### What to watch next
+    The cost fell on people. When the oil money fell by about 92%, the average Venezuelan's income fell by about 73%, and about 7.7 million people left. Today the money they send home is worth about 18% of the value of the country's oil output, and more than that against what the oil actually earns.
 
-    - **Output in 2026.** Whether EIA's annual crude figure confirms the roughly 1 million barrels a day reported so far. The charts update when `vzdata` refreshes its data.
-    - **Where the oil money goes.** Higher output only helps people if the dollars reach the economy.
-    - **Returns.** Whether the UNHCR count of Venezuelans abroad starts to fall. That would be the clearest sign that a recovery is real.
+    Venezuela had the oil. Its state depended on one company for almost all its dollars, and that company's output collapsed. Even at today's growth rate, output would need until about 2033 to return to its 2013 level. Whether the 7.7 million who left come back is a separate question.
+
+    ### Indicators to watch
+
+    - Output in 2026: whether EIA's annual crude figure confirms the roughly 1 million barrels a day reported so far. The charts update when `vzdata` refreshes its data.
+    - Where the oil money goes: higher output only helps people if the dollars reach the economy.
+    - Returns: whether the UNHCR count of Venezuelans abroad starts to fall. That would be the clearest sign that a recovery is real.
     """)
 
 
@@ -460,7 +462,7 @@ def _(mo):
         {
             "Sources and caveats": mo.md(
                 r"""
-    - **Production:** EIA International, crude oil production, thousand barrels a day, downloaded and cleaned by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data). Values for 2008–2014 look like estimates (see section 1).
+    - **Production:** EIA International, crude oil production, thousand barrels a day, downloaded and cleaned by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data). Values for 2008-2014 look like estimates (see section 1).
     - **Oil value:** production × 365 × the yearly average Brent price (FRED `DCOILBRENTEU`, saved in this repo on 29 November 2026; 2026 is the average to 24 November). This is an **upper bound**, not revenue: Venezuela's heavy crude sells below Brent, part of the output is used at home, and joint-venture partners take a share. Use it for the size of the change, not the level.
     - **Income:** World Bank GDP per person, constant 2015 US\$ (`NY.GDP.PCAP.KD`). Recent years are estimates, because Venezuela's official national accounts have large gaps ([IDB](https://publications.iadb.org/en/venezuela-still-upper-middle-income-country-estimating-gni-capita-2015-2021); page could not be re-checked in the November 2026 fact check).
     - **People abroad:** UNHCR refugees, asylum seekers and "other people in need of international protection". That last category starts in 2018 and holds most of the total, so the series is charted from 2018 only. UNHCR's 2026 appeal uses a planning figure of about 7.9 million, a different measure from the 7.7 million population total charted here (planning figure not verified).
