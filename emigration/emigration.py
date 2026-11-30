@@ -171,7 +171,7 @@ def _(LAST, d, mo):
         rf"""
     For most of the 2000s, Venezuelans who sought protection abroad numbered in the thousands. In 2014 the UN refugee agency (UNHCR) counted {d.loc[2014, 'total']:,.0f}. By 2017 the number was {d.loc[2017, 'total']:,.0f}, almost all of them asylum seekers.
 
-    Then the count jumped. Part of the jump is real and part is a change in counting. In {_jump} UNHCR added a new group, Venezuelans "in need of international protection" who never applied for asylum, and counted {d.loc[_jump, 'other_in_need_of_protection']:,.0f} of them that year. The chart shows that group separately. Even without it, refugees and asylum seekers grew from {d.loc[2017, 'refugees'] + d.loc[2017, 'asylum_seekers']:,.0f} in 2017 to {d.loc[LAST, 'refugees'] + d.loc[LAST, 'asylum_seekers']:,.0f} in {LAST}.
+    Then the count jumped. Part of the jump is real and part is a change in counting. In {_jump} UNHCR's data start to include a third group, "other people in need of international protection", with {d.loc[_jump, 'other_in_need_of_protection']:,.0f} Venezuelans that year. The chart shows that group separately. Even without it, refugees and asylum seekers grew from {d.loc[2017, 'refugees'] + d.loc[2017, 'asylum_seekers']:,.0f} in 2017 to {d.loc[LAST, 'refugees'] + d.loc[LAST, 'asylum_seekers']:,.0f} in {LAST}.
 
     From {_boom.index.min()} to {_boom.index.max()} the total grew by {_boom.min() / 1e6:.1f} to {_boom.max() / 1e6:.1f} million people a year. Then growth slowed: {_add.loc[2024]:,.0f} more in 2024 and {_add.loc[2025]:,.0f} more in 2025.
     """
@@ -219,7 +219,7 @@ def _(mo, w):
         rf"""
     The people left a country that was failing in more than one way at once. Income per person, adjusted for inflation, fell from \${_g.loc[2013]:,.0f} in 2013 to \${_g.loc[_low]:,.0f} in {_low}, a loss of {(1 - _g.loc[_low] / _g.loc[2013]) * 100:.0f}% ([World Bank](https://data.worldbank.org/indicator/NY.GDP.PCAP.KD?locations=VE)). Over the same years V-Dem's index of liberal democracy fell from {w.loc[2013, 'liberal_democracy_vdem']:.3f} to {w.loc[2025, 'liberal_democracy_vdem']:.3f}, on a scale where 1 is the most democratic. Transparency International's corruption score fell from {w.loc[2013, 'corruption_perceptions_score']:.0f} to {w.loc[2025, 'corruption_perceptions_score']:.0f} out of 100, where 100 is very clean.
 
-    These lines fall together, so the chart cannot say which one pushed people out. Surveys that ask people why they left can.
+    These lines fall together, so the chart cannot say which one pushed people out. The two governance lines are also not fully independent: Transparency International's index uses V-Dem's data as one of its sources. Surveys that ask people why they left can say more.
     """
     )
 
@@ -344,7 +344,7 @@ def _(REMIT_X, SHARE_YEAR, indicators, mo, w):
         rf"""
     The people who left kept paying for the people who stayed. In 2014 Venezuela received \${_r.loc[2014] / 1e6:,.0f} million in personal remittances, according to the World Bank. The figure passed \$1 billion in {_first_bn} and reached \${_r.loc[SHARE_YEAR] / 1e9:.1f} billion in {SHARE_YEAR}, {REMIT_X:.0f} times the 2014 amount. Spread over the {w.loc[SHARE_YEAR, 'population'] / 1e6:.1f} million people living in Venezuela, that is about \${_r.loc[SHARE_YEAR] / w.loc[SHARE_YEAR, 'population']:,.0f} a person a year, in a country where income per person was \${w.loc[SHARE_YEAR, 'gdp_per_capita_2015usd']:,.0f} (in 2015 dollars).
 
-    Set against oil, the country's main export, the shift is stark. In 2014 money sent home was worth {_r.loc[2014] / w.loc[2014, 'oil_exports_usd'] * 100:.1f}% of the value of Venezuela's oil exports. In 2020, when oil exports fell to \${w.loc[2020, 'oil_exports_usd'] / 1e9:.1f} billion, it was {_r.loc[2020] / w.loc[2020, 'oil_exports_usd'] * 100:.0f}%. In 2024 it was {_r.loc[2024] / w.loc[2024, 'oil_exports_usd'] * 100:.0f}% ([OPEC]({_oil_src})).
+    Set against oil, the country's main export, the shift is stark. In 2014 money sent home was worth {_r.loc[2014] / w.loc[2014, 'oil_exports_usd'] * 100:.1f}% of the value of Venezuela's oil exports. In 2020, when oil exports fell to \${w.loc[2020, 'oil_exports_usd'] / 1e9:.1f} billion, it was {_r.loc[2020] / w.loc[2020, 'oil_exports_usd'] * 100:.0f}%. In 2024 it was {_r.loc[2024] / w.loc[2024, 'oil_exports_usd'] * 100:.0f}% ([OPEC]({_oil_src})). These shares use OPEC's latest figures. OPEC revises past years, sometimes by a lot, so they are approximate.
 
     The World Bank counts only money that its sources can see. Cash carried by hand and transfers through informal channels are not in it.
     """
@@ -377,7 +377,7 @@ def _(F, T, alt, frame, pd, show):
             row=alt.Row("degree:N", title=None, sort=["Bachelor's degree or more", "Graduate degree"], header=alt.Header(labelAngle=0, labelOrient="top", labelAnchor="start", labelAlign="left", labelFontSize=12, labelColor=T.text)),
             tooltip=[alt.Tooltip("degree:N", title="Degree"), alt.Tooltip("group:N", title="Group"), alt.Tooltip("label:N", title="Share")],
         ).properties(width="container", height=90),
-        f"Half of Venezuelans in the US have a college degree",
+        "Roughly half of Venezuelans in the US have a college degree",
         "Share with a bachelor's degree or more, and with a graduate degree, 2024",
         height=None,
     )
@@ -394,7 +394,7 @@ def _(F, mo):
 
     They are among the best-educated groups in the country. {F.loc['bachelor_venezuelan', 'value']:.0f}% have at least a bachelor's degree, against {F.loc['bachelor_us_all', 'value']:.0f}% of all Americans and {F.loc['bachelor_other_hispanic', 'value']:.0f}% of other Hispanics.
 
-    In Latin America the UN's migration agency, IOM, has tried to put a number on what the migrants add. It estimates that Venezuelan households spend more than \${F.loc['region_spending_usd', 'value'] / 1e9:.1f} billion every year on housing, food, education and health in the eight countries it studied, and that their tax payments come to about {F.loc['region_tax_share_pct', 'value']:.1f}% of all tax revenue in those countries ({_l('region_spending_usd', 'IOM')}). In Colombia, IOM put their "economic impact" at \${F.loc['colombia_impact_usd', 'value'] / 1e6:,.1f} million in 2022, almost {F.loc['colombia_tax_share_pct', 'value']:.0f}% of the country's tax revenue ({_l('colombia_impact_usd', 'IOM')}). Spending is not the same as a net gain: these figures do not subtract what host countries spend on services for migrants.
+    In Latin America the UN's migration agency, IOM, has tried to put a number on what the migrants add. It estimates that Venezuelan households spend more than \${F.loc['region_spending_usd', 'value'] / 1e9:.1f} billion every year on housing, food, education and health in the eight countries and territories it studied, from Colombia to Aruba, and that their tax payments come to about {F.loc['region_tax_share_pct', 'value']:.1f}% of all tax revenue in those countries ({_l('region_spending_usd', 'IOM')}). In Colombia, IOM put their "economic impact" at \${F.loc['colombia_impact_usd', 'value'] / 1e6:,.1f} million in 2022, almost {F.loc['colombia_tax_share_pct', 'value']:.0f}% of the country's tax revenue ({_l('colombia_impact_usd', 'IOM')}). Spending is not the same as a net gain: these figures do not subtract what host countries spend on services for migrants.
     """
     )
 
@@ -441,7 +441,7 @@ def _(F, LAST, d, mo):
     _l = lambda k, t: f"[{t}]({F.loc[k, 'source_url']})"
     mo.md(
         rf"""
-    For a decade the border was mostly a way out. That changed in 2025. At the end of 2024, {F.loc['departures_share_2024', 'value']:.0f}% of the people IOM counted crossing Venezuela's land borders were leaving. In 2025, {F.loc['returns_share_2025', 'value']:.0f}% were coming back ({_l('returns_share_2025', 'IOM')}). IOM links the shift to US policy, above all the end of Temporary Protected Status for Venezuelans, which took effect in April 2025, and to deportations from the US. "{F.loc['us_tps_ended', 'quote']}," Pew notes ({_l('us_tps_ended', 'Pew Research Center')}).
+    For a decade the border was mostly a way out. That changed in 2025. At the end of 2024, {F.loc['departures_share_2024', 'value']:.0f}% of the people IOM counted crossing Venezuela's land borders were leaving. In 2025, {F.loc['returns_share_2025', 'value']:.0f}% were coming back ({_l('returns_share_2025', 'IOM')}). IOM links the shift to US policy, above all the end of the 2023 Temporary Protected Status designation for Venezuelans, which took effect in April 2025, and to deportations from the US. "{F.loc['us_tps_ended', 'quote']}," Pew notes ({_l('us_tps_ended', 'Pew Research Center')}).
 
     The count of Venezuelans abroad has almost stopped growing. UNHCR's total rose by {d['total'].diff().loc[2025]:,.0f} in 2025, after rising by an average of {d['total'].diff().loc[2019:2023].mean() / 1e6:.1f} million a year from 2019 to 2023. R4V warns that its own figures "may be revised downward in light of indications that spontaneous returns are" taking place ({_l('r4v_revision_warning', 'R4V')}).
 
@@ -463,7 +463,7 @@ def _(F, LAST, REMIT_X, SHARE, SHARE_YEAR, d, hosts, mo, reasons, w):
     - Income per person, democracy and clean government all fell over the same years. Asked for one main reason, families say {_s['work'].min():.0f}% to {_s['work'].max():.0f}% of emigrants left to find work. In the 2021 survey, political reasons were {_d21['political']:.0f}% and crime {_d21['insecurity']:.0f}%.
     - Most went to neighbouring countries. Colombia alone hosts {_col / 1e6:.2f} million Venezuelans, and R4V counts {F.loc['r4v_lac_total', 'value'] / 1e6:.2f} million in Latin America and the Caribbean.
     - Money sent home grew {REMIT_X:.0f} times between 2014 and {SHARE_YEAR}, to \${w.loc[SHARE_YEAR, 'remittances_usd'] / 1e9:.1f} billion.
-    - In the US, {F.loc['bachelor_venezuelan', 'value']:.0f}% of people of Venezuelan origin have a bachelor's degree or more. In Latin America, IOM estimates their households spend \${F.loc['region_spending_usd', 'value'] / 1e9:.1f} billion a year.
+    - In the US, {F.loc['bachelor_venezuelan', 'value']:.0f}% of people of Venezuelan origin have a bachelor's degree or more. In eight countries and territories of Latin America and the Caribbean, IOM estimates their households spend \${F.loc['region_spending_usd', 'value'] / 1e9:.1f} billion a year.
     - In 2025, {F.loc['returns_share_2025', 'value']:.0f}% of land border crossings were people coming back.
 
     ## Signals to watch
@@ -496,11 +496,11 @@ def _(facts, mo, reasons):
             ),
             "Sources and method": mo.md(
                 r"""
-    - **Venezuelans displaced abroad:** UNHCR Refugee Data Finder (api.unhcr.org), country of origin Venezuela, downloaded on 30 November 2026: refugees, asylum seekers and "other people in need of international protection", a group UNHCR has counted since 2018. The total does not include Venezuelans who moved abroad with ordinary visas or other status. The figure for the latest year is UNHCR's latest release.
+    - **Venezuelans displaced abroad:** UNHCR Refugee Data Finder (api.unhcr.org), country of origin Venezuela, downloaded on 30 November 2026: refugees, asylum seekers and "other people in need of international protection", a group that appears in UNHCR's data for Venezuela from 2018. The total does not include Venezuelans who moved abroad with ordinary visas or other status. The figure for the latest year is UNHCR's latest release.
     - **Host countries:** the same UNHCR data by country of asylum. For Latin American countries these match the figures host governments report to R4V. For the US and Spain UNHCR counts only refugees and asylum seekers.
     - **Share of Venezuelans abroad:** those displaced abroad divided by the World Bank population (people living in Venezuela, SP.POP.TOTL) plus those displaced abroad.
     - **Remittances, population and income per person:** World Bank, BX.TRF.PWKR.CD.DT, SP.POP.TOTL and NY.GDP.PCAP.KD (constant 2015 US dollars).
-    - **Democracy and corruption:** V-Dem liberal democracy index (V-Dem 2026, downloaded via Our World in Data) and Transparency International's Corruption Perceptions Index.
+    - **Democracy and corruption:** V-Dem liberal democracy index (V-Dem 2026, downloaded via Our World in Data) and Transparency International's Corruption Perceptions Index. The CPI uses V-Dem's data as one of its sources, so the two are not independent measures.
     - **Oil exports:** OPEC Annual Statistical Bulletin, Table 2.5, value of petroleum exports. OPEC revises past years; the story uses the latest edition that covers each year (2019, 2023 or 2025).
     - **Reasons for leaving:** ENCOVI (UCAB) presentations, read from the published slides. The numbers come from chart labels, and the three groups add up to 100 (give or take rounding) in every year. IOM's Brazil survey (January-March 2018) interviewed more than 3,500 people.
     - **Not used:** reports of 2026 border counts from secondary press, and estimates of 8-9 million Venezuelans abroad, which no primary source in this story supports.

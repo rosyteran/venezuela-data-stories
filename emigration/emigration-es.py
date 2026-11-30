@@ -184,7 +184,7 @@ def _(LAST, d, mo, num):
         rf"""
     Durante casi toda la década de 2000, los venezolanos que buscaban protección en otros países se contaban por miles. En 2014 la agencia de la ONU para los refugiados (ACNUR) registró {num(d.loc[2014, 'total'])}. En 2017 eran {num(d.loc[2017, 'total'])}, casi todos solicitantes de asilo.
 
-    Entonces la cifra dio un salto. Una parte del salto es real y otra es un cambio en la forma de contar. En {_jump} ACNUR agregó un grupo nuevo, los venezolanos "en necesidad de protección internacional" que nunca pidieron asilo, y contó {num(d.loc[_jump, 'other_in_need_of_protection'])} ese año. El gráfico muestra ese grupo aparte. Aun sin él, los refugiados y solicitantes de asilo pasaron de {num(d.loc[2017, 'refugees'] + d.loc[2017, 'asylum_seekers'])} en 2017 a {num(d.loc[LAST, 'refugees'] + d.loc[LAST, 'asylum_seekers'])} en {LAST}.
+    Entonces la cifra dio un salto. Una parte del salto es real y otra es un cambio en la forma de contar. En {_jump} los datos de ACNUR empiezan a incluir un tercer grupo, "otras personas en necesidad de protección internacional", con {num(d.loc[_jump, 'other_in_need_of_protection'])} venezolanos ese año. El gráfico muestra ese grupo aparte. Aun sin él, los refugiados y solicitantes de asilo pasaron de {num(d.loc[2017, 'refugees'] + d.loc[2017, 'asylum_seekers'])} en 2017 a {num(d.loc[LAST, 'refugees'] + d.loc[LAST, 'asylum_seekers'])} en {LAST}.
 
     De {_boom.index.min()} a {_boom.index.max()} el total creció entre {num(_boom.min() / 1e6, 1)} y {num(_boom.max() / 1e6, 1)} millones de personas por año. Después el crecimiento se frenó: {num(_add.loc[2024])} más en 2024 y {num(_add.loc[2025])} más en 2025.
     """
@@ -232,7 +232,7 @@ def _(mo, num, w):
         rf"""
     La gente dejó un país que fallaba en más de un frente a la vez. El ingreso por habitante, descontada la inflación, cayó de {num(_g.loc[2013])} dólares en 2013 a {num(_g.loc[_low])} en {_low}, una pérdida de {num((1 - _g.loc[_low] / _g.loc[2013]) * 100)}% ([Banco Mundial](https://data.worldbank.org/indicator/NY.GDP.PCAP.KD?locations=VE)). En esos mismos años, el índice de democracia liberal de V-Dem bajó de {num(w.loc[2013, 'liberal_democracy_vdem'], 3)} a {num(w.loc[2025, 'liberal_democracy_vdem'], 3)}, en una escala donde 1 es lo más democrático. El puntaje de corrupción de Transparencia Internacional bajó de {num(w.loc[2013, 'corruption_perceptions_score'])} a {num(w.loc[2025, 'corruption_perceptions_score'])} sobre 100, donde 100 es muy limpio.
 
-    Estas líneas caen juntas, así que el gráfico no puede decir cuál empujó a la gente a irse. Las encuestas que preguntan por qué se fueron sí pueden.
+    Estas líneas caen juntas, así que el gráfico no puede decir cuál empujó a la gente a irse. Además, las dos líneas de gobierno no son del todo independientes: el índice de Transparencia Internacional usa datos de V-Dem como una de sus fuentes. Las encuestas que preguntan por qué se fueron pueden decir más.
     """
     )
 
@@ -362,7 +362,7 @@ def _(REMIT_X, SHARE_YEAR, indicators, mo, num, w):
         rf"""
     Los que se fueron siguieron pagando por los que se quedaron. En 2014 Venezuela recibió {num(_r.loc[2014] / 1e6)} millones de dólares en remesas personales, según el Banco Mundial. La cifra pasó de mil millones en {_first_bn} y llegó a {num(_r.loc[SHARE_YEAR] / 1e9, 1)} mil millones en {SHARE_YEAR}, {num(REMIT_X)} veces lo de 2014. Repartido entre los {num(w.loc[SHARE_YEAR, 'population'] / 1e6, 1)} millones de personas que viven en Venezuela, son unos {num(_r.loc[SHARE_YEAR] / w.loc[SHARE_YEAR, 'population'])} dólares por persona al año, en un país donde el ingreso por habitante era de {num(w.loc[SHARE_YEAR, 'gdp_per_capita_2015usd'])} dólares (de 2015).
 
-    Frente al petróleo, la principal exportación del país, el cambio es enorme. En 2014 las remesas equivalían al {num(_r.loc[2014] / w.loc[2014, 'oil_exports_usd'] * 100, 1)}% del valor de las exportaciones petroleras de Venezuela. En 2020, cuando esas exportaciones cayeron a {num(w.loc[2020, 'oil_exports_usd'] / 1e9, 1)} mil millones de dólares, equivalían al {num(_r.loc[2020] / w.loc[2020, 'oil_exports_usd'] * 100)}%. En 2024, al {num(_r.loc[2024] / w.loc[2024, 'oil_exports_usd'] * 100)}% ([OPEP]({_oil_src})).
+    Frente al petróleo, la principal exportación del país, el cambio es enorme. En 2014 las remesas equivalían al {num(_r.loc[2014] / w.loc[2014, 'oil_exports_usd'] * 100, 1)}% del valor de las exportaciones petroleras de Venezuela. En 2020, cuando esas exportaciones cayeron a {num(w.loc[2020, 'oil_exports_usd'] / 1e9, 1)} mil millones de dólares, equivalían al {num(_r.loc[2020] / w.loc[2020, 'oil_exports_usd'] * 100)}%. En 2024, al {num(_r.loc[2024] / w.loc[2024, 'oil_exports_usd'] * 100)}% ([OPEP]({_oil_src})). Estos porcentajes usan las cifras más recientes de la OPEP. La OPEP corrige años pasados, a veces mucho, así que son aproximados.
 
     El Banco Mundial cuenta solo el dinero que sus fuentes pueden ver. El efectivo traído en mano y las transferencias por canales informales no están incluidos.
     """
@@ -396,7 +396,7 @@ def _(F, T, alt, frame, num, pd, show):
             row=alt.Row("degree:N", title=None, sort=_deg, header=alt.Header(labelAngle=0, labelOrient="top", labelAnchor="start", labelAlign="left", labelFontSize=12, labelColor=T.text)),
             tooltip=[alt.Tooltip("degree:N", title="Título"), alt.Tooltip("group:N", title="Grupo"), alt.Tooltip("label:N", title="Porcentaje")],
         ).properties(width="container", height=90),
-        "La mitad de los venezolanos en EE. UU. tiene título universitario",
+        "Cerca de la mitad de los venezolanos en EE. UU. tiene título universitario",
         "Porcentaje con licenciatura o más, y con posgrado, 2024",
         height=None,
     )
@@ -413,7 +413,7 @@ def _(F, mo, num):
 
     Están entre los grupos con más estudios del país. El {num(F.loc['bachelor_venezuelan', 'value'])}% tiene al menos una licenciatura, frente al {num(F.loc['bachelor_us_all', 'value'])}% de todos los estadounidenses y el {num(F.loc['bachelor_other_hispanic', 'value'])}% de los demás hispanos.
 
-    En América Latina, la agencia de la ONU para las migraciones, la OIM, ha intentado ponerle cifra a lo que aportan los migrantes. Calcula que los hogares venezolanos gastan más de {num(F.loc['region_spending_usd', 'value'] / 1e9, 1)} mil millones de dólares al año en vivienda, comida, educación y salud en los ocho países que estudió, y que sus impuestos equivalen a cerca del {num(F.loc['region_tax_share_pct', 'value'], 1)}% de toda la recaudación de esos países ({_l('region_spending_usd', 'OIM')}). En Colombia, la OIM calculó su "impacto económico" en {num(F.loc['colombia_impact_usd', 'value'] / 1e6, 1)} millones de dólares en 2022, casi el {num(F.loc['colombia_tax_share_pct', 'value'])}% de la recaudación tributaria del país ({_l('colombia_impact_usd', 'OIM')}). Gasto no es lo mismo que ganancia neta: estas cifras no restan lo que los países de acogida gastan en servicios para los migrantes.
+    En América Latina, la agencia de la ONU para las migraciones, la OIM, ha intentado ponerle cifra a lo que aportan los migrantes. Calcula que los hogares venezolanos gastan más de {num(F.loc['region_spending_usd', 'value'] / 1e9, 1)} mil millones de dólares al año en vivienda, comida, educación y salud en los ocho países y territorios que estudió, de Colombia a Aruba, y que sus impuestos equivalen a cerca del {num(F.loc['region_tax_share_pct', 'value'], 1)}% de toda la recaudación de esos países ({_l('region_spending_usd', 'OIM')}). En Colombia, la OIM calculó su "impacto económico" en {num(F.loc['colombia_impact_usd', 'value'] / 1e6, 1)} millones de dólares en 2022, casi el {num(F.loc['colombia_tax_share_pct', 'value'])}% de la recaudación tributaria del país ({_l('colombia_impact_usd', 'OIM')}). Gasto no es lo mismo que ganancia neta: estas cifras no restan lo que los países de acogida gastan en servicios para los migrantes.
     """
     )
 
@@ -462,7 +462,7 @@ def _(F, d, mo, num):
     _l = lambda k, t: f"[{t}]({F.loc[k, 'source_url']})"
     mo.md(
         rf"""
-    Durante una década la frontera fue sobre todo una salida. Eso cambió en 2025. A fines de 2024, el {num(F.loc['departures_share_2024', 'value'])}% de las personas que la OIM contó cruzando las fronteras terrestres de Venezuela salían. En 2025, el {num(F.loc['returns_share_2025', 'value'])}% volvía ({_l('returns_share_2025', 'OIM')}). La OIM relaciona el giro con la política de EE. UU., sobre todo el fin del Estatus de Protección Temporal (TPS) para los venezolanos, vigente desde abril de 2025, y con las deportaciones desde EE. UU. "{F.loc['us_tps_ended', 'quote']}", señala Pew ({_l('us_tps_ended', 'Pew Research Center')}).
+    Durante una década la frontera fue sobre todo una salida. Eso cambió en 2025. A fines de 2024, el {num(F.loc['departures_share_2024', 'value'])}% de las personas que la OIM contó cruzando las fronteras terrestres de Venezuela salían. En 2025, el {num(F.loc['returns_share_2025', 'value'])}% volvía ({_l('returns_share_2025', 'OIM')}). La OIM relaciona el giro con la política de EE. UU., sobre todo el fin de la designación de 2023 del Estatus de Protección Temporal (TPS) para los venezolanos, vigente desde abril de 2025, y con las deportaciones desde EE. UU. "{F.loc['us_tps_ended', 'quote']}", señala Pew ({_l('us_tps_ended', 'Pew Research Center')}).
 
     El número de venezolanos en el exterior casi dejó de crecer. El total de ACNUR aumentó en {num(d['total'].diff().loc[2025])} en 2025, después de subir en promedio {num(d['total'].diff().loc[2019:2023].mean() / 1e6, 1)} millones por año entre 2019 y 2023. R4V advierte que sus propias cifras "may be revised downward in light of indications that spontaneous returns are" taking place (podrían corregirse a la baja porque hay indicios de retornos espontáneos) ({_l('r4v_revision_warning', 'R4V')}).
 
@@ -484,7 +484,7 @@ def _(F, LAST, REMIT_X, SHARE, SHARE_YEAR, d, hosts, mo, num, reasons, w):
     - El ingreso por habitante, la democracia y la limpieza del gobierno cayeron en esos mismos años. Al preguntarles por una razón principal, las familias dicen que entre {num(_s['work'].min())}% y {num(_s['work'].max())}% de los emigrantes se fueron a buscar trabajo. En la encuesta de 2021, las razones políticas fueron {num(_d21['political'])}% y la inseguridad {num(_d21['insecurity'])}%.
     - La mayoría se fue a países vecinos. Solo Colombia acoge a {num(_col / 1e6, 2)} millones de venezolanos, y R4V cuenta {num(F.loc['r4v_lac_total', 'value'] / 1e6, 2)} millones en América Latina y el Caribe.
     - Las remesas se multiplicaron por {num(REMIT_X)} entre 2014 y {SHARE_YEAR}, hasta {num(w.loc[SHARE_YEAR, 'remittances_usd'] / 1e9, 1)} mil millones de dólares.
-    - En EE. UU., el {num(F.loc['bachelor_venezuelan', 'value'])}% de las personas de origen venezolano tiene licenciatura o más. En América Latina, la OIM calcula que sus hogares gastan {num(F.loc['region_spending_usd', 'value'] / 1e9, 1)} mil millones de dólares al año.
+    - En EE. UU., el {num(F.loc['bachelor_venezuelan', 'value'])}% de las personas de origen venezolano tiene licenciatura o más. En ocho países y territorios de América Latina y el Caribe, la OIM calcula que sus hogares gastan {num(F.loc['region_spending_usd', 'value'] / 1e9, 1)} mil millones de dólares al año.
     - En 2025, el {num(F.loc['returns_share_2025', 'value'])}% de los cruces por las fronteras terrestres fue de gente que volvía.
 
     ## Señales a vigilar
@@ -517,11 +517,11 @@ def _(facts, mo, num, reasons):
             ),
             "Fuentes y método": mo.md(
                 r"""
-    - **Venezolanos desplazados en el exterior:** ACNUR, Refugee Data Finder (api.unhcr.org), país de origen Venezuela, descargado el 30 de noviembre de 2026: refugiados, solicitantes de asilo y "otras personas en necesidad de protección internacional", un grupo que ACNUR cuenta desde 2018. El total no incluye a venezolanos que se mudaron con visas comunes u otro estatus. La cifra del último año es la publicación más reciente de ACNUR.
+    - **Venezolanos desplazados en el exterior:** ACNUR, Refugee Data Finder (api.unhcr.org), país de origen Venezuela, descargado el 30 de noviembre de 2026: refugiados, solicitantes de asilo y "otras personas en necesidad de protección internacional", un grupo que aparece en los datos de ACNUR sobre Venezuela desde 2018. El total no incluye a venezolanos que se mudaron con visas comunes u otro estatus. La cifra del último año es la publicación más reciente de ACNUR.
     - **Países de acogida:** los mismos datos de ACNUR por país de asilo. Para los países de América Latina coinciden con las cifras que los gobiernos reportan a R4V. En EE. UU. y España, ACNUR cuenta solo refugiados y solicitantes de asilo.
     - **Porcentaje de venezolanos en el exterior:** los desplazados en el exterior divididos entre la población del Banco Mundial (personas que viven en Venezuela, SP.POP.TOTL) más los desplazados en el exterior.
     - **Remesas, población e ingreso por habitante:** Banco Mundial, BX.TRF.PWKR.CD.DT, SP.POP.TOTL y NY.GDP.PCAP.KD (dólares constantes de 2015).
-    - **Democracia y corrupción:** índice de democracia liberal de V-Dem (V-Dem 2026, descargado vía Our World in Data) e Índice de Percepción de la Corrupción de Transparencia Internacional.
+    - **Democracia y corrupción:** índice de democracia liberal de V-Dem (V-Dem 2026, descargado vía Our World in Data) e Índice de Percepción de la Corrupción de Transparencia Internacional. El IPC usa datos de V-Dem como una de sus fuentes, así que no son medidas independientes.
     - **Exportaciones petroleras:** Boletín Estadístico Anual de la OPEP, cuadro 2.5, valor de las exportaciones petroleras. La OPEP corrige años pasados; la historia usa la edición más reciente que cubre cada año (2019, 2023 o 2025).
     - **Razones para irse:** presentaciones de la ENCOVI (UCAB), leídas de las láminas publicadas. Las cifras salen de las etiquetas de los gráficos, y los tres grupos suman 100 (con redondeo) en todos los años. La encuesta de la OIM en Brasil (enero a marzo de 2018) entrevistó a más de 3.500 personas.
     - **No usado:** conteos fronterizos de 2026 publicados por la prensa secundaria, y estimaciones de 8 a 9 millones de venezolanos en el exterior, que ninguna fuente primaria de esta historia respalda.
