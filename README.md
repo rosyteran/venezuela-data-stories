@@ -1,6 +1,6 @@
 # Venezuela data stories
 
-Five data stories on how economic mismanagement changed daily life in Venezuela: the bolívar lost 14 zeros in three cuts, the oil money vanished, a month of minimum wage now buys about 9 minutes of food, in 2018 four inflation figures for the same year were more than ten times apart, and that year a dollar cost about 26,700 times more on the street than at the official rate. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites its numbers to sources. **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)**
+Six data stories on how economic mismanagement changed daily life in Venezuela: the bolívar lost 14 zeros in three cuts, the oil money vanished, a month of minimum wage now buys about 9 minutes of food, in 2018 four inflation figures for the same year were more than ten times apart, that year a dollar cost about 26,700 times more on the street than at the official rate, and from 2013 to 2020 the economy shrank by about three quarters, more than Syria's in its civil war. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites its numbers to sources. **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)**
 
 | Story | Question | Read it | Other versions | Status |
 |---|---|---|---|---|
@@ -9,6 +9,7 @@ Five data stories on how economic mismanagement changed daily life in Venezuela:
 | [A month of work, nine minutes of food](#a-month-of-work-nine-minutes-of-food) | In 2013, about two minimum wages fed a family for a month. By 2026 it took five thousand. How did a wage lose a race with a bag of groceries? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/wage-vs-basket/) | none | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/wage_story.md) (a few open items) |
 | [Four inflation numbers for one year](#four-inflation-numbers-for-one-year) | In 2018 the central bank said 130,060%, the IMF 929,790%, the National Assembly 833,997% and Steve Hanke 80,000%. Who do you believe? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/four-inflation-numbers/) | none | Draft, [sources and checks](research_notes/Four%20inflation%20numbers%20November%202026/sources_and_checks.md) (two figures low-confidence) |
 | [The dollar with two prices](#the-dollar-with-two-prices) | Venezuela fixed the price of a dollar in 2003, and the street set its own. How far apart did the two prices drift? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/street-dollar/) | none | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/street_dollar_snapshots.md) (a few open items) |
+| [Worse than a war](#worse-than-a-war) | Venezuela's economy shrank more than in the Great Depression or in a civil war. Where did it go? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/worse-than-war/) | none | Draft, [sources and checks](research_notes/Worse%20than%20a%20war%20November%202026/sources_and_checks.md) (a few open items) |
 
 ## Fourteen zeros
 
@@ -140,6 +141,34 @@ Venezuela's government fixed the price of a dollar in February 2003, and for fif
 > [!NOTE]
 > No free daily history of the street rate exists. Every street price ([street_snapshots.csv](street-dollar/public/street_snapshots.csv)) and official rate change ([fx_timeline.csv](street-dollar/public/fx_timeline.csv)) was typed in from a press report, with its URL, the quoted passage and a check status. Trackers measured the street price in different ways, so the story shows each report as its own dot. There is no street price for 2005.
 
+## Worse than a war
+
+**[Read the interactive story →](https://rosyteran.github.io/venezuela-data-stories/worse-than-war/)**
+
+Venezuela's economy lost about three quarters of its size between 2013 and 2020, with no war. The story compares that fall with the Great Depression and four wars, then follows two threads: corruption cases counted in billions of dollars, and a power grid left to fail until the March 2019 blackouts took the internet and part of the oil industry down with it.
+
+![Venezuela's economy fell further than in the Great Depression or in four wars](worse-than-war/charts/01-worse-than-a-war.png)
+
+**Key findings**
+
+- By 2020 Venezuela's real GDP was about 75% below 2013 on the IMF's growth rates, and 74% on the World Bank's series. The US fell about 26% from 1929 to 1933; Syria's deepest point in its civil war was about 55% below 2010.
+- The largest corruption amount has no verdict: prosecutors put the PDVSA-Cripto damage at $21 billion. Cases closed by a guilty plea are smaller, such as the national treasurer's more than $1 billion in bribes.
+- Installed generating capacity grew from 31.6 GW (2013) to 34.4 GW (2019) while the average power produced fell from 15.4 to 9.7 GW.
+- On 7 March 2019 the blackout left only 2% of the country connected to the internet (NetBlocks). Oil output fell from 1,271 to 905 thousand barrels a day between January and March 2019 (EIA), after US sanctions on PDVSA and then the blackouts.
+- At the IMF's projected growth, the economy would be back to its 2013 size only around 2041.
+
+**All charts** (click to open full size)
+
+| | | |
+|---|---|---|
+| [<img src="worse-than-war/charts/01-worse-than-a-war.png" width="260" alt="Venezuela's economy fell further than in the Great Depression or in four wars">](worse-than-war/charts/01-worse-than-a-war.png)<br>1. A collapse the size of a war | [<img src="worse-than-war/charts/02-the-ledger.png" width="260" alt="The biggest amounts have no verdict">](worse-than-war/charts/02-the-ledger.png)<br>2. Where some of the money went | [<img src="worse-than-war/charts/03-more-plants-less-power.png" width="260" alt="More power plants, less power">](worse-than-war/charts/03-more-plants-less-power.png)<br>3. More plants, less power |
+| [<img src="worse-than-war/charts/04-dark-and-offline.png" width="260" alt="Venezuela went dark, and offline">](worse-than-war/charts/04-dark-and-offline.png)<br>4. Dark and offline | [<img src="worse-than-war/charts/05-oil-in-2019.png" width="260" alt="Oil output fell by more than a quarter in two months">](worse-than-war/charts/05-oil-in-2019.png)<br>5. The oil in 2019 | |
+
+**Behind the story:** the [sources and checks](research_notes/Worse%20than%20a%20war%20November%202026/sources_and_checks.md), with every figure's evidence and the claims that were refuted.
+
+> [!NOTE]
+> The "88%" fall often attributed to the IMF could not be traced to any IMF series, so the story uses the IMF's and the World Bank's own data. The corruption amounts measure different things (bribes, laundered funds, alleged damage) and are not added up; each row of [corruption_ledger.csv](worse-than-war/public/corruption_ledger.csv) has its source and legal status. Some DOJ pages could only be read through search snippets or other outlets, and some NetBlocks times are approximate.
+
 ## Repository layout
 
 ```
@@ -164,6 +193,10 @@ street-dollar/
   street-dollar.py         the interactive story (marimo), published to the website
   public/                  street prices and the exchange-control timeline, typed in by hand with sources
   charts/                  the three charts as PNG files
+worse-than-war/
+  worse-than-war.py        the interactive story (marimo), published to the website
+  public/                  GDP, electricity and oil data saved from the IMF, World Bank, FRED and EIA; corruption cases and NetBlocks readings typed in by hand with sources
+  charts/                  the five charts as PNG files
 pages/index.html           home page of the browser apps
 .github/workflows/pages.yml  builds the browser apps on every push to main
 reports/                   research reports and fact checks, one per topic
@@ -208,4 +241,8 @@ uv run --project ../../ai-finance-projects/venezuela-in-data --with jupyter jupy
 - Minimum wage: Gaceta Oficial decrees as reported by the press and law firms, one source per row in [minimum_wage.csv](wage-vs-basket/public/minimum_wage.csv)
 - Food basket: CENDAS-FVM Canasta Alimentaria Familiar, from press reports, one source per row in [food_basket_cendas.csv](wage-vs-basket/public/food_basket_cendas.csv)
 - Street dollar rate: press and research reports, one source per row in [street_snapshots.csv](street-dollar/public/street_snapshots.csv); exchange-control dates in [fx_timeline.csv](street-dollar/public/fx_timeline.csv)
+- Real GDP: [IMF World Economic Outlook](https://www.imf.org/external/datamapper/NGDP_RPCH@WEO) (`NGDP_RPCH`), World Bank [`NY.GDP.MKTP.KD`](https://data.worldbank.org/indicator/NY.GDP.MKTP.KD), and US real GDP from the BEA via [FRED `GDPCA`](https://fred.stlouisfed.org/series/GDPCA)
+- Electricity and monthly oil output: [EIA international bulk data](https://www.eia.gov/opendata/bulk/INTL.zip); OPEC Monthly Oil Market Reports, April-July 2019
+- Internet connectivity in March 2019: [NetBlocks](https://netblocks.org/reports/slow-recovery-as-venezuela-power-outage-approaches-4th-day-GXADaLBg) reports, typed into [connectivity_march_2019.csv](worse-than-war/public/connectivity_march_2019.csv)
+- Corruption cases: court documents and press reports, one source per row in [corruption_ledger.csv](worse-than-war/public/corruption_ledger.csv); [Transparency International CPI](https://www.transparency.org/en/countries/venezuela)
 - Decrees, dates and effects on people: listed with links in each report and its research notes
