@@ -85,3 +85,26 @@ The figures are in `corruption_ledger.csv`.
 - The original Transparencia Venezuela report on PDVSA-Cripto was not found.
 - CPI ranks for 2012-2024 are not in the story.
 - The ENCOVI 2025 figure should be checked against UCAB's own report.
+
+## Fact check of the published page, 30 November 2026
+
+57 claims on the live page were checked: the numbers against the data files, and the outside facts against their sources, by a reviewer who had not written the story. Results: 48 verified, 6 corrected, 2 unsupported and reworded, 1 unverifiable. The page shows the same summary under its title.
+
+Corrected:
+- **Guilty pleas.** The text said three cases; the ledger shows four, including Operation Money Flight. One of its defendants, Swiss banker Matthias Krull, was sentenced to 120 months ([DOJ](https://www.justice.gov/opa/pr/former-swiss-bank-executive-sentenced-prison-role-billion-dollar-international-money)).
+- **Central bank national accounts.** They did not simply stop in 2018. The May 2019 release was the first since 2015 and ran through Q3 2018. In April 2026 the bank published growth rates only, on a new 2007 base ([Caracas Chronicles](https://www.caracaschronicles.com/2026/04/08/the-hidden-figures-in-venezuelas-latest-gdp-report/)).
+- **Blackout reach.** "All 23 states" is now "most of the 23 states". EIA says all 23; Wikipedia and press reports describe partial service in places.
+- **NetBlocks timing.** 11 March was the 76th hour, not "the fourth day". The 63% reading came at 19:55 UTC, which is the afternoon in Venezuela.
+- **Summary line on guilty pleas.** It now reads "each $1.2 billion or less".
+
+Unsupported, reworded:
+- **PDVSA-Cripto damage.** Prosecutors read out $21 billion at the trial's opening, and the Procuraduría then raised it to $23 billion ([CriptoNoticias](https://www.criptonoticias.com/sucesos/caso-pdvsa-cripto-juicio-venezuela/)). Other outlets report lower official figures.
+- **PDVSA-Cripto defendants.** The cited page does not name officials of Sunacrip, the crypto regulator, so the text no longer does.
+
+Verified with tighter wording:
+- US GDP was back to its 1929 level in 1936, but only 0.3% above it.
+- ECLAC's 74% was its 2020 estimate. Its 2021 overview revised the figure to 75%.
+- ENCOVI 2025: 39% of households had daily blackouts lasting several hours. This is now cited to the UCAB presentation of 7 May 2026 instead of the Infobae reprint.
+
+Unverifiable:
+- Transparency International scores for 2012-2020. They come from Our World in Data's copy and were not checked against TI.

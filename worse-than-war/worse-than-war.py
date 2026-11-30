@@ -22,6 +22,32 @@ def _(mo):
     """)
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    # Fact check of the published page, 30 Nov 2026: 57 claims checked against the data files and their sources.
+    _chips = [("48", "verified", "#1a7f37"), ("6", "corrected", "#bf8700"), ("2", "unsupported, reworded", "#cf222e"), ("1", "unverifiable", "#6e7781")]
+    _chip_html = "".join(
+        f'<span style="display:inline-flex;gap:0.35rem;align-items:baseline;padding:0.2rem 0.6rem;border-radius:999px;'
+        f'border:1px solid {c};color:{c};font-size:0.85rem"><b>{n}</b>{label}</span>'
+        for n, label, c in _chips
+    )
+    _changes = [
+        "Guilty pleas: the text said three cases; the chart shows four. Operation Money Flight ($1.2 billion) is added.",
+        "Central bank data: it did not simply stop in 2018. Data released in 2019 ended in 2018, and in April 2026 it published growth rates only.",
+        "PDVSA-Cripto: prosecutors said $21 billion and the state attorney's office then raised it to $23 billion; both are now given. The crypto regulator is no longer named, since the cited source does not name it.",
+        "March 2019 blackout: \"all 23 states\" is now \"most of the country's 23 states\", and the 4:56 pm time is cited to its source.",
+        "Internet readings: 11 March was 76 hours in, not \"the fourth day\"; the 63% reading on 12 March was in the afternoon in Venezuela, not the evening.",
+        "Wording tightened: the US was \"back to\" (not \"above\") its 1929 level by 1936, by 0.3%; ECLAC's 74% is dated 2020; the causes of the blackout and Alex Saab's plea follow the sources' words.",
+        "Still unverified: Transparency International's scores for 2012, 2016 and 2020 come from Our World in Data's copy and were not checked against Transparency International.",
+    ]
+    _items = "".join(f"<li>{c}</li>" for c in _changes)
+    mo.Html(
+        '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin:0.25rem 0 0.5rem">'
+        f'<span style="font-size:0.85rem;opacity:0.75">Fact check, 30 Nov 2026:</span>{_chip_html}</div>'
+        f'<details style="font-size:0.85rem;opacity:0.85"><summary>What changed</summary><ul>{_items}</ul></details>'
+    )
+
+
 @app.cell
 async def _(mo):
     # Setup: load vzdata's chart colors and the data. Hidden in the app.
@@ -221,11 +247,11 @@ def _(at, gdp, low, mo):
         rf"""
     Wars break economies fast. Libya lost half its output in 2011, the first year of its civil war. Yemen lost {100 - at('Yemen, civil war', 2015):.0f}% in 2015 and Ukraine {100 - at('Ukraine, Russian invasion', 2022):.0f}% in 2022.
 
-    Venezuela's fall started slower and did not stop. Output shrank {_shrinking} years in a row, by {-_g.loc[2019]:.0f}% in 2019 and {-_g.loc[2020]:.0f}% in 2020 alone. By 2020 the economy was **{100 - _ven:.0f}%** smaller than in 2013 on the IMF's figures and {100 - _wb:.0f}% on the World Bank's. ECLAC, the UN's economic commission for Latin America, also gives 74% ([ECLAC](https://repositorio.cepal.org/bitstream/handle/11362/46504/79/PO2020_Venezuela_en.pdf)).
+    Venezuela's fall started slower and did not stop. Output shrank {_shrinking} years in a row, by {-_g.loc[2019]:.0f}% in 2019 and {-_g.loc[2020]:.0f}% in 2020 alone. By 2020 the economy was **{100 - _ven:.0f}%** smaller than in 2013 on the IMF's figures and {100 - _wb:.0f}% on the World Bank's. ECLAC, the UN's economic commission for Latin America, also estimated 74% in 2020 ([ECLAC](https://repositorio.cepal.org/bitstream/handle/11362/46504/79/PO2020_Venezuela_en.pdf)).
 
-    The Great Depression is the usual benchmark for an economic disaster. US output fell {100 - at('United States, Great Depression', 1933):.0f}% from 1929 to 1933 and was back above its 1929 level by {_us_back}. Seven years after 2013, Venezuela's economy was a quarter of its old size. Syria, at its lowest point in {_syr['year']}, was at {_syr['index']:.0f}% of its prewar size.
+    The Great Depression is the usual benchmark for an economic disaster. US output fell {100 - at('United States, Great Depression', 1933):.0f}% from 1929 to 1933 and was back to its 1929 level by {_us_back}. Seven years after 2013, Venezuela's economy was a quarter of its old size. Syria, at its lowest point in {_syr['year']}, was at {_syr['index']:.0f}% of its prewar size.
 
-    Venezuela's central bank stopped publishing national accounts in 2018, so every figure after that is an estimate. Press reports often cite a fall of 80% or 88% and attribute it to the IMF. No IMF series gives those numbers, so this story does not use them.
+    Venezuela's central bank went years without publishing national accounts. The data it released in 2019 stopped in 2018, and in April 2026 it published only growth rates for the years after ([Caracas Chronicles](https://www.caracaschronicles.com/2026/04/08/the-hidden-figures-in-venezuelas-latest-gdp-report/)), so the figures for those years are estimates. Press reports often cite a fall of 80% or 88% and attribute it to the IMF. No IMF series gives those numbers, so this story does not use them.
     """
     )
 
@@ -269,9 +295,9 @@ def _(cpi, ledger, mo):
     _src = lambda case, name: f"[{name}]({_r.loc[case, 'source_url']})"
     mo.md(
         rf"""
-    The three cases that ended in guilty pleas, all in US courts, are among the smallest. Alejandro Andrade, a former national treasurer, admitted taking more than **$1 billion** in bribes and was sentenced to 10 years in prison ({_src('Alejandro Andrade, national treasurer', 'OCCRP')}). Odebrecht, the Brazilian construction company, admitted paying about $98 million in bribes in Venezuela ({_src('Odebrecht bribes in Venezuela', 'plea agreement')}). Alex Saab, an ally of Nicolás Maduro's government, pleaded guilty in September 2026 to laundering money from contracts for subsidized food boxes and agreed to forfeit $195 million ({_src('Alex Saab, CLAP food contracts', 'OCCRP')}).
+    Four cases on the chart include guilty pleas, all in US courts, and none is above \$1.2 billion. In Operation Money Flight, a \$1.2 billion scheme to launder money taken from PDVSA, a former PDVSA executive director and a Swiss banker were among those who pleaded guilty; the banker was sentenced to 10 years ([US Department of Justice](https://www.justice.gov/opa/pr/former-swiss-bank-executive-sentenced-prison-role-billion-dollar-international-money)). Alejandro Andrade, a former national treasurer, admitted taking more than **\$1 billion** in bribes and was sentenced to 10 years in prison ({_src('Alejandro Andrade, national treasurer', 'OCCRP')}). Odebrecht, the Brazilian construction company, admitted paying about \$98 million in bribes in Venezuela ({_src('Odebrecht bribes in Venezuela', 'plea agreement')}). Alex Saab, an ally of Nicolás Maduro's government, pleaded guilty in September 2026 to laundering bribes tied to CLAP, the state food-distribution program, and agreed to forfeit \$195 million ({_src('Alex Saab, CLAP food contracts', 'OCCRP')}).
 
-    The largest amount has no verdict. In the PDVSA-Cripto case, officials at the state oil company and the crypto regulator are accused of handing out oil cargoes that were never paid for. Prosecutors put the damage at **${_cr['amount_usd_bn']:.0f} billion** ([CriptoNoticias]({_cr['source_url']})). Transparencia Venezuela and Ecoanalítica estimated $16.96 billion. The trial opened in Caracas in April 2026.
+    The largest amount has no verdict. In the PDVSA-Cripto case, officials of the state oil company and others are accused of shipping oil whose payments never reached the treasury. When the trial opened in Caracas in April 2026, prosecutors put the damage at **\${_cr['amount_usd_bn']:.0f} billion**, and the state attorney's office then raised it to \$23 billion ([CriptoNoticias]({_cr['source_url']})). Transparencia Venezuela estimated \$16.96 billion.
 
     Transparency International scores countries from 0, highly corrupt, to 100, very clean. Venezuela's score drifted down through the collapse: {_s[2012]} in 2012, {_s[2016]} in 2016, {_s[2020]} in 2020 and {_s[2025]} in 2025, when it ranked 180th of 182 countries ([Transparency International]({cpi['source_url'].iloc[-1]})).
     """
@@ -342,7 +368,7 @@ def _(mo):
     mo.md(r"""
     ## 4. March 2019
 
-    At 4:56 pm on 7 March 2019 the power went out in all 23 states. The first blackout lasted until 14 March ([EIA](https://www.eia.gov/international/content/analysis/countries_long/venezuela)). Engineers blamed a fire under the 765 kV lines that carry power from Guri, and years without maintenance. The government blamed US sabotage and gave no evidence (press reports summarized by [Wikipedia](https://en.wikipedia.org/wiki/2019_Venezuelan_blackouts)). More blackouts followed on 25, 29, 30 and 31 March.
+    At 4:56 pm on 7 March 2019 the power went out in most of the country's 23 states ([Wikipedia](https://en.wikipedia.org/wiki/2019_Venezuelan_blackouts)). The first blackout lasted until 14 March ([EIA](https://www.eia.gov/international/content/analysis/countries_long/venezuela)). Engineers and sources at Corpoelec, the state power company, blamed a vegetation fire under the 765 kV lines that carry power from Guri, after years of underinvestment and poor maintenance. The government blamed US sabotage and gave no evidence (press reports summarized by Wikipedia). More blackouts followed on 25, 29, 30 and 31 March.
 
     NetBlocks, a group that measures internet connectivity, published readings through the month. Without power, phone towers and home routers go down, so its readings follow the blackout.
     """)
@@ -381,7 +407,7 @@ def _(mo, net):
     _n = net.set_index("time_utc")["connectivity_pct"]
     mo.md(
         rf"""
-    On the first night only **{_n.min():.0f}%** of the country was online. On 11 March, the fourth day, connectivity was back to {_n.loc['2019-03-11 12:50']:.0f}%. By the evening of 12 March, 119 hours after the outage began, it had reached {_n.loc['2019-03-12 19:55']:.0f}%. The blackout on 29 March cut it back to {_n.loc['2019-03-29 23:10']:.0f}%.
+    On the first night only **{_n.min():.0f}%** of the country was online. On 11 March, 76 hours after the outage began, connectivity was back to {_n.loc['2019-03-11 12:50']:.0f}%. On 12 March, after 119 hours, it had reached {_n.loc['2019-03-12 19:55']:.0f}%. The blackout on 29 March cut it back to {_n.loc['2019-03-29 23:10']:.0f}%.
     """
     )
 
@@ -459,7 +485,7 @@ def _(LAST, at, gdp, mo):
         rf"""
     The economy has grown every year since 2021. By {LAST} it was at **{_now:.0f}%** of its 2013 size on the IMF's figures. The IMF projects growth of {' and '.join(f'{v:g}% in {y}' for y, v in _g.items())}. If growth stayed at {_last_rate:g}% a year after that, the economy would reach its 2013 size around **{_back}**.
 
-    The power cuts did not end in 2019. The Comité de Afectados por los Apagones, a citizens' group, counted 192,310 power failures from January to November 2022 ([El Diario](https://eldiario.com/2022/12/14/casi-200-000-fallas-electricas-se-han-registrado-en-venezuela-durante-el-ano-2022/)). In the 2025 ENCOVI household survey by the Universidad Católica Andrés Bello, 39% of households said they had blackouts every day, lasting hours (as reported by Infobae).
+    The power cuts did not end in 2019. The Comité de Afectados por los Apagones, a citizens' group, counted 192,310 power failures from January to November 2022 ([El Diario](https://eldiario.com/2022/12/14/casi-200-000-fallas-electricas-se-han-registrado-en-venezuela-durante-el-ano-2022/)). In the 2025 ENCOVI household survey by the Universidad Católica Andrés Bello, 39% of households said they had blackouts every day, lasting hours ([ENCOVI 2025 presentation](https://morfema.press/wp-content/uploads/2026/05/ENCOVI-2025_presentacion_UCAB-07-05-2026.pdf)).
     """
     )
 
@@ -470,13 +496,13 @@ def _(mo):
     ## Summary
 
     - From 2013 to 2020 Venezuela's economy shrank by about three quarters. The US lost 26% in the Great Depression. Syria lost 55% at the worst point of its civil war.
-    - Corruption cases tied to the state run to billions of dollars. The cases with a guilty plea are the smaller ones. The largest, PDVSA-Cripto at $21 billion, is still on trial.
+    - Corruption cases tied to the state run to billions of dollars. The four cases with guilty pleas are each \$1.2 billion or less. The largest, PDVSA-Cripto, with \$21 billion to \$23 billion in damage alleged by prosecutors, is still on trial.
     - Installed power capacity grew while the power produced fell by more than a third. In March 2019 the grid failed for a week, internet connectivity fell to 2% and oil output fell by 21% to 28% in a month.
     - At the IMF's projected pace, the economy returns to its 2013 size around 2041.
 
     ## Signals to watch
 
-    - The IMF's and the central bank's growth figures, and whether the central bank publishes national accounts again.
+    - The IMF's and the central bank's growth figures, and whether the central bank publishes full national accounts, not only growth rates.
     - The PDVSA-Cripto verdict, and Alex Saab's sentencing in Miami.
     - Power failures counted by the Comité de Afectados por los Apagones, and investment in the thermal plants.
     """)
