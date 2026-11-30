@@ -23,7 +23,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     # Fact check of the published page, 30 Nov 2026: 57 claims checked against the data files and their sources.
-    _chips = [("48", "verified", "#1a7f37"), ("6", "corrected", "#bf8700"), ("2", "unsupported, reworded", "#cf222e"), ("1", "unverifiable", "#6e7781")]
+    _chips = [("49", "verified", "#1a7f37"), ("6", "corrected", "#bf8700"), ("2", "unsupported, reworded", "#cf222e")]
     _chip_html = "".join(
         f'<span style="display:inline-flex;gap:0.35rem;align-items:baseline;padding:0.2rem 0.6rem;border-radius:999px;'
         f'border:1px solid {c};color:{c};font-size:0.85rem"><b>{n}</b>{label}</span>'
@@ -36,7 +36,7 @@ def _(mo):
         "March 2019 blackout: \"all 23 states\" is now \"most of the country's 23 states\", and the 4:56 pm time is cited to its source.",
         "Internet readings: 11 March was 76 hours in, not \"the fourth day\"; the 63% reading on 12 March was in the afternoon in Venezuela, not the evening.",
         "Wording tightened: the US was \"back to\" (not \"above\") its 1929 level by 1936, by 0.3%; ECLAC's 74% is dated 2020; the causes of the blackout and Alex Saab's plea follow the sources' words.",
-        "Still unverified: Transparency International's scores for 2012, 2016 and 2020 come from Our World in Data's copy and were not checked against Transparency International.",
+        "Corruption scores: the 2012-2024 scores, first taken from Our World in Data's copy, were checked against Transparency International's own data file and match. The ranks now come from the same file.",
     ]
     _items = "".join(f"<li>{c}</li>" for c in _changes)
     mo.Html(
@@ -290,14 +290,15 @@ def _(cpi, ledger, mo):
     _r = ledger.set_index("case")
     _cr = _r.loc["PDVSA-Cripto"]
     _s = cpi.set_index("year")["score"]
+    _rk = cpi.set_index("year")["rank"]
     _src = lambda case, name: f"[{name}]({_r.loc[case, 'source_url']})"
     mo.md(
         rf"""
     Four cases on the chart include guilty pleas, all in US courts, and none is above \$1.2 billion. In Operation Money Flight, a \$1.2 billion scheme to launder money taken from PDVSA, a former PDVSA executive director and a Swiss banker were among those who pleaded guilty; the banker was sentenced to 10 years ([US Department of Justice](https://www.justice.gov/opa/pr/former-swiss-bank-executive-sentenced-prison-role-billion-dollar-international-money)). Alejandro Andrade, a former national treasurer, admitted taking more than **\$1 billion** in bribes and was sentenced to 10 years in prison ({_src('Alejandro Andrade, national treasurer', 'OCCRP')}). Odebrecht, the Brazilian construction company, admitted paying about \$98 million in bribes in Venezuela ({_src('Odebrecht bribes in Venezuela', 'plea agreement')}). Alex Saab, an ally of Nicolás Maduro's government, pleaded guilty in September 2026 to laundering bribes tied to CLAP, the state food-distribution program, and agreed to forfeit \$195 million ({_src('Alex Saab, CLAP food contracts', 'OCCRP')}).
 
-    The largest amount has no verdict. In the PDVSA-Cripto case, officials of the state oil company and others are accused of shipping oil whose payments never reached the treasury. When the trial opened in Caracas in April 2026, prosecutors put the damage at **\${_cr['amount_usd_bn']:.0f} billion**, and the state attorney's office then raised it to \$23 billion ([CriptoNoticias]({_cr['source_url']})). Transparencia Venezuela estimated \$16.96 billion.
+    The largest amount has no verdict. In the PDVSA-Cripto case, officials of the state oil company and others are accused of shipping oil whose payments never reached the treasury. When the trial opened in Caracas in April 2026, prosecutors put the damage at **\${_cr['amount_usd_bn']:.0f} billion**, and the state attorney's office then raised it to \$23 billion ([CriptoNoticias]({_cr['source_url']})). Transparencia Venezuela and Ecoanalítica, counting oil revenue that should have reached the state from 2020 to early 2023 but did not, put the gap at \$16.96 billion ([report](https://transparenciave.org/wp-content/uploads/2023/10/informePDVSCRIPTO_OCT2023.pdf)).
 
-    Transparency International scores countries from 0, highly corrupt, to 100, very clean. Venezuela's score drifted down through the collapse: {_s[2012]} in 2012, {_s[2016]} in 2016, {_s[2020]} in 2020 and {_s[2025]} in 2025, when it ranked 180th of 182 countries ([Transparency International]({cpi['source_url'].iloc[-1]})).
+    Transparency International scores countries from 0, highly corrupt, to 100, very clean. Venezuela's score drifted down through the collapse: {_s[2012]} in 2012, {_s[2016]} in 2016, {_s[2020]} in 2020 and {_s[2025]} in 2025. Its rank fell from {_rk[2012]}th in 2012 to {_rk[2025]}th of 182 countries in 2025 ([Transparency International]({cpi['source_url'].iloc[-1]})).
     """
     )
 
