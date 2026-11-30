@@ -1,6 +1,6 @@
 # Venezuela data stories
 
-Eight data stories, in English and Spanish, on how economic mismanagement changed daily life in Venezuela. Each one is an interactive notebook that runs in your browser, draws its charts from public data (much of it downloaded by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data), a Python pipeline that fetches the official series) and cites every number to a source.
+Nine data stories, in English and Spanish, on how economic mismanagement changed daily life in Venezuela. Each one is an interactive notebook that runs in your browser, draws its charts from public data (much of it downloaded by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data), a Python pipeline that fetches the official series) and cites every number to a source.
 
 Several series here exist nowhere else as free data: the street dollar rate, the minimum wage against the food basket, and the four 2018 inflation figures were typed in by hand from decrees and press reports, one source per row. Each story links its sources and fact checks below.
 
@@ -18,6 +18,7 @@ Nothing to install: the stories run in the browser. Code is [MIT](LICENSE); text
 | [Worse than a war](#worse-than-a-war) | Venezuela's economy shrank more than in the Great Depression or in a civil war. Where did it go? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/worse-than-war/) | [Español](https://rosyteran.github.io/venezuela-data-stories/worse-than-war/es/) | Done, [fact-checked](research_notes/Worse%20than%20a%20war%20November%202026/sources_and_checks.md) (two open items) |
 | [The customer that came back](#the-customer-that-came-back) | For decades the US was Venezuela's main oil customer. Sanctions stopped the trade. Why was the US buying more again in 2026 than in 2017? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/oil-customer/) | [Español](https://rosyteran.github.io/venezuela-data-stories/oil-customer/es/) | Done, [fact-checked](research_notes/The%20customer%20that%20came%20back%20November%202026/sources_and_checks.md#fact-check-30-november-2026) |
 | [Gold leaving the vault](#gold-leaving-the-vault) | In 2013 Venezuela's central bank held 368 tonnes of gold. Where did more than half of it go, and who paid for the gold that came out of the mines? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/gold-vault/) | [Español](https://rosyteran.github.io/venezuela-data-stories/gold-vault/es/) | Done, [fact-checked](research_notes/Gold%20leaving%20the%20vault%20November%202026/sources_and_checks.md#fact-check-30-november-2026) |
+| [The country that left](#the-country-that-left) | About one Venezuelan in five lives abroad. Why did they leave, what do they send home, and are they coming back? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/emigration/) | [Español](https://rosyteran.github.io/venezuela-data-stories/emigration/es/) | Draft, [sources and checks](research_notes/The%20country%20that%20left%20November%202026/sources_and_checks.md) |
 
 ## Fourteen zeros
 
@@ -229,6 +230,35 @@ In 2013 Venezuela's central bank held 368 tonnes of gold. By June 2018 it held 1
 
 **About the data:** Tonnes come from the IMF's International Liquidity data ([gold_tonnes_imf.csv](gold-vault/public/gold_tonnes_imf.csv)), which end in June 2018 because Venezuela stopped reporting. Dollar values come from the central bank's own files. Exports are the importers' customs figures from UN Comtrade, because Venezuela publishes none. Each event in [events.csv](gold-vault/public/events.csv) has its source and the quoted passage.
 
+## The country that left
+
+**[Read the interactive story →](https://rosyteran.github.io/venezuela-data-stories/emigration/)**
+
+In 2014 the UN refugee agency counted 12,831 Venezuelans as refugees or asylum seekers abroad. In 2026 it counts 7.7 million Venezuelans displaced abroad. The story follows the people who left: why they say they went, where they went, the money they send home, what they built abroad, and the year more of them started coming back.
+
+![From 12,831 to 7.7 million in 12 years](emigration/charts/01-exodus.png)
+
+**Key findings**
+
+- UNHCR counts 7.7 million Venezuelans displaced abroad in 2026, up from 12,831 in 2014. In 2025 they were about 21% of all Venezuelans. Part of the jump in 2018 is a change in counting: that year UNHCR began to count Venezuelans in need of protection who never applied for asylum.
+- Income per person fell 73% from 2013 to 2020, and the V-Dem democracy and Transparency International corruption scores fell over the same years. Asked for one main reason, families in the ENCOVI survey say 69% to 86% of recent emigrants left to find work. In 2021, political reasons were 1% and crime 1%.
+- Colombia alone hosts 2.84 million Venezuelans, and Latin America and the Caribbean 6.98 million (R4V, August 2026).
+- Money sent home grew from $130 million in 2014 to $4.3 billion in 2025 (World Bank). In 2020 it was worth half the value of Venezuela's oil exports (OPEC).
+- In the US, 1.2 million people of Venezuelan origin lived there in 2024, 119% more than in 2019, and 49% had a bachelor's degree or more, against 37% of all Americans (Pew). IOM estimates that Venezuelan households spend over $10.6 billion a year in eight Latin American countries.
+- In 2025, 57% of the people crossing Venezuela's land borders were coming back, after the US ended Temporary Protected Status for Venezuelans (IOM).
+
+**All charts** (click to open full size)
+
+| | | |
+|---|---|---|
+| [<img src="emigration/charts/01-exodus.png" width="260" alt="From 12,831 to 7.7 million in 12 years">](emigration/charts/01-exodus.png)<br>1. A trickle, then a flood | [<img src="emigration/charts/02-decline.png" width="260" alt="Income, democracy and clean government all fell after 2013">](emigration/charts/02-decline.png)<br>2. What they left behind | [<img src="emigration/charts/03-reasons.png" width="260" alt="Most left to find work">](emigration/charts/03-reasons.png)<br>3. Why they say they left |
+| [<img src="emigration/charts/04-hosts.png" width="260" alt="Colombia alone hosts 2.8 million Venezuelans">](emigration/charts/04-hosts.png)<br>4. Where they went | [<img src="emigration/charts/05-money.png" width="260" alt="Money sent home grew from $130 million to $4.3 billion">](emigration/charts/05-money.png)<br>5. The money that comes home | [<img src="emigration/charts/06-degrees.png" width="260" alt="Half of Venezuelans in the US have a college degree">](emigration/charts/06-degrees.png)<br>6. What they built abroad |
+| [<img src="emigration/charts/07-turn.png" width="260" alt="In 2025 more crossed back in than out">](emigration/charts/07-turn.png)<br>7. The turn | | |
+
+**Behind the story:** the [sources and checks](research_notes/The%20country%20that%20left%20November%202026/sources_and_checks.md), with every figure's evidence and the claims left out.
+
+**About the data:** Displacement counts come from the UNHCR Refugee Data Finder ([displaced_abroad.csv](emigration/public/displaced_abroad.csv), [host_countries.csv](emigration/public/host_countries.csv)). Remittances, population, income, democracy, corruption and oil exports are in [indicators.csv](emigration/public/indicators.csv), one source per row. Survey answers ([reasons.csv](emigration/public/reasons.csv)) and the Pew, IOM and R4V figures ([facts.csv](emigration/public/facts.csv)) were typed in by hand with the quoted passage.
+
 ## Repository layout
 
 ```
@@ -265,6 +295,10 @@ gold-vault/
   gold-vault.py            the interactive story (marimo), published to the website
   public/                  gold tonnes (IMF), reserves (central bank), gold imports from Venezuela (UN Comtrade), events typed in with sources
   charts/                  the three charts as PNG files
+emigration/
+  emigration.py            the interactive story (marimo), published to the website
+  public/                  displacement counts (UNHCR); remittances, population and income (World Bank), V-Dem, Transparency International and OPEC figures; survey answers and Pew, IOM and R4V figures typed in with sources
+  charts/                  the seven charts as PNG files
 <story>/<story>-es.py       the Spanish version of each story, published at <story>/es/ (same data files)
 pages/index.html           home page of the browser apps
 pages/es/index.html        Spanish home page
@@ -316,6 +350,7 @@ To refresh the data first, run `uv run vzdata all` inside `ai-finance-projects/v
 - Corruption cases: court documents and press reports, one source per row in [corruption_ledger.csv](worse-than-war/public/corruption_ledger.csv); [Transparency International CPI](https://www.transparency.org/en/countries/venezuela)
 - US crude oil imports from Venezuela: [EIA](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MCRIMUSVE1&f=M) (`MCRIMUSVE1`, `MCRIMUSVE2`, `MCRIMUS1`, `MCRIMUS2`); US sanctions and licences from the [US Treasury (OFAC)](https://ofac.treasury.gov/sanctions-programs-and-country-information/venezuela-related-sanctions) and the Federal Register, one source per row in [events.csv](oil-customer/public/events.csv)
 - Venezuela's gold: [IMF International Liquidity data](https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IL/VEN..?startPeriod=2000) (`GOLD35P_REVS`); [Banco Central de Venezuela](https://www.bcv.org.ve/estadisticas/reservas-internacionales) reserve files; gold imports from Venezuela from [UN Comtrade](https://comtradeplus.un.org/) (HS 7108); UK court judgments and the UN fact-finding mission's report A/HRC/51/CRP.2, one source per row in [events.csv](gold-vault/public/events.csv)
+- Venezuelans abroad: [UNHCR Refugee Data Finder](https://www.unhcr.org/refugee-statistics/) (api.unhcr.org) and [R4V](https://www.r4v.info/); remittances, population and income per person from the [World Bank](https://data.worldbank.org/country/venezuela-rb) (`BX.TRF.PWKR.CD.DT`, `SP.POP.TOTL`, `NY.GDP.PCAP.KD`); [V-Dem](https://www.v-dem.net/) liberal democracy index via [Our World in Data](https://ourworldindata.org/grapher/liberal-democracy-index); oil export values from the [OPEC Annual Statistical Bulletin](https://www.opec.org/); reasons for leaving from [ENCOVI (UCAB)](https://www.proyectoencovi.com/) and IOM; Venezuelans in the US from [Pew Research Center](https://www.pewresearch.org/short-reads/2026/01/09/facts-about-venezuelans-in-the-us/)
 - Decrees, dates and effects on people: listed with links in each report and its research notes
 
 ## Licence

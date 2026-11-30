@@ -1,0 +1,130 @@
+year,measure,value,source_name,source_url
+2000,gdp_per_capita_2015usd,3732.15152475602,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2000,liberal_democracy_vdem,0.31,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2000,population,24526708,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2000,remittances_usd,17000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2001,gdp_per_capita_2015usd,3789.56578237406,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2001,liberal_democracy_vdem,0.288,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2001,population,24979922,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2001,remittances_usd,19000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2002,gdp_per_capita_2015usd,3396.89746362025,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2002,liberal_democracy_vdem,0.255,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2002,population,25435671,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2002,remittances_usd,19000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2003,gdp_per_capita_2015usd,3078.26141026099,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2003,liberal_democracy_vdem,0.243,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2003,population,25892703,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2003,remittances_usd,208000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2004,gdp_per_capita_2015usd,3576.82370624267,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2004,liberal_democracy_vdem,0.216,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2004,population,26340838,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2004,remittances_usd,143000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2005,gdp_per_capita_2015usd,3875.81409628464,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2005,liberal_democracy_vdem,0.182,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2005,population,26785804,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2005,remittances_usd,148000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2006,gdp_per_capita_2015usd,4190.56607050126,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2006,liberal_democracy_vdem,0.168,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2006,population,27224686,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2006,remittances_usd,165000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2007,gdp_per_capita_2015usd,4489.56571662594,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2007,liberal_democracy_vdem,0.162,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2007,population,27649363,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2007,remittances_usd,151000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2008,gdp_per_capita_2015usd,4655.65136715099,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2008,liberal_democracy_vdem,0.159,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2008,population,28053696,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2008,remittances_usd,137000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2009,gdp_per_capita_2015usd,4451.37446074164,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2009,liberal_democracy_vdem,0.16,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2009,population,28438298,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2009,remittances_usd,132000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2010,gdp_per_capita_2015usd,4323.73301534677,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2010,liberal_democracy_vdem,0.154,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2010,population,28813101,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2010,remittances_usd,143000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2011,gdp_per_capita_2015usd,4444.55159079494,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2011,liberal_democracy_vdem,0.152,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2011,population,29185212,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2011,remittances_usd,138000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2012,corruption_perceptions_score,19,"Transparency International, CPI",https://images.transparencycdn.org/images/CPI2025_Results.zip
+2012,gdp_per_capita_2015usd,4638.41209800487,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2012,liberal_democracy_vdem,0.145,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2012,population,29553826,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2012,remittances_usd,118000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2013,corruption_perceptions_score,20,"Transparency International, CPI",https://images.transparencycdn.org/images/CPI2025_Results.zip
+2013,gdp_per_capita_2015usd,4642.55149314778,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2013,liberal_democracy_vdem,0.109,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2013,population,29912198,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2013,remittances_usd,130000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2014,corruption_perceptions_score,19,"Transparency International, CPI",https://images.transparencycdn.org/images/CPI2025_Results.zip
+2014,gdp_per_capita_2015usd,4412.9795921313,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2014,liberal_democracy_vdem,0.102,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2014,oil_exports_usd,71731000000.0,"OPEC Annual Statistical Bulletin 2019, Table 2.5 (values of petroleum exports)",https://www.opec.org/assets/assetdb/asb-2019.pdf
+2014,population,30254079,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2014,remittances_usd,130000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2015,corruption_perceptions_score,17,"Transparency International, CPI",https://images.transparencycdn.org/images/CPI2025_Results.zip
+2015,gdp_per_capita_2015usd,4096.61989137473,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2015,liberal_democracy_vdem,0.103,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2015,oil_exports_usd,35136000000.0,"OPEC Annual Statistical Bulletin 2019, Table 2.5 (values of petroleum exports)",https://www.opec.org/assets/assetdb/asb-2019.pdf
+2015,population,30573972,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2015,remittances_usd,234000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2016,corruption_perceptions_score,17,"Transparency International, CPI",https://images.transparencycdn.org/images/CPI2025_Results.zip
+2016,gdp_per_capita_2015usd,3374.43091608185,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2016,liberal_democracy_vdem,0.118,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2016,oil_exports_usd,25942000000.0,"OPEC Annual Statistical Bulletin 2019, Table 2.5 (values of petroleum exports)",https://www.opec.org/assets/assetdb/asb-2019.pdf
+2016,population,30765720,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2016,remittances_usd,405000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2017,corruption_perceptions_score,18,"Transparency International, CPI",https://images.transparencycdn.org/images/CPI2025_Results.zip
+2017,gdp_per_capita_2015usd,2863.33227846365,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2017,liberal_democracy_vdem,0.082,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2017,oil_exports_usd,31497000000.0,"OPEC Annual Statistical Bulletin 2019, Table 2.5 (values of petroleum exports)",https://www.opec.org/assets/assetdb/asb-2019.pdf
+2017,population,30565323,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2017,remittances_usd,870000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2018,corruption_perceptions_score,18,"Transparency International, CPI",https://images.transparencycdn.org/images/CPI2025_Results.zip
+2018,gdp_per_capita_2015usd,2359.38238345005,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2018,liberal_democracy_vdem,0.061,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2018,oil_exports_usd,29810000000.0,"OPEC Annual Statistical Bulletin 2023, Table 2.5 (values of petroleum exports)",https://www.opec.org/assets/assetdb/asb-2023.pdf
+2018,population,29807592,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2018,remittances_usd,2097000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2019,corruption_perceptions_score,16,"Transparency International, CPI",https://images.transparencycdn.org/images/CPI2025_Results.zip
+2019,gdp_per_capita_2015usd,1759.05547364548,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2019,liberal_democracy_vdem,0.06,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2019,oil_exports_usd,18335000000.0,"OPEC Annual Statistical Bulletin 2023, Table 2.5 (values of petroleum exports)",https://www.opec.org/assets/assetdb/asb-2023.pdf
+2019,population,28938098,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2019,remittances_usd,3239000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2020,corruption_perceptions_score,15,"Transparency International, CPI",https://images.transparencycdn.org/images/CPI2025_Results.zip
+2020,gdp_per_capita_2015usd,1255.86457068119,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2020,liberal_democracy_vdem,0.056,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2020,oil_exports_usd,5201000000.0,"OPEC Annual Statistical Bulletin 2025, Table 2.5 (values of petroleum exports)",https://www.opec.org/assets/assetdb/asb-2025.pdf
+2020,population,28444077,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2020,remittances_usd,2626000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2021,corruption_perceptions_score,14,"Transparency International, CPI",https://images.transparencycdn.org/images/CPI2025_Results.zip
+2021,gdp_per_capita_2015usd,1272.94397516527,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2021,liberal_democracy_vdem,0.056,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2021,oil_exports_usd,10154000000.0,"OPEC Annual Statistical Bulletin 2025, Table 2.5 (values of petroleum exports)",https://www.opec.org/assets/assetdb/asb-2025.pdf
+2021,population,28237826,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2021,remittances_usd,3692000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2022,corruption_perceptions_score,14,"Transparency International, CPI",https://images.transparencycdn.org/images/CPI2025_Results.zip
+2022,gdp_per_capita_2015usd,1376.93801227125,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2022,liberal_democracy_vdem,0.054,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2022,oil_exports_usd,15381000000.0,"OPEC Annual Statistical Bulletin 2025, Table 2.5 (values of petroleum exports)",https://www.opec.org/assets/assetdb/asb-2025.pdf
+2022,population,28213017,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2022,remittances_usd,3869000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2023,corruption_perceptions_score,13,"Transparency International, CPI",https://images.transparencycdn.org/images/CPI2025_Results.zip
+2023,gdp_per_capita_2015usd,1427.88655943805,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2023,liberal_democracy_vdem,0.053,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2023,oil_exports_usd,13088000000.0,"OPEC Annual Statistical Bulletin 2025, Table 2.5 (values of petroleum exports)",https://www.opec.org/assets/assetdb/asb-2025.pdf
+2023,population,28300854,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2023,remittances_usd,3524000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2024,corruption_perceptions_score,10,"Transparency International, CPI",https://images.transparencycdn.org/images/CPI2025_Results.zip
+2024,gdp_per_capita_2015usd,1501.22207949327,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2024,liberal_democracy_vdem,0.046,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2024,oil_exports_usd,18372000000.0,"OPEC Annual Statistical Bulletin 2025, Table 2.5 (values of petroleum exports)",https://www.opec.org/assets/assetdb/asb-2025.pdf
+2024,population,28405543,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2024,remittances_usd,3806000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
+2025,corruption_perceptions_score,10,"Transparency International, CPI",https://images.transparencycdn.org/images/CPI2025_Results.zip
+2025,gdp_per_capita_2015usd,1518.84742704495,World Bank (NY.GDP.PCAP.KD),https://api.worldbank.org/v2/country/VEN/indicator/NY.GDP.PCAP.KD?format=json&per_page=100&date=2000:2026
+2025,liberal_democracy_vdem,0.042,"V-Dem (2026), via Our World in Data",https://ourworldindata.org/grapher/liberal-democracy-index
+2025,population,28516896,World Bank (SP.POP.TOTL),https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=100&date=2000:2026
+2025,remittances_usd,4305000000,World Bank (BX.TRF.PWKR.CD.DT),https://api.worldbank.org/v2/country/VEN/indicator/BX.TRF.PWKR.CD.DT?format=json&per_page=100&date=2000:2026
