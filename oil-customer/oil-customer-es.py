@@ -12,11 +12,11 @@ def _():
 
 
 @app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
+def _(LAST_HIGHER, TOP, mes_anio, mo):
+    mo.md(rf"""
     # El cliente que volvió
 
-    *Durante medio siglo, Estados Unidos fue el mayor comprador del petróleo de Venezuela. Las sanciones llevaron ese comercio a cero en 2019. En el verano de 2026, las refinerías estadounidenses compraban más crudo venezolano que antes de que empezaran las sanciones. Esta historia sigue a los barriles.*
+    *Durante medio siglo, Estados Unidos fue el principal cliente del petróleo de Venezuela. Las sanciones a PDVSA detuvieron ese comercio en 2019. En {mes_anio(TOP)}, las refinerías estadounidenses compraron más crudo venezolano que en cualquier mes desde {mes_anio(LAST_HIGHER)}. Esta historia sigue a los barriles.*
 
     [Read in English](../)
     """)
@@ -249,7 +249,7 @@ def _(events, mo):
 
 
 @app.cell
-def _(T, alt, events, frame, monthly, show):
+def _(T, alt, events, frame, monthly, num, show):
     _d = monthly[monthly["month"] >= "2015-01-01"].copy()
     _d["label"] = _d["venezuela_kbd"].round(0).astype(int).map(num)
     _line = alt.Chart(_d).mark_line(strokeWidth=2.5, color=T.series[0], interpolate="step-after").encode(
@@ -292,7 +292,7 @@ def _(by, events, m, mes_anio, mo, num):
         rf"""
     El efecto se vio en pocos meses. En enero de 2019, EE. UU. importó {num(_jan)} miles de barriles diarios desde Venezuela. De {mes_anio(_zero.min())} a {mes_anio(_zero.max())}, la EIA no registra nada: {len(_zero)} meses sin crudo venezolano en las refinerías de EE. UU. Venezuela vendió a Asia en su lugar. En 2023, China recibió 69% de las exportaciones de crudo de Venezuela, según el [análisis por país de la EIA](https://www.eia.gov/international/analysis/country/VEN).
 
-    El flujo volvió con licencias, no porque terminaran las sanciones. En noviembre de 2022, el Departamento del Tesoro autorizó a Chevron a reanudar operaciones limitadas de extracción de recursos naturales en Venezuela ({_l('2022-11-26', 'Departamento del Tesoro')}), y los cargamentos de Chevron volvieron a llegar a la costa del Golfo desde enero de 2023. En octubre de 2023, una licencia de seis meses abrió la venta de petróleo de forma más amplia ({_l('2023-10-18', 'Licencia General 44')}); no se renovó en abril de 2024. En marzo de 2025, la licencia de Chevron se convirtió en un cierre gradual ({_l('2025-03-04', 'Registro Federal')}), y en {mes_anio(_trough)} las importaciones cayeron a {num(m.loc[_trough, 'venezuela_kbd'])} miles de barriles diarios. A fines de julio, AP informó que Chevron tenía una nueva licencia de seis meses; el Departamento del Tesoro no publica esas licencias ({_l('2025-07-26', 'AP vía WLRN')}). En todo 2025, EE. UU. compró {num(by.loc[2025, 'venezuela_kbd'])} miles de barriles diarios.
+    El flujo volvió con licencias, no porque terminaran las sanciones. En noviembre de 2022, el Departamento del Tesoro autorizó a Chevron a reanudar operaciones limitadas de extracción de recursos naturales en Venezuela ({_l('2022-11-26', 'Departamento del Tesoro')}), y los cargamentos de Chevron volvieron a llegar a la costa del Golfo desde enero de 2023. En octubre de 2023, una licencia de seis meses abrió la venta de petróleo de forma más amplia ({_l('2023-10-18', 'Licencia General 44')}); no se renovó en abril de 2024. En marzo de 2025, la licencia de Chevron se convirtió en un cierre gradual ({_l('2025-03-04', 'Registro Federal')}), y en {mes_anio(_trough)} las importaciones cayeron a {num(m.loc[_trough, 'venezuela_kbd'])} miles de barriles diarios. A fines de julio, AP informó que Chevron tenía una nueva licencia de seis meses ({_l('2025-07-26', 'AP vía WLRN')}). En todo 2025, EE. UU. compró {num(by.loc[2025, 'venezuela_kbd'])} miles de barriles diarios.
     """
     )
 
@@ -311,7 +311,7 @@ def _(LAST_HIGHER, TOP, events, m, mes, mes_anio, mo, num):
     _last = m.index.max()
     mo.md(
         rf"""
-    El 3 de enero de 2026, fuerzas de EE. UU. capturaron al presidente Nicolás Maduro en Caracas ({_l('2026-01-03', 'PBS NewsHour')}). En pocas semanas, Washington pasó de bloquear el petróleo de Venezuela a venderlo. Una orden ejecutiva del 9 de enero creó cuentas en el Departamento del Tesoro de EE. UU. para custodiar el dinero del petróleo ({_l('2026-01-09', 'Orden Ejecutiva 14373')}). El 29 de enero, una licencia permitió a empresas estadounidenses establecidas comprar, transportar y refinar petróleo venezolano ({_l('2026-01-29', 'Licencia General 46')}). Siguieron más licencias en febrero, marzo, junio y septiembre.
+    El 3 de enero de 2026, fuerzas de EE. UU. capturaron al presidente Nicolás Maduro en Caracas ({_l('2026-01-03', 'PBS NewsHour')}). En pocas semanas, Washington pasó de bloquear el petróleo de Venezuela a venderlo. Una orden ejecutiva del 9 de enero creó cuentas en el Departamento del Tesoro de EE. UU. para custodiar el dinero del petróleo ({_l('2026-01-09', 'Orden Ejecutiva 14373')}). El 29 de enero, una licencia permitió a empresas estadounidenses establecidas comprar, transportar y refinar petróleo venezolano ({_l('2026-01-29', 'Licencia General 46')}). El Departamento del Tesoro reeditó esa licencia cinco veces. La versión del 28 de septiembre sigue exigiendo que los pagos a personas bloqueadas vayan a las cuentas del Departamento del Tesoro ({_l('2026-09-28', 'Licencia General 46E')}).
 
     Las importaciones de EE. UU. desde Venezuela subieron de {num(m.loc['2026-01-01', 'venezuela_kbd'])} miles de barriles diarios en enero a **{num(m.loc[TOP, 'venezuela_kbd'])}** en {mes(TOP)}, más que en cualquier mes desde {mes_anio(LAST_HIGHER)}. En {mes(_last)} fueron {num(m.loc[_last, 'venezuela_kbd'])}. La EIA da dos razones: la alta demanda de crudo de las refinerías de EE. UU., por los altos márgenes de refinación en el mundo, y la flexibilización de las restricciones del gobierno de EE. UU. a las compras al país. También señala el giro: "{_e.loc['2026-11-06', 'quote']}" (en 2026 Venezuela no ha exportado crudo a China, y EE. UU. ha sido el mayor destino individual por volumen) ({_l('2026-11-06', 'EIA')})
 
@@ -342,7 +342,7 @@ def _(LAST_HIGHER, TOP, by, m, mes_anio, mo, num, peak):
 
 @app.cell
 def _(corta, events, mo):
-    _TIPO = {"primary": "primaria", "press": "prensa", "press, unnamed sources": "prensa, fuentes anónimas"}
+    _TIPO = {"primary": "primaria", "press": "prensa"}
     _rows = "\n".join(
         f"| {corta(r['date'])} | {r['event_es']} | [{r['source_name']}]({r['source_url']}) | \"{r['quote']}\" | {_TIPO[r['confidence']]} |"
         for _, r in events.iterrows()
