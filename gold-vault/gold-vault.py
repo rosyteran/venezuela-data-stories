@@ -33,7 +33,7 @@ def _(events, gold_t, pd, tiles, trade):
         (f"{_y.max():.0f} t", f"of gold in the central bank's reserves at the end of {_peak_year}"),
         (f"{_last['tonnes']:.0f} t", f"left in {pd.Timestamp(_last['period']):%B %Y}, the last month Venezuela reported it to the IMF"),
         (f"{_t18:.1f} t", "of gold from Venezuela recorded by the customs of the UAE and Turkey in 2018"),
-        ("832", "possible violent deaths in the mining region from 2014 to 2022, recorded by a UN mission"),
+        ("832", "possible violent deaths in the mining areas of Bolívar state, 2014 to September 2022, recorded by a UN mission"),
     ])
     return
 
@@ -303,7 +303,7 @@ def _(events, mo):
         rf"""
     Some of the gold never left the Bank of England. In November 2018 Reuters reported that Venezuela was trying to bring 14 tonnes home from London, and that the transfer had stalled ({_l('2018-11-05', 'Reuters via Investing.com')}). In February 2019 the UK recognised the opposition leader Juan Guaidó as interim president ({_l('2019-02-04', 'UK Supreme Court')}), and two rival boards of the central bank went to court over who could give the Bank of England instructions.
 
-    The UK Supreme Court summed up what was at stake in December 2021: "{_e.loc['2021-12-20', 'quote']}" ({_l('2021-12-20', '[2021] UKSC 57')}). The High Court had ruled for Guaidó's board in 2020; the Court of Appeal reversed it; the Supreme Court held the UK's recognition of Guaidó conclusive. Later rulings also went against the board appointed by Maduro, and in November 2023 the Supreme Court refused it permission to appeal ({_l('2023-11-20', 'UK Supreme Court')}). In August 2026, after Maduro's capture, a plan brokered by the US proposed moving the gold to a US Treasury account under audit ({_l('2026-08-17', 'Venezuelanalysis')}). This story found no report that any of it had been released.
+    The UK Supreme Court summed up what was at stake in December 2021: "{_e.loc['2021-12-20', 'quote']}" ({_l('2021-12-20', '[2021] UKSC 57')}). The High Court had ruled for Guaidó's board in 2020; the Court of Appeal reversed it; the Supreme Court held the UK's recognition of Guaidó conclusive. Later rulings also went against the board appointed by Maduro, and in November 2023 the Supreme Court refused it permission to appeal ({_l('2023-11-20', 'UK Supreme Court')}). In August 2026, after Maduro's capture, a plan brokered by the US proposed moving the gold to a US Treasury account under audit ({_l('2026-08-17', 'Venezuelanalysis')}). In November 2026 a Foreign Office spokesperson said the UK government was "{_e.loc['2026-11-28', 'quote']}" ({_l('2026-11-28', 'Latin Times')}). The case was still open, and this story found no report that any of the gold had been released.
     """
     )
 
@@ -317,8 +317,8 @@ def _(LAST_LABEL, LAST_T, LOST_PCT, PEAK_T, PEAK_YEAR, c, mo, trade):
     - The central bank's gold fell from {PEAK_T:.0f} tonnes at the end of {PEAK_YEAR} to {LAST_T:.0f} tonnes in {LAST_LABEL}, a loss of {LOST_PCT:.0f}%. Then Venezuela stopped reporting it.
     - By 2018 gold was {c.loc[2018, 'gold_share']:.0f}% of the central bank's reserves, because everything else had gone faster.
     - The Orinoco Mining Arc opened in 2016. Transparencia Venezuela estimates that about 70% of the gold mined until 2019 was smuggled out. The UAE and Turkey recorded {trade[trade['year'] == 2018]['tonnes'].sum():.0f} tonnes from Venezuela in 2018, before US sanctions closed that route.
-    - A UN mission recorded 832 possible violent deaths in the mining region from 2014 to 2022, 237 of them alleged killings by state agents.
-    - The gold in the Bank of England, about \$1.95 billion in 2021, is still frozen by a court case.
+    - A UN mission recorded 832 possible violent deaths in the mining areas of Bolívar state from 2014 to September 2022, 237 of them alleged killings by state agents.
+    - The gold in the Bank of England, about \$1.95 billion in 2021, has not been released. In November 2026 the court case over who controls it was still open.
 
     ## Signals to watch
 
@@ -345,7 +345,7 @@ def _(events, mo):
     - **Gold in tonnes:** IMF International Liquidity data (dataset IL), "gold reserves at 35 SDRs per ounce" for Venezuela, read from the IMF data API on 30 November 2026. Dividing by 35 gives troy ounces; 32,150.7 ounces make a tonne. The series ends in June 2018.
     - **Reserves in dollars:** Banco Central de Venezuela, "Posición de activos y pasivos de reservas del BCV por instrumentos", 1997-2018 (file 2_4_13a), and the daily total reserves file (2_1_1), downloaded on 30 November 2026. Gold is at market value, so its dollar value moves with the price of gold as well as with the tonnes. "Gold transactions" is the bank's own line for gold leaving or entering the reserves.
     - **Gold exports:** UN Comtrade, gold (HS 7108) imported from Venezuela as reported by the United Arab Emirates and Turkey, read on 30 November 2026. These are the importers' figures; Venezuela publishes none. Years under one tonne are left out of the chart.
-    - **Timeline:** typed in by hand into `public/events.csv`, with the source URL and the quoted passage. Court rulings are cited to the published judgments. Bank swaps, the 2018 Reuters report and the 2026 plan are cited to the press.
+    - **Timeline:** typed in by hand into `public/events.csv`, with the source URL and the quoted passage. Court rulings are cited to the published judgments. Bank swaps, the 2018 Reuters report, the 2026 plan and the Foreign Office's November 2026 statement are cited to the press.
     - **Not used:** the widely reported figure of 31 tonnes in London (press only; the court rulings give dollar values), the opposition's figure of 73 tonnes sold in 2018 (no evidence offered), the Uganda refinery case and the Russian plane story (unconfirmed), and NGO estimates of 2023 and 2024 production.
     """
             ),

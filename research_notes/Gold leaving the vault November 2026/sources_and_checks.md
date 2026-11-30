@@ -52,3 +52,25 @@ Story: [gold-vault/gold-vault.py](../../gold-vault/gold-vault.py), started 30 No
 
 - Whether the central bank still holds gold outside London, and how much. No source has been published since June 2018.
 - Comtrade records for 2020-2022 and 2024-2025 show nothing over one tonne from the UAE or Turkey. Other destinations were not checked: Switzerland returned no rows, and India, Uganda and Russia were not queried.
+
+## Fact check, 30 November 2026
+
+After the story was merged, each claim in the README's key findings was checked again. Every source was downloaded fresh that day and searched for the figure or the passage. This checks that each source says what the story says. It does not prove the source right.
+
+**Result:** 13 claims. 10 matched their source exactly. 3 matched with different wording and were corrected. None was missing from its source.
+
+| Claim | Source checked | Result |
+|---|---|---|
+| 367.6 t (end 2013) and 161.2 t (June 2018, the last month reported); a 56% loss | IMF IL, `GOLD35P_REVS` | exact |
+| $6.9 billion of gold transactions out, 2014-2016 | Central bank file 2_4_13a | exact (−271, −3,452, −3,144) |
+| Gold 64% of reserves in 2018 ($5.7bn of $8.8bn), 22% in 2008 | Central bank file 2_4_13a | exact (64.2%, 21.8%) |
+| UAE and Turkey: 68.3 t, about $2.7 billion, in 2018 | UN Comtrade | exact (44.66 t + 23.63 t; $2.70bn) |
+| Records "fall to almost nothing" after the sanctions | UN Comtrade, 2019-2024 | exact (UAE 2.98 t in 2019, then 0.0 or no rows; Turkey 0.01 t or no rows) |
+| Sanctions on the gold sector, Minerven and the central bank | E.O. 13850; Treasury sm631 and sm661 | exact |
+| 832 possible violent deaths, 237 by state agents | UN A/HRC/51/CRP.2, paragraph 24 | **corrected.** It said "the mining region, 2014 to 2022". The paper says "From 2014 to the present", is dated September 2022, and covers the Arco Minero and other areas of Bolívar state. It now says "the mining areas of Bolívar state, 2014 to September 2022". |
+| Child labour in the mines | UN paper, paragraph 142 | exact |
+| Malaria | UN paper, paragraph 154 | **corrected.** It said "a malaria epidemic in the mines". The paper says malaria reached "epidemic levels" in the Arco Minero region. It now says "in the region". |
+| About $1.95 billion at the Bank of England | UK Supreme Court [2021] UKSC 57, paragraph 2 | exact |
+| The gold is "still frozen" | Latin Times, 28 November 2026 | **corrected.** "Frozen" is not in any source checked. The article quotes the Foreign Office: the government is "not a party in the legal case to determine who should have control of Venezuelan gold held in the Bank of England". The story now says the gold has not been released and that the case was still open in November 2026. It cites that quote, added to `events.csv`. |
+
+**Still open:** the only source for the 2026 status is the press (Latin Times, Venezuelanalysis); no court listing was found. The Latin Times headline values the gold at "$4 billion", presumably at 2026 gold prices. The story keeps the court's 2021 figure.
