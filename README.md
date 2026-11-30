@@ -1,13 +1,16 @@
 # Venezuela data stories
 
-Data stories about how economic mismanagement changed daily life in Venezuela: money, prices, wages, savings and migration. Each story is a Jupyter notebook. It draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites every number to a source.
+Data stories about how economic mismanagement changed daily life in Venezuela: money, prices, wages, savings, oil and migration. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites every number to a source.
 
-| Story | Question | Status |
-|---|---|---|
-| [Fourteen zeros](bolivar-14-zeros/bolivar-14-zeros.ipynb) | Venezuela removed 14 zeros from the bolívar in 2008, 2018 and 2021. Why did the zeros keep coming back? | Done |
-| [More ideas](reports/Venezuela%20data%20story%20ideas.md) | Oil, GDP, poverty, migration, crime and crypto | Researched, not yet written |
+| Story | Question | Read the full story | Run it | Status |
+|---|---|---|---|---|
+| [Fourteen zeros](#fourteen-zeros) | Venezuela removed 14 zeros from the bolívar in 2008, 2018 and 2021. Why did the zeros keep coming back? | [Notebook](bolivar-14-zeros/bolivar-14-zeros.ipynb) | [Locally](#run-the-notebooks) (Jupyter or marimo) | Done, [fact-checked](reports/Bol%C3%ADvar%20story%20fact%20check.md) |
+| [The most oil on Earth](#the-most-oil-on-earth-and-almost-none-of-it-pumped) | Venezuela has the world's largest oil reserves. Why did its oil money vanish, and what did that do to its people? | [Notebook](oil-collapse/oil-collapse.ipynb) | [Open in Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) | Written, not yet fact-checked |
+| [More ideas](reports/Venezuela%20data%20story%20ideas.md) | GDP, poverty, hunger, migration, crime and crypto | [Research report](reports/Venezuela%20data%20story%20ideas.md) | | Researched, not yet written |
 
 ## Fourteen zeros
+
+**[Read the full story →](bolivar-14-zeros/bolivar-14-zeros.ipynb)**
 
 Venezuela cut 3 zeros in 2008, 5 in 2018 and 6 in 2021. One bolívar today equals 10<sup>14</sup> (100 trillion) bolívares from before 2008. Each cut changed the labels on the money. None of them stopped the government from printing it.
 
@@ -21,32 +24,74 @@ Venezuela cut 3 zeros in 2008, 5 in 2018 and 6 in 2021. One bolívar today equal
 - 1,000,000 bolívares saved at the end of 2007 were worth $466. In November 2026 they were worth about one billionth of a cent.
 - By 2021, cash was only about 2–5% of the money supply, according to press reports and Ecoanalítica. People paid in dollars instead: Ecoanalítica found the share of commercial transactions in foreign currency grew from 5% in 2012 to about 66% in 2021.
 
-![Zeros the dollar price added back after the 2018 and 2021 cuts](bolivar-14-zeros/charts/03-zeros-comeback.png)
+**All charts** (click to open full size)
 
-All six charts are in [`bolivar-14-zeros/charts/`](bolivar-14-zeros/charts/). The full research report, with a source for every number, is in [`reports/`](reports/Bol%C3%ADvar%20redenominations%2014%20zeros.md). Every claim was re-checked in a [fact check](reports/Bol%C3%ADvar%20story%20fact%20check.md), which also lists the few figures that could not be verified.
+| | | |
+|---|---|---|
+| [<img src="bolivar-14-zeros/charts/01-cumulative-zeros.png" width="260" alt="Each cut was bigger, and came sooner">](bolivar-14-zeros/charts/01-cumulative-zeros.png)<br>1. Each cut was bigger, and came sooner | [<img src="bolivar-14-zeros/charts/02-dollar-in-old-bolivares.png" width="260" alt="What one US dollar cost in bolívares">](bolivar-14-zeros/charts/02-dollar-in-old-bolivares.png)<br>2. What one US dollar cost in bolívares | [<img src="bolivar-14-zeros/charts/03-zeros-comeback.png" width="260" alt="The zeros came back">](bolivar-14-zeros/charts/03-zeros-comeback.png)<br>3. The zeros came back |
+| [<img src="bolivar-14-zeros/charts/04-inflation-and-cuts.png" width="260" alt="Every cut came during high inflation">](bolivar-14-zeros/charts/04-inflation-and-cuts.png)<br>4. Every cut came during high inflation | [<img src="bolivar-14-zeros/charts/05-savings-1m-bolivares.png" width="260" alt="What 1,000,000 bolívares saved in 2007 is worth">](bolivar-14-zeros/charts/05-savings-1m-bolivares.png)<br>5. What 1,000,000 bolívares saved in 2007 is worth | [<img src="bolivar-14-zeros/charts/06-zeros-by-country.png" width="260" alt="Venezuela's 14 zeros among selected currency cuts">](bolivar-14-zeros/charts/06-zeros-by-country.png)<br>6. Venezuela's 14 zeros among selected currency cuts |
+
+**Behind the story:** [research report](reports/Bol%C3%ADvar%20redenominations%2014%20zeros.md) with a source for every number, its [research notes](research_notes/Bol%C3%ADvar%20redenominations%2014%20zeros/), and a [fact check](reports/Bol%C3%ADvar%20story%20fact%20check.md) that re-checked every claim and lists the few figures that could not be verified.
 
 > [!NOTE]
 > The exchange rate is the official rate (FRED series `DEXVZUS`). The street rate was often much higher, so these numbers understate the loss. The comparison with other countries is entered by hand from the research notes.
+
+## The most oil on Earth, and almost none of it pumped
+
+**[Read the full story →](oil-collapse/oil-collapse.ipynb)** · **[Open in Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb)**
+
+Venezuela has the largest proven oil reserves in the world. In 2013 the oil it pumped was worth about $99 billion a year at world prices. By 2020 it was worth about $8 billion. The story follows the chain from oil to money to people.
+
+![First the oil money went, then income, then people](oil-collapse/charts/03-oil-money-income-people.png)
+
+**Key findings**
+
+- About half (51%) of the 2013–2020 fall in output came before the January 2019 US sanctions on PDVSA, the state oil company.
+- From 2016 to 2018 the Brent oil price rose 63%, but Venezuela's output fell 34%. The fall was not just about price.
+- Between 2013 and 2020 the value of Venezuela's oil fell about 92%, and income per person fell about 73%, to its lowest level since the World Bank series began in 1960.
+- By 2026 UNHCR counted about 7.7 million Venezuelans abroad. In 2025 they sent home $4.3 billion, about a sixth of the value of the country's oil that year.
+- Output has grown about 13% a year since 2020. At that pace it would return to its 2013 level only around 2033.
+
+**All charts** (click to open full size)
+
+| | | |
+|---|---|---|
+| [<img src="oil-collapse/charts/01-fifty-years-of-oil.png" width="260" alt="Fifty years of Venezuelan oil">](oil-collapse/charts/01-fifty-years-of-oil.png)<br>1. Fifty years of Venezuelan oil | [<img src="oil-collapse/charts/02-price-vs-output.png" width="260" alt="When prices recovered, Venezuela's oil did not">](oil-collapse/charts/02-price-vs-output.png)<br>2. When prices recovered, Venezuela's oil did not | [<img src="oil-collapse/charts/03-oil-money-income-people.png" width="260" alt="First the oil money went, then income, then people">](oil-collapse/charts/03-oil-money-income-people.png)<br>3. First the oil money went, then income, then people |
+
+**Behind the story:** the oil section of the [story ideas report](reports/Venezuela%20data%20story%20ideas.md) and its [research notes](research_notes/Venezuela%20data%20story%20ideas/oil_gdp_corruption.md).
+
+> [!WARNING]
+> This story has not been fact-checked yet. The oil value is output times the Brent price, an upper bound rather than revenue. UNHCR's migration count is charted from 2018 because a new category starts that year.
 
 ## What is in this repo
 
 ```
 bolivar-14-zeros/
-  bolivar-14-zeros.ipynb   the data story, with charts and outputs
+  bolivar-14-zeros.ipynb   the story, with charts and outputs (what GitHub shows)
+  bolivar-14-zeros.py      the same story as a live marimo notebook (edit this one)
   charts/                  the six charts as PNG files
-reports/                   research reports, one per topic
+oil-collapse/
+  oil-collapse.ipynb       the story, ready for Google Colab
+  charts/                  the three charts as PNG files
+reports/                   research reports and fact checks, one per topic
 research_notes/            cited notes behind each report
 ```
 
 ## Run the notebooks
 
-You need [uv](https://docs.astral.sh/uv/). The notebook reads its data from `venezuela-in-data`, so clone both repos into this layout:
+**Oil story:** [open it in Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) and choose *Runtime → Run all*. It loads its data from GitHub, so it needs no setup.
+
+**Bolívar story:** it runs locally. You need [uv](https://docs.astral.sh/uv/). The notebook reads its data from `venezuela-in-data`, so clone both repos into this layout:
 
 ```bash
 mkdir venezuela && cd venezuela
 git clone https://github.com/rosyteran/venezuela-in-data ai-finance-projects/venezuela-in-data
 git clone https://github.com/rosyteran/venezuela-data-stories data-stories
 cd data-stories/bolivar-14-zeros
+
+# live marimo notebook
+uv run --project ../../ai-finance-projects/venezuela-in-data --with marimo marimo edit bolivar-14-zeros.py
+# or JupyterLab
 uv run --project ../../ai-finance-projects/venezuela-in-data --with jupyter jupyter lab bolivar-14-zeros.ipynb
 ```
 
@@ -57,4 +102,8 @@ uv run --project ../../ai-finance-projects/venezuela-in-data --with jupyter jupy
 
 - Exchange rate: [FRED `DEXVZUS`](https://fred.stlouisfed.org/series/DEXVZUS), Federal Reserve Bank of St. Louis
 - Inflation: [IMF World Economic Outlook](https://www.imf.org/en/Publications/WEO)
+- Oil production: [EIA International](https://www.eia.gov/international/data/country/VEN)
+- Oil price: [FRED `DCOILBRENTEU`](https://fred.stlouisfed.org/series/DCOILBRENTEU), Brent spot price
+- Income and remittances: World Bank, [`NY.GDP.PCAP.KD`](https://data.worldbank.org/indicator/NY.GDP.PCAP.KD?locations=VE) and [`BX.TRF.PWKR.CD.DT`](https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT?locations=VE)
+- People abroad: [UNHCR Refugee Data Finder](https://www.unhcr.org/refugee-statistics/)
 - Decrees, dates and effects on people: listed with links in each report and its research notes
