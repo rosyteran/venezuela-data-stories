@@ -1,0 +1,7 @@
+reporter,year,tonnes,usd_m,source_url
+Turkey,2018,23.6,901.0,https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=7108&Partners=862&Reporters=792&period=2018
+Turkey,2023,0.1,7.0,https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=7108&Partners=862&Reporters=792&period=2023
+UAE,2017,25.3,1031.0,https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=7108&Partners=862&Reporters=784&period=2017
+UAE,2018,44.7,1797.0,https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=7108&Partners=862&Reporters=784&period=2018
+UAE,2019,3.0,123.0,https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=7108&Partners=862&Reporters=784&period=2019
+UAE,2023,0.0,1.0,https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=7108&Partners=862&Reporters=784&period=2023
