@@ -1,0 +1,62 @@
+# Fact check: bolivar-14-zeros, part 1 (intro through "Sources disagree on how bad 2018 was")
+
+File: /Users/christinestraub/Workstation/rosy-workspace/data-stories/bolivar-14-zeros/bolivar-14-zeros.py
+Fetch date for all evidence: 2026-11-29. Method: blog-factcheck (tiers T1-T5). Story not edited.
+Fetch tool returns summaries, so quotes are what the tool returned. Bloomberg, KPMG, PwC, Focus Economics, WEF, Business Standard, Wayback returned 403/blocked/denied: marked accordingly.
+
+## Summary
+Claims: 37 | Verified (1.0): 22 | Paraphrase (0.7-0.9): 12 | Weak (0.3-0.6): 2 (#8, #27) | Not found: 0 | Rejected: 0 | Unverified (could not fetch): 1 (#31)
+
+Below 0.7 or unverified: #8 Gaceta 38.638 (0.5), #27 DICOM switch narrative (0.6), #31 Bloomberg 18 Aug 2018 (403). Borderline 0.7: #19 (postponed twice), #26 (printing costs).
+
+## Claims table
+| # | Claim | Source | Score | Status | Evidence |
+|---|---|---|---|---|---|
+| 1 | End-2007 rate ~2,145-2,150 Bs per $ (tile: 1,000,000 Bs = ~$466) | FRED CSV https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXVZUS (T1) | 1.0 | VERIFIED | 2007-12-31 = 2.1446 (2008 currency) = 2,144.6 old Bs. Also expansion.mx (T3, 2007): official rate "2,150 bolivares por dolar". |
+| 2 | Nov 2026: ~916 bolivares digitales; 92 quadrillion 2007-Bs | FRED page + CSV | 1.0 | VERIFIED | FRED page: "916.4693 on 2026-11-20"; vzdata CSV 2026-11-20 rate_old = 9.164693e+16. |
+| 3 | vzdata CSV matches FRED (spot checks 2018-08-17, 08-20, 08-21; 2020-07-29; 2021-09-30/10-04) | FRED CSV vs vzdata raw CSV | 1.0 | VERIFIED | FRED 248,209.9219 / 2.4821 / 59.85 / 248,956.5313 / 4,171,327.38 / 4.1713; identical in vzdata. |
+| 4 | Dollar "43 trillion times" more expensive (heading, adjacent) | computed | 1.0 | VERIFIED | 9.16e16 / 2,144.6 = 4.27e13. |
+| 5 | Three cuts: 2008 (3 zeros, 1,000 to 1), 2018 (5, 100,000 to 1), 2021 (6, 1,000,000 to 1); 14 zeros | larepublica.co (T3), Wikipedia Venezuelan bolivar (T3), Travieso Evans (T3 law firm) | 1.0 | VERIFIED | larepublica: "se han eliminado 14 ceros"; Wikipedia: "Bs.S 1,000,000 were exchanged for 1 digital bolivar." |
+| 6 | 2008 cut effective 1 Jan 2008 | expansion.mx, lapatilla 2021 chronology, Wikipedia, numismatica.info.ve | 1.0 | VERIFIED | expansion: "a partir del 1 de enero del 2008"; numismatica: "From January 1st 2008". (ambito.com says new bolivar fuerte "4 de febrero de 2008": conflicting, ignore, 1 Jan is the legal date.) |
+| 7 | Chavez announced 15 Feb 2007 | https://www.ambito.com/economia/chavez-contra-inflacion-quita-3-ceros-moneda-n3418812 (T3) | 0.9 | PARAPHRASE | Article dated 16 Feb 2007, Chavez announced "anoche"; "vamos a reducir tres ceros". Date inferred. |
+| 8 | Decree 5.229, published 6 Mar 2007, Gaceta Oficial 38.638 | vlex https://vlexvenezuela.com/vid/rango-valor-reconversion-monetaria-29878262 | 0.5 | WEAK | Fetched page: "Decreto N 5.229, con Rango, Valor y Fuerza de Reconversion Monetaria", "March 06, 2007"; Gaceta number not on page. Number 38.638 appears only in a search summary (TSJ ruling / Venamcham), not fetched. bcv.org.ve PDF failed (certificate error). |
+| 9 | New notes Bs.F 2 to Bs.F 100 | Wikipedia Venezuelan bolivar; numismatica.info.ve | 1.0 | VERIFIED | "notes in Bs.F 2 to Bs.F 100 ... legal tender from 1 January 2008"; numismatica lists 2, 5, 20, 50, 100 (2008). |
+| 10 | Official rate 2.15 Bs.F/$ | expansion.mx | 0.9 | PARAPHRASE | "2,150 bolivares por dolar" (old units); 2.15 is the divided figure. |
+| 11 | Bs.F 100 note ~ $46.50 at launch (own calc) | calc | 1.0 | VERIFIED | 100 / 2.15 = 46.51. |
+| 12 | 2018: March decree, three zeros, Decree 3.332, Gaceta 41.366 | finanzasdigital.com (T3, reproduces Gaceta) | 1.0 | VERIFIED | "Decreto N 3.332", "Gaceta ... 41.366", dated 22 March; "dividiendo entre mil (1.000)". criptotendencias confirms 41.366 of 22 Mar 2018. |
+| 13 | 25 July 2018 replaced with five-zero cut, Decree 3.548 | vlex https://vlexvenezuela.com/vid/decreto-n-3-548-735551953 | 1.0 | VERIFIED | "A partir del 20 de agosto de 2018, se reexpresa la unidad ..."; "dividiendo entre cien mil (100.000)"; issue date 25 July 2018. |
+| 14 | Decree 3.548 is in Gaceta Oficial 41.446 | lapatilla 2018/08/16 (T3, BCV resolution text) | 1.0 | VERIFIED | "publicado en la Gaceta Oficial ... N 41.446 de la misma fecha" (resolution cites Decreto 3.548). |
+| 15 | Some outlets say "three zeros" for 2018; others "eight zeros" by 2021 (3+5) | eldiario.com 2021/08/05; larepublica | 0.9 | PARAPHRASE | eldiario: "had lost eight zeros since 2008"; lapatilla 2018 article says 3 zeros (March). |
+| 16 | 2018 cut effective 20 Aug 2018 | vlex 3.548; FRED page | 1.0 | VERIFIED | FRED: "From Monday, August 20, 2018 ... bolivar soberano". |
+| 17 | Same weekend: devaluation ~95-96%, to ~60 per dollar | investing.com (Bloomberg, 20 Aug 2018, T3); eldinero.com.do (EFE) | 0.9 | PARAPHRASE | investing: "a 95 percent plunge", rate "from about 285,000 per dollar to 6 million" (=60 after 5 zeros); EFE: "95.8%", "paso de costar 2.49 bolivares soberanos a 60". |
+| 18 | Pegged to Petro, 1 Petro = 3,600 Bs.S | investing.com | 1.0 | VERIFIED | "valued by the government at $60, or 3,600 sovereign bolivares." |
+| 19 | 3.332 "postponed twice" | Wikipedia + lapatilla 2018/07/25 (T3) | 0.7 | PARAPHRASE | Wikipedia: "originally scheduled for June 4, 2018" (one postponement). lapatilla: Aug 4 date changed to Aug 20. Two postponements only by combining; no single source says "twice". |
+| 20 | Aug 2018 cut: 25 July announcement (Maduro: "five zeros") | lapatilla 2018/07/25 | 1.0 | VERIFIED | "Le reduciremos cinco ceros al Bolivar y tendra un anclaje basado en el valor del petro". |
+| 21 | 2021: announced 5 Aug 2021 (Decree 4.553, Gaceta 42.185) | Travieso Evans https://www.traviesoevans.com/travieso/en/new-currency-adjustment-august-6-2021/ ; eldiario/lapatilla | 0.8 | PARAPHRASE | "Decree No. 4.553 of 08/06/2021, published in Official Gazette No. 42.185 of the same date." Decree/Gaceta dated 6 Aug; 5 Aug is the announcement (lapatilla/eldiario dated 5 Aug: "government confirmed elimination of six zeros"). Story wording is fine, but 5 Aug is announcement, 6 Aug is publication. |
+| 22 | Dual pricing began 1 Sept 2021 | Travieso Evans | 0.9 | PARAPHRASE | "As from 09/01/2021 ... bolivars in both their current and new expressions." |
+| 23 | 2021 cut took effect 1 Oct 2021 (Friday) | Travieso; Wikipedia; FRED | 1.0 | VERIFIED | "as from October 1, 2021"; FRED: "Starting Monday, October 4, 2021 ... divided by 1,000,000". |
+| 24 | Bs.F 100,000 note ~ $2.42 street rate, announced Nov 2017 (Bloomberg) | Bloomberg URL: 403. Christian Post http://www.christianpost.com/news/venezuelas-new-100000-bolivar-money-bill-is-worth-less-than-us2-5.html (T3, cites Bloomberg) | 0.8 | PARAPHRASE | Christian Post: "roughly US$2.42 ... in the black market", note unveiled 1 Nov 2017. Bloomberg page itself UNVERIFIED (could not fetch: 403). |
+| 25 | Bs.S 1,000,000 note ~ $0.52 in March 2021 | Reuters via Oman Observer https://www.omanobserver.om/ampArticle/2538 (T3); lapatilla (NY Post) | 0.9 | PARAPHRASE | "worth just 52 US cents at the current official exchange rate"; La Patilla: "roughly 53 cents". Note: official rate, not street. |
+| 26 | By 2016 notes of Bs. 20 and below cost more to print than face value; imports "by the planeload", mostly abroad | Latin Post https://www.latinpost.com/articles/113330/20160204/venezuela-up-for-more-inflation-country-orders-banknotes-by-the-planeload.htm (T3, relays WSJ/Bloomberg) | 0.7 | PARAPHRASE | "20, 10, 5 and 2 bolivar bills are currently valued far below their printing cost"; "three dozen 747 cargo planes". Source says 2 to 20; story's "20 and below" is a fair paraphrase. Secondary press, as the story admits. Caracas Chronicles confirms planeload imports only. |
+| 27 | Official rate fixed until Feb 2018; Feb 2018 switch from fixed DIPRO to DICOM auction rate | FRED CSV | 0.6 | WEAK | Data: 2018-02-02 = 9.975, 2018-02-05 = 3,336.64, 2018-02-07 = 24,937.5 (break confirmed in Feb 2018). The cause (DIPRO to DICOM) not on FRED. Focus Economics, PwC returned 403; search summary only (not fetched). |
+| 28 | 2018 cut: 248,210 became 2.48 | FRED CSV | 1.0 | VERIFIED | 2018-08-17 248,209.9219; 2018-08-20 2.4821. |
+| 29 | Next day devalued to 59.85 per dollar | FRED CSV | 1.0 | VERIFIED | 2018-08-21 59.8500. (Announced over the weekend; EFE: 2.49 to 60.) |
+| 30 | ~95% devaluation (59.85 vs 2.48) | FRED CSV; investing.com | 1.0 | VERIFIED | 1 - 2.4821/59.85 = 95.9%. Sources: 95% (Bloomberg), 95.8% (EFE). |
+| 31 | Bloomberg 18 Aug 2018 supports "0.0-zeros back within two weeks" | https://www.bloomberg.com/news/articles/2018-08-18/venezuela-hikes-salaries-in-95-devaluation-amid-hyperinflation | N/A | UNVERIFIED (could not fetch: 403; bnnbloomberg mirror returned an unrelated page) | Search listing confirms headline "Venezuela Hikes Salaries in 95% Devaluation Amid Hyperinflation". The "zeros back in two weeks" figure is computed from FRED, not from Bloomberg. |
+| 32 | All five zeros back in 709 days, on 29 Jul 2020, "a dollar cost 248,210 again" | FRED CSV | 0.9 | PARAPHRASE | 20 Aug 2018 to 29 Jul 2020 = 709 days; 29 Jul 2020 rate 248,956.53 (28 Jul: 244,443). "Again 248,210" is approximate: it was 248,957 (0.3% higher). |
+| 33 | From devalued 59.85: ~3.7 zeros after two years, ~4.8 by Sept 2021 | FRED CSV | 1.0 | VERIFIED | log10(rate 2020-08-21 / 59.85) = 3.70; log10(2021-09-30 / 59.85) = 4.84. |
+| 34 | 2021 cut: ~2.3 of 6 zeros back | FRED CSV | 1.0 | VERIFIED | log10(916.47 / 4.1713) = 2.34 (displays 2.3). |
+| 35 | Inflation: 2008 ~30%; 2021 >1,500%; 2026 IMF projection ~470% | IMF DataMapper API https://www.imf.org/external/datamapper/api/v1/PCPIPCH/VEN (T1) | 1.0 | VERIFIED | API: 2008 = 31.4, 2021 = 1588.5, 2026 = 467.9. vzdata imf CSV identical (also 2018 = 65374.1). DataMapper HTML page returned only a template; JSON API used. |
+| 36 | 2018: IMF ~65,000%; BCV 130,060%; National Assembly ~1.7 million%; early IMF 929,790% | https://en.wikipedia.org/wiki/Hyperinflation_in_Venezuela (T3, secondary, as story says) + IMF API | 1.0 | VERIFIED | Wikipedia: IMF "65,370"; BCV "130,060% in 2018"; National Assembly "1,698,488%"; IMF "reached 929,790%". IMF API 65,374.1. |
+| 37 | BCV published no data 2016-2018, released May 2019 | Wikipedia | 0.8 | PARAPHRASE | "Data was unpublished between 2016 and 2018, finally revealed in 2019"; BCV "released economic data for the first time since 2015" in May 2019; Assembly note says "between 2015 and 2019". Wikipedia itself gives 2015 vs 2016 inconsistently. Primary (BCV) not checked. |
+
+## Recommended fixes
+1. Section 1 decrees bullet 2021: old "Announced 5 August 2021 (Decree 4.553, Gaceta Oficial 42.185)" -> "Announced 5 August 2021; Decree 4.553 was published on 6 August 2021 (Gaceta Oficial 42.185)". Why: law-firm source dates decree and Gaceta 6 Aug.
+2. 2008 bullet, "Gaceta Oficial 38.638": keep only if you fetch the Gaceta. Fetched vlex page confirms decree and 6 March 2007 but not 38.638. Either cite the TSJ ruling/Gaceta PDF or leave out the Gaceta number. (Search results say 38.638, not fetched.)
+3. "postponed it twice": add a phrase to be safe: "postponed it (from 4 June to 4 August, then to 20 August)". Why: no one source says "twice"; two sources together give the dates.
+4. Bs.S 1,000,000 note "about \$0.52 in March 2021": add "at the official rate (Reuters)" and a link. Why: street/NY Post said 53 cents; Reuters 52 at official rate.
+5. Section 3: "on 29 July 2020 a dollar cost 248,210 again" -> "about 248,957 (29 July 2020), above the 248,210 of the day before the cut". Why: exact rate that day is 248,956.5 (28 July was 244,443).
+6. Feb 2018 DICOM switch: add a citation (Reuters 29 Jan 2018 on DIPRO elimination, Exchange Agreement 39 / PwC alert). Data confirms the break (9.975 to 3,336.64 on 5 Feb 2018 in FRED); the cause is unsourced.
+7. Bloomberg links (2017-11-02 and 2018-08-18) returned 403 to the fetch tool; re-check by hand in a browser before publishing. The 2.42 figure is confirmed via Christian Post. The Aug 2018 devaluation is confirmed via investing.com (Bloomberg, 20 Aug).
+8. Inflation: 2018 "about 65,000%" is fine (65,374 IMF, 65,370 Wikipedia). BCV "no data 2016 to 2018": Wikipedia itself says 2015-2019 in one place; consider "no data for about three years" or check BCV.
+9. "Decree 3.332": criptotendencias calls it "Decree No. 24 of the National Constituent Assembly" in the Gaceta 41.366; harmless but explains why a header in finanzasdigital says "24".

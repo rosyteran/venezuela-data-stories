@@ -5,7 +5,7 @@ Data stories about how economic mismanagement changed daily life in Venezuela: m
 | Story | Question | Read it | Other versions | Status |
 |---|---|---|---|---|
 | [Fourteen zeros](#fourteen-zeros) | Venezuela removed 14 zeros from the bolívar in 2008, 2018 and 2021. Why did the zeros keep coming back? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/bolivar-14-zeros/) | [Static notebook](bolivar-14-zeros/bolivar-14-zeros.ipynb) · [run locally](#run-the-notebooks) | Done, [fact-checked](reports/Bol%C3%ADvar%20story%20fact%20check.md) |
-| [The most oil on Earth](#the-most-oil-on-earth-and-almost-none-of-it-pumped) | Venezuela has the world's largest oil reserves. Why did its oil money vanish, and what did that do to its people? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/) | [Static notebook](oil-collapse/oil-collapse.ipynb) · [Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) | Written, not yet fact-checked |
+| [The most oil on Earth](#the-most-oil-on-earth-and-almost-none-of-it-pumped) | Venezuela has the world's largest oil reserves. Why did its oil money vanish, and what did that do to its people? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/) | [Static notebook](oil-collapse/oil-collapse.ipynb) · [Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/oil_story.md) (a few open items) |
 | [More ideas](reports/Venezuela%20data%20story%20ideas.md) | GDP, poverty, hunger, migration, crime and crypto | [Research report](reports/Venezuela%20data%20story%20ideas.md) | | Researched, not yet written |
 
 ## Fourteen zeros
@@ -22,7 +22,7 @@ Venezuela cut 3 zeros in 2008, 5 in 2018 and 6 in 2021. One bolívar today equal
 - The 2018 cut removed 5 zeros. The official devaluation that launched the new currency added back 1.4 of them in two weeks. Measured from the rate on the day of the cut, all 5 were back in 709 days, by 29 July 2020.
 - The 2021 cut removed 6 zeros. 2.3 of them were back by November 2026.
 - 1,000,000 bolívares saved at the end of 2007 were worth $466. In November 2026 they were worth about one billionth of a cent.
-- By 2021, cash was only about 2–5% of the money supply, according to press reports and Ecoanalítica. People paid in dollars instead: Ecoanalítica found the share of commercial transactions in foreign currency grew from 5% in 2012 to about 66% in 2021.
+- By 2021, cash was only about 2–3% of the money supply, according to Al Jazeera (citing the central bank) and Ecoanalítica. People paid in dollars instead: Ecoanalítica found the share of commercial transactions in foreign currency grew from 5% in 2012 to about 66% in 2021.
 
 **All charts** (click to open full size)
 
@@ -46,10 +46,10 @@ Venezuela has the largest proven oil reserves in the world. In 2013 the oil it p
 
 **Key findings**
 
-- About half (51%) of the 2013–2020 fall in output came before the January 2019 US sanctions on PDVSA, the state oil company.
+- Just over half (51%) of the 2013–2020 fall in output came before the January 2019 US sanctions on PDVSA, the state oil company.
 - From 2016 to 2018 the Brent oil price rose 63%, but Venezuela's output fell 34%. The fall was not just about price.
 - Between 2013 and 2020 the value of Venezuela's oil fell about 92%, and income per person fell about 73%, to its lowest level since the World Bank series began in 1960.
-- By 2026 UNHCR counted about 7.7 million Venezuelans abroad. In 2025 they sent home $4.3 billion, about a sixth of the value of the country's oil that year.
+- By 2026 UNHCR counted about 7.7 million Venezuelans abroad. In 2025 they sent home $4.3 billion, about 18% of the value of the country's oil output that year.
 - Output has grown about 13% a year since 2020. At that pace it would return to its 2013 level only around 2033.
 
 **All charts** (click to open full size)
@@ -60,8 +60,8 @@ Venezuela has the largest proven oil reserves in the world. In 2013 the oil it p
 
 **Behind the story:** the oil section of the [story ideas report](reports/Venezuela%20data%20story%20ideas.md) and its [research notes](research_notes/Venezuela%20data%20story%20ideas/oil_gdp_corruption.md).
 
-> [!WARNING]
-> This story has not been fact-checked yet. The oil value is output times the Brent price, an upper bound rather than revenue. UNHCR's migration count is charted from 2018 because a new category starts that year.
+> [!NOTE]
+> Every claim was checked against its source on 29 November 2026 ([notes](research_notes/Story%20fact%20check%20November%202026/oil_story.md)). A few items stay open, such as a possible revision in EIA's output series. The oil value is output times the Brent price, an upper bound rather than revenue. UNHCR's migration count is charted from 2018 because a new category starts that year.
 
 ## What is in this repo
 
