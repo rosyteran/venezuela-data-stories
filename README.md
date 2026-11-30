@@ -1,6 +1,6 @@
 # Venezuela data stories
 
-Six data stories, in English and Spanish, on how economic mismanagement changed daily life in Venezuela. Each one is an interactive notebook that runs in your browser, draws its charts from public data (much of it downloaded by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data), a Python pipeline that fetches the official series) and cites every number to a source.
+Seven data stories, in English and Spanish, on how economic mismanagement changed daily life in Venezuela. Each one is an interactive notebook that runs in your browser, draws its charts from public data (much of it downloaded by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data), a Python pipeline that fetches the official series) and cites every number to a source.
 
 Several series here exist nowhere else as free data: the street dollar rate, the minimum wage against the food basket, and the four 2018 inflation figures were typed in by hand from decrees and press reports, one source per row. Each story links its sources and fact checks below.
 
@@ -16,6 +16,7 @@ Nothing to install: the stories run in the browser. Code is [MIT](LICENSE); text
 | [Four inflation numbers for one year](#four-inflation-numbers-for-one-year) | In 2018 the central bank said 130,060%, the IMF 929,790%, the National Assembly 833,997% and Steve Hanke 80,000%. Who do you believe? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/four-inflation-numbers/) | [Español](https://rosyteran.github.io/venezuela-data-stories/four-inflation-numbers/es/) | Draft, [sources and checks](research_notes/Four%20inflation%20numbers%20November%202026/sources_and_checks.md) (two figures low-confidence) |
 | [The dollar with two prices](#the-dollar-with-two-prices) | Venezuela fixed the price of a dollar in 2003, and the street set its own. How far apart did the two prices drift? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/street-dollar/) | [Español](https://rosyteran.github.io/venezuela-data-stories/street-dollar/es/) | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/street_dollar_snapshots.md) (a few open items) |
 | [Worse than a war](#worse-than-a-war) | Venezuela's economy shrank more than in the Great Depression or in a civil war. Where did it go? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/worse-than-war/) | [Español](https://rosyteran.github.io/venezuela-data-stories/worse-than-war/es/) | Done, [fact-checked](research_notes/Worse%20than%20a%20war%20November%202026/sources_and_checks.md) (two open items) |
+| [The customer that came back](#the-customer-that-came-back) | For decades the US bought more of Venezuela's oil than anyone. Sanctions cut it to zero. Why was the US buying more again in 2026 than in 2017? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/oil-customer/) | [Español](https://rosyteran.github.io/venezuela-data-stories/oil-customer/es/) | Draft, [sources and checks](research_notes/The%20customer%20that%20came%20back%20November%202026/sources_and_checks.md) |
 
 ## Fourteen zeros
 
@@ -175,6 +176,32 @@ Venezuela's economy lost about three quarters of its size between 2013 and 2020,
 
 **About the data:** The "88%" fall often attributed to the IMF could not be traced to any IMF series, so the story uses the IMF's and the World Bank's own data. The corruption amounts measure different things (bribes, laundered funds, alleged damage) and are not added up; each row of [corruption_ledger.csv](worse-than-war/public/corruption_ledger.csv) has its source and legal status. Some NetBlocks times are approximate.
 
+## The customer that came back
+
+**[Read the interactive story →](https://rosyteran.github.io/venezuela-data-stories/oil-customer/)**
+
+For half a century the United States was the biggest buyer of Venezuela's oil. Sanctions on PDVSA cut that trade to zero in 2019. After US forces captured Nicolás Maduro in January 2026, Washington licensed the purchases again, and by July US refineries were buying more Venezuelan crude than in any month since May 2017. The story follows the barrels against every US decision.
+
+![Sanctions cut the flow; licences brought it back](oil-customer/charts/03-sanctions-ladder.png)
+
+**Key findings**
+
+- US refineries bought 1,394 thousand barrels a day of Venezuelan crude in 1997. From 1993 to 2008 the US took more than 40% of Venezuela's crude output every year.
+- After the Treasury sanctioned PDVSA on 28 January 2019, imports fell from 561 thousand barrels a day in January to none: the EIA records no Venezuelan crude from June 2019 to December 2022.
+- Licences to Chevron brought part of the flow back from 2023. When Chevron's licence was wound down in 2025, imports fell to 7 thousand barrels a day in July 2025.
+- After Maduro's capture, imports rose from 200 thousand barrels a day in January 2026 to 701 thousand in July, the most since May 2017 (EIA). In 2026 Venezuela shipped no crude to China, according to the EIA.
+- Under a January 2026 executive order, the money is paid into US Treasury accounts. How much of it reaches Venezuela's budget is not reported.
+
+**All charts** (click to open full size)
+
+| | | |
+|---|---|---|
+| [<img src="oil-customer/charts/01-fifty-years.png" width="260" alt="US crude imports from Venezuela, 1973 to 2026">](oil-customer/charts/01-fifty-years.png)<br>1. Fifty years of Venezuelan oil in US refineries | [<img src="oil-customer/charts/02-share-of-output.png" width="260" alt="From 1993 to 2008 the US took over 40% of Venezuela's oil">](oil-customer/charts/02-share-of-output.png)<br>2. The US share of Venezuela's oil | [<img src="oil-customer/charts/03-sanctions-ladder.png" width="260" alt="Sanctions cut the flow; licences brought it back">](oil-customer/charts/03-sanctions-ladder.png)<br>3. The sanctions ladder |
+
+**Behind the story:** the [sources and checks](research_notes/The%20customer%20that%20came%20back%20November%202026/sources_and_checks.md), with the timeline of US decisions and the claims left out.
+
+**About the data:** US imports are the EIA's own series ([us_crude_imports_monthly.csv](oil-customer/public/us_crude_imports_monthly.csv)). The EIA has no figure for June 2019 to December 2022; the story counts those months as zero. Every executive order and licence in [events.csv](oil-customer/public/events.csv) has its source and the quoted passage; the 2025 Chevron licence and Maduro's capture are cited to the press.
+
 ## Repository layout
 
 ```
@@ -203,6 +230,10 @@ worse-than-war/
   worse-than-war.py        the interactive story (marimo), published to the website
   public/                  GDP, electricity and oil data saved from the IMF, World Bank, FRED and EIA; corruption cases and NetBlocks readings typed in by hand with sources
   charts/                  the five charts as PNG files
+oil-customer/
+  oil-customer.py          the interactive story (marimo), published to the website
+  public/                  US crude imports saved from the EIA; US decisions typed in by hand with sources
+  charts/                  the three charts as PNG files
 <story>/<story>-es.py       the Spanish version of each story, published at <story>/es/ (same data files)
 pages/index.html           home page of the browser apps
 pages/es/index.html        Spanish home page
@@ -252,6 +283,7 @@ To refresh the data first, run `uv run vzdata all` inside `ai-finance-projects/v
 - Electricity and monthly oil output: [EIA international bulk data](https://www.eia.gov/opendata/bulk/INTL.zip); OPEC Monthly Oil Market Reports, April-July 2019
 - Internet connectivity in March 2019: [NetBlocks](https://netblocks.org/reports/slow-recovery-as-venezuela-power-outage-approaches-4th-day-GXADaLBg) reports, typed into [connectivity_march_2019.csv](worse-than-war/public/connectivity_march_2019.csv)
 - Corruption cases: court documents and press reports, one source per row in [corruption_ledger.csv](worse-than-war/public/corruption_ledger.csv); [Transparency International CPI](https://www.transparency.org/en/countries/venezuela)
+- US crude oil imports from Venezuela: [EIA](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MCRIMUSVE1&f=M) (`MCRIMUSVE1`, `MCRIMUSVE2`, `MCRIMUS1`, `MCRIMUS2`); US sanctions and licences from the [US Treasury (OFAC)](https://ofac.treasury.gov/sanctions-programs-and-country-information/venezuela-related-sanctions) and the Federal Register, one source per row in [events.csv](oil-customer/public/events.csv)
 - Decrees, dates and effects on people: listed with links in each report and its research notes
 
 ## Licence
