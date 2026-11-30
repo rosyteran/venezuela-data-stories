@@ -16,7 +16,7 @@ def _(mo):
     mo.md(r"""
     # Worse than a war
 
-    *Venezuela's economy lost about three quarters of its size between 2013 and 2020, with no war. Where did it go? Follow the money, then the power lines.*
+    *From 2013 to 2020 Venezuela's economy shrank by about three quarters. That is a deeper fall than the United States had in the Great Depression, or Syria in its civil war. Venezuela was not at war. This story follows three parts of the collapse: the size of it, the money, and the power grid that failed in March 2019.*
     """)
 
 
@@ -160,7 +160,7 @@ def _(at, low, tiles):
         [
             (f"{100 - _ven:.0f}%", "how much smaller Venezuela's economy was in 2020 than in 2013 (IMF)"),
             (f"{100 - at('United States, Great Depression', 1933):.0f}%", "the US economy's fall from 1929 to 1933, the Great Depression"),
-            (f"{100 - low('Syria, civil war')['index']:.0f}%", f"Syria's deepest fall in its civil war, by {low('Syria, civil war')['year']} (World Bank)"),
+            (f"{100 - low('Syria, civil war')['index']:.0f}%", f"Syria's fall at the worst point of its civil war, {low('Syria, civil war')['year']} (World Bank)"),
         ]
     )
 
@@ -168,9 +168,9 @@ def _(at, low, tiles):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## 1. A collapse the size of a war
+    ## 1. Deeper than a war
 
-    The chart sets each economy to 100 in the last year before its collapse ("year 0") and follows its real output, adjusted for inflation, for up to twelve years. Venezuela's year 0 is 2013. The other lines are the United States in the Great Depression and four economies hit by war.
+    Each line starts at 100 in the last normal year before a collapse ("year 0") and follows real GDP, the economy's output after inflation. Venezuela starts in 2013. The grey lines are the United States from 1929 and four countries at war.
     """)
 
 
@@ -209,16 +209,21 @@ def _(LAST, T, alt, frame, idx, pd, show):
 
 
 @app.cell
-def _(at, low, mo):
+def _(at, gdp, low, mo):
     _ven, _wb = at("Venezuela (IMF)", 2020), at("Venezuela (World Bank)", 2020)
     _syr = low("Syria, civil war")
+    _g = gdp[(gdp["country"] == "VEN") & (gdp["measure"] == "growth_pct")].set_index("year")["value"]
+    _shrinking = ["zero", "one", "two", "three", "four", "five", "six", "seven"][int((_g.loc[2014:2020] < 0).sum())]
+    _us_back = int(next(y for y in range(1930, 1940) if at("United States, Great Depression", y) >= 100))
     mo.md(
         rf"""
-    By 2020 Venezuela's economy was about **{100 - _ven:.0f}%** smaller than in 2013, on the IMF's growth rates. The World Bank's series gives **{100 - _wb:.0f}%**, and ECLAC, the UN's economic commission for Latin America, gave 74% ([ECLAC](https://repositorio.cepal.org/bitstream/handle/11362/46504/79/PO2020_Venezuela_en.pdf)). The US economy shrank about 26% from 1929 to 1933. Syria, in a civil war, lost about {100 - _syr['index']:.0f}% by {_syr['year']}.
+    Wars break economies fast. Libya lost half its output in 2011, the first year of its civil war. Yemen lost {100 - at('Yemen, civil war', 2015):.0f}% in 2015 and Ukraine {100 - at('Ukraine, Russian invasion', 2022):.0f}% in 2022.
 
-    Venezuela was not at war. Its fall was slower than Libya's or Yemen's in their first year of fighting, but it did not stop: seven years in a row of shrinking output.
+    Venezuela's fall started slower and did not stop. Output shrank {_shrinking} years in a row, by {-_g.loc[2019]:.0f}% in 2019 and {-_g.loc[2020]:.0f}% in 2020 alone. By 2020 the economy was **{100 - _ven:.0f}%** smaller than in 2013 on the IMF's figures and {100 - _wb:.0f}% on the World Bank's. ECLAC, the UN's economic commission for Latin America, also gives 74% ([ECLAC](https://repositorio.cepal.org/bitstream/handle/11362/46504/79/PO2020_Venezuela_en.pdf)).
 
-    Every Venezuelan figure after 2018 is an estimate. The central bank stopped publishing national accounts that year, so the IMF and the World Bank work from partial data. Figures of 80% or 88% circulate in the press. This story could not trace either to a published IMF series, so it does not use them.
+    The Great Depression is the usual benchmark for an economic disaster. US output fell {100 - at('United States, Great Depression', 1933):.0f}% from 1929 to 1933 and was back above its 1929 level by {_us_back}. Seven years after 2013, Venezuela's economy was a quarter of its old size. Syria, at its lowest point in {_syr['year']}, was at {_syr['index']:.0f}% of its prewar size.
+
+    Venezuela's central bank stopped publishing national accounts in 2018, so every figure after that is an estimate. Press reports often cite a fall of 80% or 88% and attribute it to the IMF. No IMF series gives those numbers, so this story does not use them.
     """
     )
 
@@ -226,9 +231,9 @@ def _(at, low, mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## 2. Where some of the money went
+    ## 2. The money
 
-    Part of the oil money was stolen. The chart lists the largest cases with a dollar amount in a court document or a prosecutor's statement. The color says how far each case has gone: a guilty plea, a charge with no verdict yet, or a claim made only by Venezuela's government. The amounts measure different things (bribes, laundered funds, alleged damage), so they should not be added up.
+    Nobody knows how much public money was stolen during the collapse. Court cases put numbers on part of it. The chart lists the largest cases with a dollar amount in a court document or an official statement, colored by how far each has gone. The amounts measure different things, from bribes to laundered funds to damage alleged by prosecutors, so they are not added together.
     """)
 
 
@@ -258,14 +263,15 @@ def _(T, alt, frame, ledger, show):
 def _(cpi, ledger, mo):
     _r = ledger.set_index("case")
     _cr = _r.loc["PDVSA-Cripto"]
-    _first, _last = cpi.iloc[0], cpi.iloc[-1]
+    _s = cpi.set_index("year")["score"]
+    _src = lambda case, name: f"[{name}]({_r.loc[case, 'source_url']})"
     mo.md(
         rf"""
-    The cases a court has settled are among the smallest. Alejandro Andrade, the national treasurer, admitted taking more than **$1 billion** in bribes and was sentenced to 10 years in a US prison ([OCCRP]({_r.loc['Alejandro Andrade, national treasurer', 'source_url']})). Odebrecht, the Brazilian builder, admitted paying about **$98 million** in bribes in Venezuela ([plea agreement]({_r.loc['Odebrecht bribes in Venezuela', 'source_url']})).
+    The three cases that ended in guilty pleas, all in US courts, are among the smallest. Alejandro Andrade, a former national treasurer, admitted taking more than **$1 billion** in bribes and was sentenced to 10 years in prison ({_src('Alejandro Andrade, national treasurer', 'OCCRP')}). Odebrecht, the Brazilian construction company, admitted paying about $98 million in bribes in Venezuela ({_src('Odebrecht bribes in Venezuela', 'plea agreement')}). Alex Saab, an ally of Nicolás Maduro's government, pleaded guilty in September 2026 to laundering money from contracts for subsidized food boxes and agreed to forfeit $195 million ({_src('Alex Saab, CLAP food contracts', 'OCCRP')}).
 
-    The largest figure has no verdict. In the PDVSA-Cripto case, officials at the state oil company and the crypto regulator are accused of handing out oil cargoes that were never paid for. Prosecutors put the damage at **${_cr['amount_usd_bn']:.0f} billion** ([CriptoNoticias]({_cr['source_url']})); an independent estimate by Transparencia Venezuela and Ecoanalítica is $16.96 billion. The trial began in April 2026.
+    The largest amount has no verdict. In the PDVSA-Cripto case, officials at the state oil company and the crypto regulator are accused of handing out oil cargoes that were never paid for. Prosecutors put the damage at **${_cr['amount_usd_bn']:.0f} billion** ([CriptoNoticias]({_cr['source_url']})). Transparencia Venezuela and Ecoanalítica estimated $16.96 billion. The trial opened in Caracas in April 2026.
 
-    Transparency International scores countries from 0 (highly corrupt) to 100 (very clean). Venezuela scored **{_first['score']}** in {_first['year']} and **{_last['score']}** in {_last['year']}, 180th of 182 countries ([Transparency International]({_last['source_url']})).
+    Transparency International scores countries from 0, highly corrupt, to 100, very clean. Venezuela's score drifted down through the collapse: {_s[2012]} in 2012, {_s[2016]} in 2016, {_s[2020]} in 2020 and {_s[2025]} in 2025, when it ranked 180th of 182 countries ([Transparency International]({cpi['source_url'].iloc[-1]})).
     """
     )
 
@@ -273,9 +279,9 @@ def _(cpi, ledger, mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## 3. The power plants were built, then left to fail
+    ## 3. The grid
 
-    Venezuela kept adding power plants on paper while producing less electricity. The chart compares installed capacity, everything that could generate if it all worked, with the average power the grid actually produced each year.
+    Installed capacity is what all of Venezuela's power plants could produce at once if every one of them worked. Average power is what the grid actually delivered over the year.
     """)
 
 
@@ -320,9 +326,11 @@ def _(mo, pw):
     _y13, _y19, _yl = _p.loc[2013], _p.loc[2019], _p.iloc[-1]
     mo.md(
         rf"""
-    In 2013 Venezuela's plants produced on average **{_y13['average_gw']:.1f} GW**, about {_y13['used_pct']:.0f}% of what was installed. By 2019 it was **{_y19['average_gw']:.1f} GW**, {_y19['used_pct']:.0f}%, while installed capacity had grown to {_y19['installed_capacity_gw']:.1f} GW. In {_p.index[-1]} it was {_yl['average_gw']:.1f} GW of {_yl['installed_capacity_gw']:.1f} ([EIA](https://www.eia.gov/opendata/bulk/INTL.zip)). Part of the drop is lower demand from a shrinking economy, but the plants also stopped working: Guillermo Ovalles, a former head of the state power company Corpoelec, said in March 2019 that the thermal plants, more than 10,000 MW, were not producing even 25% of their capacity ([EFE via eju.tv](https://eju.tv/?p=1317795)).
+    From 2013 to 2019 installed capacity grew from {_y13['installed_capacity_gw']:.1f} to {_y19['installed_capacity_gw']:.1f} GW. Average power fell from **{_y13['average_gw']:.1f} GW** to **{_y19['average_gw']:.1f} GW**, from {_y13['used_pct']:.0f}% of what was installed to {_y19['used_pct']:.0f}%. In {_p.index[-1]} it was {_yl['average_gw']:.1f} GW of {_yl['installed_capacity_gw']:.1f} ([EIA](https://www.eia.gov/opendata/bulk/INTL.zip)).
 
-    That left the country on one dam. Hydropower made about {_y19['hydro_generation_bn_kwh'] / _y19['net_generation_bn_kwh'] * 100:.0f}% of Venezuela's electricity in 2019 (EIA), most of it from Guri on the Caroní river, sent to the cities along a few high-voltage lines. In March 2019 the head of the electrical engineers' association put the whole system's output at 5,500 to 6,000 MW against 34,000 MW installed ([AFP via La Patilla](https://lapatilla.com/2019/04/01/apagones-indefinidos-el-desolador-escenario-que-se-vislumbra-para-venezuela/)). The point on the chart is that estimate, for the month of the blackouts, not a yearly average.
+    Some of that drop is lower demand from a shrinking economy. Plants also stopped running. In March 2019 Guillermo Ovalles, a former head of the state power company Corpoelec, said the thermal plants, with more than 10,000 MW installed, were producing less than a quarter of that ([EFE via eju.tv](https://eju.tv/?p=1317795)).
+
+    With the thermal plants down, the country depended on its dams. Hydropower supplied {_y19['hydro_generation_bn_kwh'] / _y19['net_generation_bn_kwh'] * 100:.0f}% of Venezuela's electricity in 2019, most of it from the Guri dam in the southeast. In March 2019 Winton Cabas, president of the electrical engineers' association AVIEM, put the whole system's output at 5,500 to 6,000 MW against 34,000 MW installed ([AFP via La Patilla](https://lapatilla.com/2019/04/01/apagones-indefinidos-el-desolador-escenario-que-se-vislumbra-para-venezuela/)). The orange mark on the chart is his estimate for that month, not a yearly average.
     """
     )
 
@@ -330,9 +338,11 @@ def _(mo, pw):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## 4. March 2019: the lights, the internet and the oil
+    ## 4. March 2019
 
-    On 7 March 2019 at 4:56 pm the power went out across all 23 states, and stayed out in much of the country for days ([EIA](https://www.eia.gov/international/content/analysis/countries_long/venezuela)). Engineers blamed a fire under the 765 kV lines from Guri and years without maintenance; the government blamed US sabotage, without evidence (reports summarized by [Wikipedia](https://en.wikipedia.org/wiki/2019_Venezuelan_blackouts)). More blackouts followed on 25, 29, 30 and 31 March. NetBlocks, which measures internet connectivity, published readings through the month.
+    At 4:56 pm on 7 March 2019 the power went out in all 23 states. The first blackout lasted until 14 March ([EIA](https://www.eia.gov/international/content/analysis/countries_long/venezuela)). Engineers blamed a fire under the 765 kV lines that carry power from Guri, and years without maintenance. The government blamed US sabotage and gave no evidence (press reports summarized by [Wikipedia](https://en.wikipedia.org/wiki/2019_Venezuelan_blackouts)). More blackouts followed on 25, 29, 30 and 31 March.
+
+    NetBlocks, a group that measures internet connectivity, published readings through the month. Without power, phone towers and home routers go down, so its readings follow the blackout.
     """)
 
 
@@ -362,6 +372,16 @@ def _(T, alt, frame, net, show):
     )
     show(fig_net, "NetBlocks reports of 10-12 and 29-31 March 2019 (connectivity_march_2019.csv); some times are approximate")
     return (fig_net,)
+
+
+@app.cell
+def _(mo, net):
+    _n = net.set_index("time_utc")["connectivity_pct"]
+    mo.md(
+        rf"""
+    On the first night only **{_n.min():.0f}%** of the country was online. On 11 March, the fourth day, connectivity was back to {_n.loc['2019-03-11 12:50']:.0f}%. By the evening of 12 March, 119 hours after the outage began, it had reached {_n.loc['2019-03-12 19:55']:.0f}%. The blackout on 29 March cut it back to {_n.loc['2019-03-29 23:10']:.0f}%.
+    """
+    )
 
 
 @app.cell
@@ -404,13 +424,12 @@ def _(mo, oil):
     _e = oil[oil["source"] == "EIA"].set_index("month")["kb_per_day"]
     _o = oil[oil["source"] != "EIA"].set_index("month")["kb_per_day"]
     _jan, _feb, _mar = (_e.loc[f"2019-0{m}-01"] for m in (1, 2, 3))
+    _rest = _e.loc["2019-04-01":"2019-12-01"].max()
     mo.md(
         rf"""
-    Two blows landed six weeks apart. On 28 January 2019 the US put sanctions on PDVSA, the state oil company, and output fell from **{_jan:,}** to **{_feb:,}** thousand barrels a day in February (EIA). Then the blackouts: March fell to **{_mar:,}**, about {(1 - _mar / _feb) * 100:.0f}% below February. OPEC's count, from tanker tracking and analysts, shows a steeper drop, from {_o.loc['2019-02-01']:,} to {_o.loc['2019-03-01']:,}, about {(1 - _o.loc['2019-03-01'] / _o.loc['2019-02-01']) * 100:.0f}%.
+    Oil output was already falling before the lights went out. On 28 January 2019 the US imposed sanctions on PDVSA, the state oil company, and output dropped from {_jan:,} thousand barrels a day in January to {_feb:,} in February (EIA). In March, the month of the blackouts, it fell to **{_mar:,}**, {(1 - _mar / _feb) * 100:.0f}% below February. OPEC's count, compiled from analysts and tanker tracking, shows a sharper fall, from {_o.loc['2019-02-01']:,} to {_o.loc['2019-03-01']:,}, or {(1 - _o.loc['2019-03-01'] / _o.loc['2019-02-01']) * 100:.0f}%.
 
-    During the blackout days themselves output fell further. Bloomberg, citing people it did not name, reported that it averaged less than 600,000 barrels a day while the power was out, about half of normal, and 890,000 for the whole month ([MercoPress, republishing Bloomberg](https://en.mercopress.com/2019/04/06/blackouts-hit-venezuela-oil-output-and-clog-orinoco-basin-tar-oil-pipelines)). Output never returned to its January level that year.
-
-    This is the loop at the center of the story. Oil paid for the power plants. Without maintained plants, the power failed. Without power, the pumps, the upgraders that thin Venezuela's heavy crude and the ports stopped, and less oil meant less money for the plants.
+    Bloomberg, citing people it did not name, reported output below 600,000 barrels a day while the power was out, and 890,000 for the month as a whole ([MercoPress, republishing Bloomberg](https://en.mercopress.com/2019/04/06/blackouts-hit-venezuela-oil-output-and-clog-orinoco-basin-tar-oil-pipelines)). For the rest of 2019 output never rose above {_rest:,} thousand barrels a day (EIA), well short of January.
     """
     )
 
@@ -418,7 +437,7 @@ def _(mo, oil):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## 5. How long back to 2013?
+    ## 5. The way back
     """)
 
 
@@ -436,9 +455,9 @@ def _(LAST, at, gdp, mo):
     _back = _last_year + math.ceil(_years)
     mo.md(
         rf"""
-    The economy has grown since 2021. By {LAST} it was back to about **{_now:.0f}%** of its 2013 size on the IMF's figures. The IMF projects growth of {', '.join(f'{v:g}% in {y}' for y, v in _g.items())}. If growth then held at {_last_rate:g}% a year, the economy would be back to its 2013 size only around **{_back}**.
+    The economy has grown every year since 2021. By {LAST} it was at **{_now:.0f}%** of its 2013 size on the IMF's figures. The IMF projects growth of {' and '.join(f'{v:g}% in {y}' for y, v in _g.items())}. If growth stayed at {_last_rate:g}% a year after that, the economy would reach its 2013 size around **{_back}**.
 
-    The lights have not come back either. The Comité de Afectados por los Apagones, a citizens' group, counted 192,310 power failures from January to November 2022 ([El Diario](https://eldiario.com/2022/12/14/casi-200-000-fallas-electricas-se-han-registrado-en-venezuela-durante-el-ano-2022/)). In the 2025 ENCOVI household survey by the Universidad Católica Andrés Bello, 39% of households said blackouts happened every day and lasted hours (as reported by Infobae).
+    The power cuts did not end in 2019. The Comité de Afectados por los Apagones, a citizens' group, counted 192,310 power failures from January to November 2022 ([El Diario](https://eldiario.com/2022/12/14/casi-200-000-fallas-electricas-se-han-registrado-en-venezuela-durante-el-ano-2022/)). In the 2025 ENCOVI household survey by the Universidad Católica Andrés Bello, 39% of households said they had blackouts every day, lasting hours (as reported by Infobae).
     """
     )
 
@@ -446,13 +465,12 @@ def _(LAST, at, gdp, mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Conclusions: a collapse without a war
+    ## Summary
 
-    Venezuela's economy shrank by about three quarters in seven years, more than the US in the Great Depression and more than Syria in its civil war. No army caused it.
-
-    Some of the money was stolen, in cases now counted in billions of dollars, though the largest amounts have no verdict yet. The power plants the oil paid for were left without maintenance. In March 2019 the grid failed, and it took the internet and part of the oil industry down with it.
-
-    The economy is growing again, from a very low base. At the IMF's projected pace it will take until the 2040s to get back to 2013.
+    - From 2013 to 2020 Venezuela's economy shrank by about three quarters. The US lost 26% in the Great Depression. Syria lost 55% at the worst point of its civil war.
+    - Corruption cases tied to the state run to billions of dollars. The cases with a guilty plea are the smaller ones. The largest, PDVSA-Cripto at $21 billion, is still on trial.
+    - Installed power capacity grew while the power produced fell by more than a third. In March 2019 the grid failed for a week, internet connectivity fell to 2% and oil output fell by 21% to 28% in a month.
+    - At the IMF's projected pace, the economy returns to its 2013 size around 2041.
 
     ## Signals to watch
 
