@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        story: [bolivar-14-zeros, oil-collapse, wage-vs-basket, four-inflation-numbers, street-dollar]
+        story: [bolivar-14-zeros, oil-collapse, wage-vs-basket, four-inflation-numbers, street-dollar, worse-than-war]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
