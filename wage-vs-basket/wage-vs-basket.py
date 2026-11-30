@@ -138,9 +138,9 @@ def _(basket, dollars, latest, mo, tiles):
     minutes = 30 * 24 * 60 / latest["wages_base"]
     tiles(
         [
-            mo.stat(value=f"{first['wages_base']:.1f} → {latest['wages_base']:,.0f}", label=f"minimum wages to buy a family's food for a month, {first['label']} → {latest['label']}", bordered=True),
-            mo.stat(value=f"{minutes:.0f} minutes", label=f"of that food a month's base wage bought in {latest['label']}", bordered=True),
-            mo.stat(value=dollars(latest["base_old"] / latest["rate_old"]), label=f"the base wage (Bs 130) in dollars, {latest['label']}", bordered=True),
+            mo.stat(value=f"{first['wages_base']:.1f} → {latest['wages_base']:,.0f}", label=f"minimum wages per month of a family's food, {first['label']} → {latest['label']}", bordered=True),
+            mo.stat(value=f"{minutes:.0f} minutes", label=f"of a family's food paid for by a month's base wage, {latest['label']}", bordered=True),
+            mo.stat(value=dollars(latest["base_old"] / latest["rate_old"]), label=f"the base wage, Bs 130 (bolívares), in dollars, {latest['label']}", bordered=True),
             mo.stat(value=f"{dollars(latest['total_old'] / latest['rate_old'])} vs {dollars(latest['basket_usd'])}", label=f"wage plus bonuses vs the food basket, {latest['label']}", bordered=True),
         ]
     )
@@ -151,13 +151,11 @@ def _(basket, dollars, latest, mo, tiles):
 def _(first, latest, minutes, mo):
     mo.md(
         rf"""
-    Every month, the teachers' federation's research centre, CENDAS-FVM, prices the food a family of five needs: about 60 products, from cornmeal to cheese. In {first['label']}, that basket cost **{first['wages_base']:.1f}** monthly minimum wages. In {latest['label']} it cost **{latest['wages_base']:,.0f}**.
+    CENDAS-FVM, the research centre of the teachers' federation, prices the food a family of five needs each month: about 60 products, from cornmeal to cheese. Coverage is uneven (see Sources and caveats below). In {first['label']}, that basket cost **{first['wages_base']:.1f}** monthly minimum wages. In {latest['label']} it cost **{latest['wages_base']:,.0f}**.
 
-    Put another way: in {latest['label']}, a month's base minimum wage bought a family about **{minutes:.0f} minutes** of food.
+    Put another way: in {latest['label']}, a month's base minimum wage paid for about **{minutes:.0f} minutes** of the family's 30-day food basket.
 
-    No worker lives on the base wage alone. Since 2022 the government has frozen the wage and paid bonuses instead. This story shows both, because the difference matters: bonuses do not count toward severance or holiday pay.
-
-    Hover over or tap any chart to read the exact values.
+    The base wage is the legal minimum wage. No worker lives on it alone. Since 2022 the government has frozen the wage and paid bonuses instead. This story shows both, because bonuses do not count toward severance or holiday pay.
     """
     )
 
@@ -167,7 +165,7 @@ def _(mo):
     mo.md(r"""
     ## 1. Two paychecks, then five thousand
 
-    The chart counts how many monthly minimum wages the CENDAS food basket cost. Where CENDAS gave a bolívar figure, both are in bolívares and the count needs no exchange rate. Where it gave only dollars (most months from 2022), the wage is converted at the official rate. The scale is logarithmic: each gridline is ten times the one below.
+    Food prices outran the wage from 2015. The chart counts how many monthly minimum wages the CENDAS food basket cost. Where CENDAS gave a bolívar figure, both are in bolívares and the count needs no exchange rate. Where it gave only dollars (most months from 2022), the wage is converted at the official rate (the government's exchange rate). The scale is logarithmic: each gridline is ten times the one below.
     """)
 
 
@@ -185,8 +183,8 @@ def _(T, alt, basket, frame, hover_rule, pd, show):
     _y = alt.Y("wages:Q", title="Minimum wages needed (log scale)", scale=alt.Scale(type="log", domain=[1, 10000]), axis=alt.Axis(format=",.0f"))
     _lines = alt.Chart(_long).mark_line(strokeWidth=2.5, point=alt.OverlayMarkDef(size=18, filled=True)).encode(x=_x, y=_y, color=_color)
     _events = pd.DataFrame(
-        [{"end": pd.Timestamp("2018-08-20"), "label": "Aug 2018: 5 zeros cut", "y": 8},
-         {"end": pd.Timestamp("2022-03-15"), "label": "Mar 2022: base wage frozen at Bs 130", "y": 26}]
+        [{"end": pd.Timestamp("2018-08-20"), "label": "Aug 2018: 5 zeros removed from the bolívar", "y": 8},
+         {"end": pd.Timestamp("2022-03-15"), "label": "Mar 2022: wage frozen at Bs 130", "y": 26}]
     )
     _event_rules = alt.Chart(_events).mark_rule(color=T.axis, strokeDash=[3, 3]).encode(x="end:T")
     _event_text = alt.Chart(_events).mark_text(align="right", dx=-4, fontSize=11, color=T.text_secondary).encode(
@@ -200,10 +198,10 @@ def _(T, alt, basket, frame, hover_rule, pd, show):
     fig_wages = frame(
         _event_rules + _event_text + _lines + _end_text + _rule,
         f"Feeding a family took {basket['wages_base'].iloc[0]:.1f} minimum wages. Now it takes {basket['wages_base'].iloc[-1]:,.0f}",
-        "Monthly minimum wages needed to buy the CENDAS family food basket. Log scale",
+        "Monthly minimum wages needed to buy the CENDAS family food basket",
         height=340,
     )
-    show(fig_wages, "CENDAS-FVM food basket and minimum wage decrees, typed in from press reports (see the sources)")
+    show(fig_wages, "CENDAS-FVM food basket and minimum wage decrees, typed in from press reports (see Sources and caveats below)")
     return (fig_wages,)
 
 
@@ -213,11 +211,11 @@ def _(basket, mo):
     _bonus = basket[basket["end"] >= "2023-05-01"]
     mo.md(
         rf"""
-    Until 2014 the basket cost two to four minimum wages. From 2015 food prices ran away from the wage, and the raises never caught up. By July 2018, the last report before the August 2018 currency cut, the basket cost **{basket.loc[basket['month'] == '2018-07', 'wages_base'].item():,.0f}** wages.
+    Until 2014 the basket cost two to four minimum wages. From 2015 food prices ran away from the wage, and the raises never caught up. By July 2018, the last report before the August 2018 cut of five zeros from the bolívar, the basket cost **{basket.loc[basket['month'] == '2018-07', 'wages_base'].item():,.0f}** wages.
 
-    Since March 2022 the base wage has stayed at Bs 130, while prices kept rising. In bolívares that is the whole story of the blue line after 2022: one fixed number divided into a rising one.
+    Since March 2022 the base wage has stayed at Bs 130, while prices kept rising. In bolívares that is the whole story of the Base wage only line after 2022: one fixed number divided into a rising one.
 
-    The orange line adds the food bonus (from November 2015; earlier amounts could not be sourced) and, from May 2023, the "economic war" bonus paid to public-sector workers. With all of them, the basket cost **{_bonus['wages_total'].min():.1f} to {_bonus['wages_total'].max():.1f}** monthly incomes between May 2023 and {basket['label'].iloc[-1]}. Bonuses keep a worker in sight of the basket. They do not reach it.
+    The Wage plus bonuses line adds the food bonus (cestaticket; from November 2015, earlier amounts could not be sourced) and, from May 2023, the economic war bonus paid to public-sector workers. With all of them, the basket cost **{_bonus['wages_total'].min():.1f} to {_bonus['wages_total'].max():.1f}** monthly incomes (wage plus all bonuses) between May 2023 and {basket['label'].iloc[-1]}. Bonuses raise pay but do not cover the basket.
     """
     )
 
@@ -227,7 +225,7 @@ def _(mo):
     mo.md(r"""
     ## 2. Raises with a half-life
 
-    Here the base wage is in US dollars, at the official rate on each day. The chart starts with the first raise after February 2018, when the official rate stopped being a near-fixed price set by the government. Before that, the official rate was far below what dollars cost in the street, so wages converted at it look much higher than they were. Each dot is a decree.
+    Most raises lost value fast. Here the base wage is in US dollars, at the official rate on each day. The chart starts with the first raise after February 2018, when the official rate stopped being a near-fixed price set by the government. Before that, the official rate was far below what dollars cost on the street, so wages converted at it look much higher than they were. Each dot is a decree.
     """)
 
 
@@ -247,7 +245,7 @@ def _(T, alt, dollars, frame, fx, hover_rule, in_force, pd, show, wages):
 
     # Put each decree on the first day the rate series has after it (decrees often start on a weekend).
     _decrees = pd.merge_asof(_decrees, _days[["date", "usd"]], left_on="effective_date", right_on="date", direction="forward")
-    _decrees["text"] = [f"Bs {w:,.2f} ({c}) = {dollars(u)}" for w, c, u in zip(_decrees["base_wage"], _decrees["currency"], _decrees["usd"])]
+    _decrees["text"] = [f"Bs {w:,.2f} ({ {'VEF': 'bolívar fuerte', 'VES': 'bolívar soberano', 'VED': 'bolívar digital'}[c]}) = {dollars(u)}" for w, c, u in zip(_decrees["base_wage"], _decrees["currency"], _decrees["usd"])]
 
     # How long each raise kept half its dollar value, until the next raise.
     _halves = []
@@ -272,10 +270,10 @@ def _(T, alt, dollars, frame, fx, hover_rule, in_force, pd, show, wages):
     fig_melt = frame(
         _line + _rule + _dot + _dots + _last_text,
         f"Half gone in {halving.median():.0f} days: {halving.notna().sum()} of {len(halving)} raises melted before the next one came",
-        "Monthly base minimum wage in US dollars at the official rate, daily. Orange dots: decrees",
+        "Monthly base minimum wage in US dollars at the official rate, by day. Dots mark wage decrees. Log scale: each gridline is ten times the one below",
         height=330,
     )
-    show(fig_melt, "Wage decrees typed in from press reports; official rate FRED DEXVZUS via vzdata")
+    show(fig_melt, "Wage decrees typed in from press reports; official rate FRED (Federal Reserve Economic Data) series DEXVZUS, via venezuela-in-data")
     return fig_melt, floating_from, halving
 
 
@@ -286,9 +284,9 @@ def _(dollars, floating_from, halving, in_force, mo, pd, wages):
     _now = in_force([pd.Timestamp.today()], pd.DataFrame(index=[0])).iloc[0]
     mo.md(
         rf"""
-    Raises came fast: {len(halving)} since {floating_from:%B %Y}. Most did not last. A raise that lost half its value did so in a median of **{halving.median():.0f} days**.
+    Raises came fast: {len(halving)} since {floating_from:%B %Y}. {halving.notna().sum()} of them lost half their dollar value before the next one. A raise that lost half its value did so in a median of **{halving.median():.0f} days**.
 
-    The last raise, on 15 March 2022, set the base wage at Bs 130, worth about **\{dollars(_then['base_old'] / _then['rate_old'])}** that day. At today's official rate the same Bs 130 is worth **\{dollars(_now['base_old'] / _now['rate_old'])}**.
+    The last base-wage raise, on 15 March 2022, set the base wage at Bs 130, worth about **\{dollars(_then['base_old'] / _then['rate_old'])}** that day. At the latest official rate in the data the same Bs 130 is worth **\{dollars(_now['base_old'] / _now['rate_old'])}**.
     """
     )
 
@@ -309,9 +307,9 @@ def _(T, alt, basket, dollars, frame, fx, in_force, pd, show, wages):
     _m = _m.join(in_force(_m["end"], _m))
     _m = pd.merge_asof(_m, wages[["effective_date", "food_bonus", "food_bonus_currency", "public_sector_bonus_usd"]], left_on="end", right_on="effective_date")
     _m["Base wage"] = _m["base_old"] / _m["rate_old"]
-    _m["Public-sector bonus"] = _m["public_sector_bonus_usd"].fillna(0)
-    _m["Food bonus (cestaticket)"] = _m["total_old"] / _m["rate_old"] - _m["Base wage"] - _m["Public-sector bonus"]
-    _parts = ["Base wage", "Food bonus (cestaticket)", "Public-sector bonus"]
+    _m["Economic war bonus (public sector)"] = _m["public_sector_bonus_usd"].fillna(0)
+    _m["Food bonus (cestaticket)"] = _m["total_old"] / _m["rate_old"] - _m["Base wage"] - _m["Economic war bonus (public sector)"]
+    _parts = ["Base wage", "Food bonus (cestaticket)", "Economic war bonus (public sector)"]
     _long = _m.melt(id_vars=["end"], value_vars=_parts, var_name="part", value_name="usd")
     _long["text"] = _long["usd"].map(dollars)
     _x = alt.X("yearmonth(end):T", title=None, axis=alt.Axis(format="%Y", tickCount=5))
@@ -335,20 +333,20 @@ def _(T, alt, basket, dollars, frame, fx, in_force, pd, show, wages):
         "Monthly minimum income in US dollars at the official rate, by part, against the CENDAS family food basket",
         height=320,
     )
-    show(fig_bonus, "Decrees and announcements typed in from press reports; CENDAS-FVM; official rate FRED DEXVZUS via vzdata")
+    show(fig_bonus, "Decrees and announcements typed in from press reports; CENDAS-FVM; official rate FRED (Federal Reserve Economic Data) series DEXVZUS, via venezuela-in-data")
     return (fig_bonus,)
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The blue sliver at the bottom of each bar is the wage itself. It shrinks to almost nothing, while the package of food bonus plus war bonus grows in steps: \$70 a month in May 2023, \$100 in February 2024, \$130 in May 2024, \$160 in May 2025, \$190 in March 2026 and \$240, announced on 30 April 2026.
+    The Base wage sliver at the bottom of each bar is the wage itself. It shrinks to almost nothing. The package of food bonus plus economic war bonus grows in steps: \$70 a month in May 2023 ([Bloomberg Línea](https://www.bloomberglinea.com/2023/05/13/claves-del-decreto-que-establece-aumento-del-ingreso-minimo-mensual-en-venezuela/)), \$100 in February 2024 ([Expansión](https://expansion.mx/mundo/2024/01/15/maduro-eleva-a-100-dolares-de-bonificaciones-mensuales-a-trabajadores)), \$130 in May 2024 ([El Diario](https://eldiario.com/2024/05/13/cuando-comenzaran-pagar-bono-guerra-economica-mayo/)), \$160 in May 2025 ([El Diario](https://eldiario.com/2025/04/30/maduro-aumento-salario-indexado/)), \$190 in March 2026 ([Finanzas Digital](https://finanzasdigital.com/bono-guerra-marzo-aumento/)) and \$240, announced on 30 April 2026 ([El Diario](https://eldiario.com/2026/04/30/gobierno-aumento-salario-minimo/)). The source of each step is in the matching row of `public/minimum_wage.csv`.
 
-    The bonuses matter for more than their size. They are announced, not written into the wage, so they can be cut at any time. They do not count when severance pay (prestaciones sociales) or holiday pay is calculated ([La Patilla](https://lapatilla.com/2026/05/01/salarios-congelados-y-bonos-devaluados-trabajadores-seguiran-calentando-las-calles/), [Bloomberg Línea](https://www.bloomberglinea.com/latinoamerica/venezuela/como-se-pagara-el-salario-minimo-2026-en-venezuela-aumento-funcionara-con-bonos/)). And the largest one, the "economic war" bonus, goes to public-sector workers, with smaller amounts for retirees and pensioners. The decrees set the food bonus for public and private workers alike ([Gaceta Oficial 6.746](https://impactovecdn.eleco.com.ar/media/2023/05/645028665-GOE-6-746-Decreto-Ingreso-Mi-nimo-Mensual.pdf)); private employers are only urged to match the war bonus.
+    Bonuses are announced, not written into the wage. They do not count when severance pay (prestaciones sociales) or holiday pay is calculated ([La Patilla](https://lapatilla.com/2026/05/01/salarios-congelados-y-bonos-devaluados-trabajadores-seguiran-calentando-las-calles/), [Bloomberg Línea](https://www.bloomberglinea.com/latinoamerica/venezuela/como-se-pagara-el-salario-minimo-2026-en-venezuela-aumento-funcionara-con-bonos/); both report the same 30 April announcement, May 2026). No source found says whether they count toward pensions. The largest one, the economic war bonus, goes to public-sector workers, with smaller amounts for retirees and pensioners ([El Diario](https://eldiario.com/2026/05/01/aumento-ingreso-minimo-integral-claves/)). The 2023 decree sets the food bonus for public and private workers alike ([Gaceta Oficial 6.746](https://impactovecdn.eleco.com.ar/media/2023/05/645028665-GOE-6-746-Decreto-Ingreso-Mi-nimo-Mensual.pdf)).
 
-    ## 4. Your month's pay, in days of food
+    ## 4. A month's minimum pay, in days of food
 
-    Pick a month to see how many days of the family's food a month's pay covered.
+    Pick a month to see how many days of the family's food a month of minimum pay covered.
     """)
 
 
@@ -391,8 +389,8 @@ def _(T, alt, basket, frame, mo, pd, pick_month, show):
     _grey = alt.Chart(_days).mark_bar(color=T.grid, height=18).encode(x=alt.datum(30), x2=alt.datum(0), y=_y)
     _fig = frame(
         _grey + _bars + _text,
-        f"{_row['label']}: a month of work fed a family for {_say(30 / _row['wages_base'])}",
-        "Grey bar: a 30-day month. The basket feeds a family of five",
+        f"{_row['label']}: a month on the base wage fed a family for {_say(30 / _row['wages_base'])}",
+        "Grey bar: a 30-day month. The basket is the monthly cost of food for a family of five",
         height=110,
     )
     mo.vstack([show(_fig, "CENDAS-FVM; minimum wage decrees"), mo.md(f"CENDAS figure for {_row['label']}: [source]({_row['source_url']}).")])
@@ -403,17 +401,17 @@ def _(mo):
     mo.md(r"""
     ## Conclusions: a race lost twice
 
-    In 2013 a minimum-wage worker could feed a family of five with a little over two months' pay. By late 2026 the base wage bought minutes of that food.
+    In 2013 a minimum-wage worker could feed a family of five for a month with a little over two months' pay. By late 2026 the base wage bought minutes of that food.
 
-    The fall had two stages. From 2016 to 2021, hyperinflation outran every raise: the government decreed raises every few months, and most lost half their dollar value before the next one. From 2022, the government stopped raising the wage at all. It froze it at Bs 130 and paid bonuses in dollars instead.
+    The fall had two stages. From 2016 to 2021, food prices outran the wage. The government decreed raises every few months, and after February 2018 most lost half their dollar value before the next one. From 2022, the government stopped raising the wage at all. It froze it at Bs 130 and paid bonuses in dollars instead.
 
-    The bonuses brought pay back into sight of the basket, but not to it: with every bonus, a public-sector worker earned about a third of what the basket cost in October 2026. And because bonuses are not wages, they leave severance and holiday pay tied to Bs 130.
+    Bonuses raised pay but not to the basket's cost: with every bonus, a public-sector worker earned about a third of what the basket cost in October 2026. And because bonuses are not wages, they leave severance and holiday pay tied to Bs 130.
 
-    ### What to watch next
+    ### Signals to watch
 
     - The base wage: any decree that moves it from Bs 130, or folds the bonuses into it.
     - The bonuses: the next step after \$240, and whether private-sector workers get more than the food bonus.
-    - The CENDAS basket: its monthly report. This story found no report for May to December 2025; reports resume with January 2026.
+    - The CENDAS basket report; none was found for May to December 2025, and reports resume with January 2026.
     """)
 
 
@@ -423,13 +421,21 @@ def _(mo):
         {
             "Sources and caveats": mo.md(
                 r"""
-    - **No ready-made wage series exists.** The minimum wage table (`public/minimum_wage.csv`) was typed in by hand from Gaceta Oficial decrees as reported by the press, law firms (KPMG, Forvis Mazars, Littler) and Wikipedia. Each row has its source URL and a confidence flag. The food bonus amounts before November 2015 were removed in the fact check because no source states them, so "wage plus bonuses" starts then. The 2023-2026 bonus steps are announcements; only the 2023 one was found in the Gaceta Oficial. The US\$190 step is dated by its first payment, 13 March 2026.
-    - **Base wage and bonuses are shown separately** on purpose. The base wage is the legal minimum wage. "Wage plus bonuses" adds the food bonus (cestaticket) and, from May 2023, the "economic war" bonus paid to public-sector workers. It is the most a minimum-wage worker could receive, not what a typical private-sector worker gets.
-    - **Food basket:** CENDAS-FVM's Canasta Alimentaria Familiar, the monthly cost of about 60 foods for a family of five (57 in 2013, 58 in 2016). It is food only; CENDAS's wider basket (Canasta Básica Familiar) adds services and other goods, and headlines often mix the two. The table (`public/food_basket_cendas.csv`) was typed in from press reports of CENDAS releases, because the CENDAS website could not be opened. Coverage is uneven: one value for 2012, a few a year until 2021, monthly from 2022, and **no report found for May to December 2025**. Two values (December 2014, June 2015) are the food part of the wider basket, matched to the food basket through later CENDAS figures. An earlier version used a February 2018 figure that turned out to come from CENDA, a different organisation; it was replaced. In March 2022 the source's headline and body disagree (US\$417.16 vs 471.16); 471.16 is used.
-    - **Wages needed:** the basket's cost divided by the wage decree in force on the last day of that month. Where CENDAS gave a bolívar figure, both are in bolívares and no exchange rate is used. Where it gave only a dollar figure (most months from 2022), the wage is converted at the official rate on the last day of the month, so the count can differ from CENDAS's own by a few percent. The notebook checks its counts against the ones CENDAS publishes, and all but four agree within 6%. In August 2016, February 2018 and April 2018 CENDAS divided by the next month's raise. In October 2020 it kept the old wage (Bs 400,000), because the raise to Bs 1,200,000 was paid without a published decree; this story counts the raise from October 2020, when it applied retroactively (some reports date it 1 November).
-    - **Dollar values:** the official rate (FRED `DEXVZUS`, via [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data)). The street rate was higher for most of these years, so dollar values here are, if anything, too generous. Before February 2018 the official rate barely moved: about Bs 4.29 a dollar until February 2013, 6.28 until March 2016 and about 10 until February 2018 (visible in the FRED series itself). Section 2 starts after that.
-    - **Currencies:** amounts are in the bolívar of the day: bolívar fuerte (to August 2018), bolívar soberano (to September 2021), bolívar digital (since). The notebook converts all of them to pre-2008 bolívares before dividing, as in the [Fourteen zeros](../bolivar-14-zeros/) story.
-    - **Bonuses:** that bonuses do not count toward severance or holiday pay comes from La Patilla and Bloomberg Línea (May 2026), which report the same 30 April announcement. No source found says whether they count toward pensions.
+    #### Sources
+
+    - **Minimum wage table.** No ready-made wage series exists. The table (`public/minimum_wage.csv`) was typed in by hand from Gaceta Oficial decrees as reported by the press, law firms (KPMG, Forvis Mazars, Littler) and Wikipedia. Each row has its source URL and a confidence flag. No source states the food bonus amounts before November 2015, so "wage plus bonuses" starts then. The 2023-2026 bonus steps are announcements; only the 2023 one was found in the Gaceta Oficial. The US\$190 step is dated by its first payment, 13 March 2026.
+    - **Food basket.** CENDAS-FVM's Canasta Alimentaria Familiar, the monthly cost of about 60 foods for a family of five (57 in 2013, 58 in 2016). It is food only; CENDAS's wider basket (Canasta Básica Familiar) adds services and other goods, and headlines often mix the two. The table (`public/food_basket_cendas.csv`) was typed in from press reports of CENDAS releases, because the CENDAS website could not be opened. Two values (December 2014, June 2015) are the food part of the wider basket, matched to the food basket through later CENDAS figures. No figure from CENDA, a different organisation, is used. In March 2022 the source's headline and body disagree (US\$417.16 vs 471.16); 471.16 is used.
+    - **Dollar values.** The official rate (FRED `DEXVZUS`, via [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data)). The street rate was higher for most of these years, so dollar values here are, if anything, too generous. Before February 2018 the official rate barely moved: about Bs 4.29 a dollar until February 2013, 6.28 until March 2016 and about 10 until February 2018 (visible in the FRED series itself). Section 2 starts after that.
+
+    #### Method and checks
+
+    - **Wages needed.** The basket's cost divided by the wage decree in force on the last day of that month. Where CENDAS gave a bolívar figure, both are in bolívares and no exchange rate is used. Where it gave only a dollar figure (most months from 2022), the wage is converted at the official rate on the last day of the month, so the count can differ from CENDAS's own by a few percent. The notebook checks its counts against the ones CENDAS publishes, and all but four agree within 6%. In August 2016, February 2018 and April 2018 CENDAS divided by the next month's raise. In October 2020 CENDAS kept the old wage (Bs 400,000), because the raise to Bs 1,200,000 was paid without a published decree. This story counts the raise from October 2020, when it applied retroactively. Some reports date it 1 November.
+    - **Wage plus bonuses** is the most a minimum-wage worker could receive, not what a typical private-sector worker gets.
+    - **Currencies.** Amounts are in the bolívar of the day: bolívar fuerte (to August 2018), bolívar soberano (to September 2021), bolívar digital (since). The notebook converts all of them to pre-2008 bolívares before dividing, as in the [Fourteen zeros](../bolivar-14-zeros/) story.
+
+    #### Open items
+
+    - **Coverage is uneven:** one value for 2012, a few a year until 2021, monthly from 2022, and **no report found for May to December 2025**.
     - **Fact check (29 November 2026).** Every row's source was re-opened ([report](https://github.com/rosyteran/venezuela-data-stories/blob/main/research_notes/Story%20fact%20check%20November%202026/wage_story.md)). Each row's `fact_check` column says what was verified and what is still open. Still open: the exact dates of the January and May 2014 raises, the March 2018 raise date (1 March or 15 February), whether the May and September 2026 basket values exclude the new drinking-water add-on, and decree numbers for 2020 and 2022.
     """
             )

@@ -1,20 +1,20 @@
 # Venezuela data stories
 
-Data stories about how economic mismanagement changed daily life in Venezuela: money, prices, wages, savings, oil and migration. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites its numbers to sources. **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)**
+Three data stories on how economic mismanagement changed daily life in Venezuela: the bolívar lost 14 zeros in three cuts, the oil money vanished, and a month of minimum wage now buys about 9 minutes of food. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites its numbers to sources. **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)**
 
 | Story | Question | Read it | Other versions | Status |
 |---|---|---|---|---|
-| [Fourteen zeros](#fourteen-zeros) | Venezuela removed 14 zeros from the bolívar in 2008, 2018 and 2021. Why did the zeros keep coming back? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/bolivar-14-zeros/) | [Static notebook](bolivar-14-zeros/bolivar-14-zeros.ipynb)  [run locally](#run-the-notebooks) | Done, [fact-checked](reports/Bol%C3%ADvar%20story%20fact%20check.md) |
+| [Fourteen zeros](#fourteen-zeros) | Venezuela removed 14 zeros from the bolívar in 2008, 2018 and 2021. Why did the zeros keep coming back? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/bolivar-14-zeros/) | [Static notebook](bolivar-14-zeros/bolivar-14-zeros.ipynb)  [run locally](#run-the-stories) | Done, [fact-checked](reports/Bol%C3%ADvar%20story%20fact%20check.md) (a few open items) |
 | [The most oil on Earth](#the-most-oil-on-earth-and-almost-none-of-it-pumped) | Venezuela has the world's largest oil reserves. Why did its oil money vanish, and what did that do to its people? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/) | [Static notebook](oil-collapse/oil-collapse.ipynb)  [Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/oil_story.md) (a few open items) |
-| [A month of work, nine minutes of food](#a-month-of-work-nine-minutes-of-food) | In 2013, two minimum wages fed a family for a month. By 2026 it took five thousand. How did a wage lose a race with a bag of groceries? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/wage-vs-basket/) | none | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/wage_story.md) (a few open items) |
+| [A month of work, nine minutes of food](#a-month-of-work-nine-minutes-of-food) | In 2013, about two minimum wages fed a family for a month. By 2026 it took five thousand. How did a wage lose a race with a bag of groceries? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/wage-vs-basket/) | none | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/wage_story.md) (a few open items) |
 
 ## Fourteen zeros
 
 **[Read the interactive story →](https://rosyteran.github.io/venezuela-data-stories/bolivar-14-zeros/)** · [static notebook](bolivar-14-zeros/bolivar-14-zeros.ipynb)
 
-Venezuela cut 3 zeros in 2008, 5 in 2018 and 6 in 2021. One bolívar today equals 10<sup>14</sup> (100 trillion) bolívares from before 2008. Each cut changed the labels on the money. None of them stopped the government from printing it.
+A cut, or redenomination, removes zeros from the currency. Venezuela cut 3 zeros in 2008, 5 in 2018 and 6 in 2021. One bolívar today equals 10<sup>14</sup> (100 trillion) bolívares from before 2008. Each cut changed the labels on the money. None of them stopped the government from printing it.
 
-![What one US dollar cost in pre-2008 bolívares, 2000 to 2026](bolivar-14-zeros/charts/02-dollar-in-old-bolivares.png)
+![A dollar cost 43 trillion times more bolívares of 2007 by 2026](bolivar-14-zeros/charts/02-dollar-in-old-bolivares.png)
 
 **Key findings**
 
@@ -28,8 +28,8 @@ Venezuela cut 3 zeros in 2008, 5 in 2018 and 6 in 2021. One bolívar today equal
 
 | | | |
 |---|---|---|
-| [<img src="bolivar-14-zeros/charts/01-cumulative-zeros.png" width="260" alt="Each cut was bigger, and came sooner">](bolivar-14-zeros/charts/01-cumulative-zeros.png)<br>1. Each cut was bigger, and came sooner | [<img src="bolivar-14-zeros/charts/02-dollar-in-old-bolivares.png" width="260" alt="What one US dollar cost in bolívares">](bolivar-14-zeros/charts/02-dollar-in-old-bolivares.png)<br>2. What one US dollar cost in bolívares | [<img src="bolivar-14-zeros/charts/03-zeros-comeback.png" width="260" alt="The zeros came back">](bolivar-14-zeros/charts/03-zeros-comeback.png)<br>3. The zeros came back |
-| [<img src="bolivar-14-zeros/charts/04-inflation-and-cuts.png" width="260" alt="Every cut came during high inflation">](bolivar-14-zeros/charts/04-inflation-and-cuts.png)<br>4. Every cut came during high inflation | [<img src="bolivar-14-zeros/charts/05-savings-1m-bolivares.png" width="260" alt="What 1,000,000 bolívares saved in 2007 is worth">](bolivar-14-zeros/charts/05-savings-1m-bolivares.png)<br>5. What 1,000,000 bolívares saved in 2007 is worth | [<img src="bolivar-14-zeros/charts/06-zeros-by-country.png" width="260" alt="Venezuela's 14 zeros among selected currency cuts">](bolivar-14-zeros/charts/06-zeros-by-country.png)<br>6. Venezuela's 14 zeros among selected currency cuts |
+| [<img src="bolivar-14-zeros/charts/01-cumulative-zeros.png" width="260" alt="Zeros removed: 3 in 2008, 5 in 2018, 6 in 2021">](bolivar-14-zeros/charts/01-cumulative-zeros.png)<br>1. Each cut was bigger, and came sooner | [<img src="bolivar-14-zeros/charts/02-dollar-in-old-bolivares.png" width="260" alt="A dollar cost 43 trillion times more bolívares of 2007 by 2026">](bolivar-14-zeros/charts/02-dollar-in-old-bolivares.png)<br>2. What one US dollar cost in bolívares | [<img src="bolivar-14-zeros/charts/03-zeros-comeback.png" width="260" alt="The 2018 cut was undone in 709 days">](bolivar-14-zeros/charts/03-zeros-comeback.png)<br>3. The zeros came back |
+| [<img src="bolivar-14-zeros/charts/04-inflation-and-cuts.png" width="260" alt="Every cut came during high inflation">](bolivar-14-zeros/charts/04-inflation-and-cuts.png)<br>4. Every cut came during high inflation | [<img src="bolivar-14-zeros/charts/05-savings-1m-bolivares.png" width="260" alt="$1,000 saved in bolívares in 2007 is worth 1/427 million of a cent today">](bolivar-14-zeros/charts/05-savings-1m-bolivares.png)<br>5. What 1,000,000 bolívares saved in 2007 is worth | [<img src="bolivar-14-zeros/charts/06-zeros-by-country.png" width="260" alt="Venezuela's 14 zeros rank third among nine cases">](bolivar-14-zeros/charts/06-zeros-by-country.png)<br>6. Venezuela's 14 zeros among selected currency cuts |
 
 **Behind the story:** [research report](reports/Bol%C3%ADvar%20redenominations%2014%20zeros.md) with a source for every number, its [research notes](research_notes/Bol%C3%ADvar%20redenominations%2014%20zeros/), and a [fact check](reports/Bol%C3%ADvar%20story%20fact%20check.md) that re-checked every claim and lists the few figures that could not be verified.
 
@@ -42,12 +42,12 @@ Venezuela cut 3 zeros in 2008, 5 in 2018 and 6 in 2021. One bolívar today equal
 
 Venezuela has the largest proven oil reserves in the world. In 2013 the oil it pumped was worth about $99 billion a year at world prices. By 2020 it was worth about $8 billion. The story follows the chain from oil to money to people.
 
-![First the oil money went, then income, then people](oil-collapse/charts/03-oil-money-income-people.png)
+![Oil value and income fell from 2014; the number abroad rose from 2017](oil-collapse/charts/03-oil-money-income-people.png)
 
 **Key findings**
 
 - Just over half (51%) of the 2013-2020 fall in output came before the January 2019 US sanctions on PDVSA, the state oil company.
-- From 2016 to 2018 the Brent oil price rose 63%, but Venezuela's output fell 34%. The fall was not just about price.
+- From 2016 to 2018 the Brent oil price rose 63%, but Venezuela's output fell 34%. Output fell much further than price rose.
 - Between 2013 and 2020 the value of Venezuela's oil fell about 92%, and income per person fell about 73%, to its lowest level since the World Bank series began in 1960.
 - By 2026 UNHCR counted about 7.7 million Venezuelans abroad. In 2025 they sent home $4.3 billion, about 18% of the value of the country's oil output that year.
 - Output has grown about 13% a year since 2020. At that pace it would return to its 2013 level only around 2033.
@@ -56,7 +56,7 @@ Venezuela has the largest proven oil reserves in the world. In 2013 the oil it p
 
 | | | |
 |---|---|---|
-| [<img src="oil-collapse/charts/01-fifty-years-of-oil.png" width="260" alt="Fifty years of Venezuelan oil">](oil-collapse/charts/01-fifty-years-of-oil.png)<br>1. Fifty years of Venezuelan oil | [<img src="oil-collapse/charts/02-price-vs-output.png" width="260" alt="When prices recovered, Venezuela's oil did not">](oil-collapse/charts/02-price-vs-output.png)<br>2. When prices recovered, Venezuela's oil did not | [<img src="oil-collapse/charts/03-oil-money-income-people.png" width="260" alt="First the oil money went, then income, then people">](oil-collapse/charts/03-oil-money-income-people.png)<br>3. First the oil money went, then income, then people |
+| [<img src="oil-collapse/charts/01-fifty-years-of-oil.png" width="260" alt="Venezuela's oil output has fallen twice since 1973">](oil-collapse/charts/01-fifty-years-of-oil.png)<br>1. Fifty years of Venezuelan oil | [<img src="oil-collapse/charts/02-price-vs-output.png" width="260" alt="When prices recovered, Venezuela's oil did not">](oil-collapse/charts/02-price-vs-output.png)<br>2. When prices recovered, Venezuela's oil did not | [<img src="oil-collapse/charts/03-oil-money-income-people.png" width="260" alt="Oil value and income fell from 2014; the number abroad rose from 2017">](oil-collapse/charts/03-oil-money-income-people.png)<br>3. First the oil money went, then income, then people |
 
 **Behind the story:** the [research notes](research_notes/Venezuela%20data%20story%20ideas/oil_gdp_corruption.md) on oil, GDP and corruption.
 
@@ -67,7 +67,7 @@ Venezuela has the largest proven oil reserves in the world. In 2013 the oil it p
 
 **[Read the interactive story →](https://rosyteran.github.io/venezuela-data-stories/wage-vs-basket/)**
 
-Every month CENDAS-FVM, the research centre of Venezuela's teachers' federation, prices the food a family of five needs. In January 2013 that basket cost 2.3 monthly minimum wages. In October 2026 it cost 5,040. The story follows the base wage and the bonuses separately, because since 2022 the government has frozen the wage at Bs 130 and paid bonuses instead.
+Every month CENDAS-FVM, the research centre of Venezuela's teachers' federation, prices the food a family of five needs. In January 2013 that basket cost 2.3 monthly minimum wages; the chart below starts one month earlier, in December 2012, at 2.2. In October 2026 it cost 5,040. The story follows the base wage and the bonuses separately, because since 2022 the government has frozen the wage at Bs 130 and paid bonuses instead.
 
 ![Feeding a family took 2.2 minimum wages. Now it takes 5,040](wage-vs-basket/charts/01-wages-needed.png)
 
@@ -82,14 +82,14 @@ Every month CENDAS-FVM, the research centre of Venezuela's teachers' federation,
 
 | | | |
 |---|---|---|
-| [<img src="wage-vs-basket/charts/01-wages-needed.png" width="260" alt="Two paychecks, then five thousand">](wage-vs-basket/charts/01-wages-needed.png)<br>1. Two paychecks, then five thousand | [<img src="wage-vs-basket/charts/02-every-raise-melted.png" width="260" alt="Raises with a half-life">](wage-vs-basket/charts/02-every-raise-melted.png)<br>2. Raises with a half-life | [<img src="wage-vs-basket/charts/03-paid-in-bonuses.png" width="260" alt="A wage in name only">](wage-vs-basket/charts/03-paid-in-bonuses.png)<br>3. A wage in name only |
+| [<img src="wage-vs-basket/charts/01-wages-needed.png" width="260" alt="Feeding a family took 2.2 minimum wages. Now it takes 5,040">](wage-vs-basket/charts/01-wages-needed.png)<br>1. Two paychecks, then five thousand | [<img src="wage-vs-basket/charts/02-every-raise-melted.png" width="260" alt="Half gone in 66 days: 9 of 14 raises melted before the next one came">](wage-vs-basket/charts/02-every-raise-melted.png)<br>2. Raises with a half-life | [<img src="wage-vs-basket/charts/03-paid-in-bonuses.png" width="260" alt="Even with every bonus, a month's pay buys 32% of a family's food (Oct 2026)">](wage-vs-basket/charts/03-paid-in-bonuses.png)<br>3. A wage in name only |
 
 **Behind the story:** a [fact check](research_notes/Story%20fact%20check%20November%202026/wage_story.md) that re-opened the source of every row and claim, with the [per-fact evidence](research_notes/Story%20fact%20check%20November%202026/wage_story_evidence/).
 
 > [!NOTE]
 > No ready-made wage or basket series exists. Both tables ([minimum_wage.csv](wage-vs-basket/public/minimum_wage.csv), [food_basket_cendas.csv](wage-vs-basket/public/food_basket_cendas.csv)) were typed in from decrees and press reports. Every row has a source URL, a confidence flag and a `fact_check` result. Food bonus amounts before November 2015 could not be sourced and were removed. No CENDAS report was found for May to December 2025.
 
-## What is in this repo
+## Repository layout
 
 ```
 bolivar-14-zeros/
@@ -111,9 +111,11 @@ reports/                   research reports and fact checks, one per topic
 research_notes/            cited notes behind each report
 ```
 
-## Run the notebooks
+## Run the stories
 
 **In your browser:** open [the stories site](https://rosyteran.github.io/venezuela-data-stories/). Each story runs as an interactive marimo app, with Python running in your browser (WebAssembly). Hover over any chart for exact values; the bolívar story has a savings calculator and the oil story a recovery slider. It needs no install or login. The first load takes about a minute.
+
+**Wage story:** browser only; it has no notebook.
 
 **Oil story:** [open it in Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) and choose *Runtime → Run all*. It loads its data from GitHub, so it needs no setup.
 

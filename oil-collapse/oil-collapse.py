@@ -16,7 +16,7 @@ def _(mo):
     mo.md(r"""
     # The most oil on Earth, and almost none of it pumped
 
-    *How the collapse of Venezuela's oil affected Venezuelans, 1973-2026.*
+    *After 2013 the value of the oil Venezuela pumped fell by more than 90%, income per person fell by almost three quarters, and millions of Venezuelans left. Data, 1973-2026.*
     """)
 
 
@@ -123,7 +123,7 @@ def _(gdp_pc, mo, oil_value, people, tiles):
     tiles(
         [
             mo.stat(value="303 billion barrels", label="proven reserves in 2023, the largest in the world", bordered=True),
-            mo.stat(value=f"${oil_value[2013]:.0f}bn → ${oil_value[2020]:.0f}bn", label="value of the oil pumped, 2013 → 2020", bordered=True),
+            mo.stat(value=f"${oil_value[2013]:.0f}bn → ${oil_value[2020]:.0f}bn", label="oil value, 2013 → 2020", bordered=True),
             mo.stat(value=f"−{gdp_drop:.0%}", label=f"income per person, 2013 → {low_gdp}", bordered=True),
             mo.stat(value=f"{people.iloc[-1] / 1e6:.1f} million", label=f"Venezuelans abroad, {int(people.index[-1])}", bordered=True),
         ]
@@ -134,11 +134,9 @@ def _(gdp_pc, mo, oil_value, people, tiles):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Venezuela sits on about **303 billion barrels** of proven oil reserves (2023), the largest in the world and roughly 17% of the global total ([EIA](https://www.eia.gov/international/analysis/country/VEN)). Oil was almost all of what the country sold abroad: nearly 96% of its exports in 2013 ([Statista](https://www.statista.com/statistics/1241042/venezuela-petroleum-industry-share-exports/)).
+    Venezuela sits on about **303 billion barrels** of proven oil reserves (2023), the largest in the world and roughly 17% of the global total ([US Energy Information Administration, EIA](https://www.eia.gov/international/analysis/country/VEN)). Oil was almost all of what the country sold abroad: nearly 96% of its exports in 2013 ([Statista](https://www.statista.com/statistics/1241042/venezuela-petroleum-industry-share-exports/)).
 
-    After 2013 the value of the oil Venezuela pumped fell by more than 90%, and income per person by almost three quarters. Millions of Venezuelans left.
-
-    Hover over or tap any chart to read the exact values.
+    "Oil value", in the second tile above, is the oil Venezuela pumped, priced at the Brent price, the world benchmark price for crude oil. Section 4 explains why it is an upper bound on revenue.
     """)
 
 
@@ -147,7 +145,7 @@ def _(mo):
     mo.md(r"""
     ## 1. Fifty years of oil, and two collapses
 
-    The first fall, from the 1970s to the mid-1980s, was followed by a recovery in the 1990s. The second fall, after 2013, is deeper, and it has not recovered.
+    The first fall, from the 1970s to the mid-1980s, was followed by a recovery in the 1990s. The second fall, after 2013, is deeper, and it has not recovered. The chart marks four events, including the January 2019 US sanctions on PDVSA, the state oil company.
     """)
 
 
@@ -163,7 +161,7 @@ def _(T, alt, frame, hover_rule, kbd, last_year, pd, show):
             {"year": 2014, "label": "2014: oil price crash", "y": 8},
             {"year": 2017, "label": "2017: US financial sanctions", "y": 26},
             {"year": 2019, "label": "Jan 2019: sanctions on PDVSA", "y": 44},
-            {"year": 2022, "label": "Nov 2022: Chevron licence", "y": 62},
+            {"year": 2022, "label": "Nov 2022: US licence for Chevron", "y": 62},
         ]
     )
     _event_rules = alt.Chart(_events).mark_rule(color=T.axis, strokeDash=[3, 3]).encode(x="year:Q")
@@ -186,7 +184,7 @@ def _(T, alt, frame, hover_rule, kbd, last_year, pd, show):
     )
     fig_long = frame(
         _area + _event_rules + _event_text + _mark_dots + _mark_text + _rule + _dot,
-        "Fifty years of Venezuelan oil",
+        "Venezuela's oil output has fallen twice since 1973",
         "Crude oil production, thousand barrels a day",
         height=330,
     )
@@ -196,7 +194,7 @@ def _(T, alt, frame, hover_rule, kbd, last_year, pd, show):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## 2. Just over half the fall came before the sanctions on PDVSA
+    ## 2. The fall began before the PDVSA sanctions
     """)
 
 
@@ -207,14 +205,14 @@ def _(T, alt, frame, kbd, show):
     share_before = before / (before + after)
 
     _df = kbd.loc[2010:].reset_index().rename(columns={"crude_oil_kbd": "kbd"})
-    _df["period"] = ["Before the Jan 2019 PDVSA sanctions" if y <= 2018 else "After" for y in _df["year"]]
+    _df["period"] = ["Before the Jan 2019 PDVSA sanctions" if y <= 2018 else "After the sanctions" for y in _df["year"]]
     _df["change"] = (kbd / kbd.shift() - 1).loc[2010:].map(lambda v: f"{v:+.0%} on the year before").values
     _df["text"] = _df["kbd"].map(lambda v: f"{v:,.0f} thousand barrels a day")
     _x = alt.X("year:O", title=None, axis=alt.Axis(labelAngle=0, labelExpr="datum.value % 2 == 0 ? datum.value : ''"))
     _y = alt.Y("kbd:Q", title="Thousand barrels a day", scale=alt.Scale(domain=[0, 3000]), axis=alt.Axis(format=",.0f"))
     _bars = alt.Chart(_df).mark_bar(cornerRadiusEnd=4).encode(
         x=_x, y=_y,
-        color=alt.Color("period:N", title=None, scale=alt.Scale(domain=["Before the Jan 2019 PDVSA sanctions", "After"], range=[T.series[0], T.series[1]])),
+        color=alt.Color("period:N", title=None, scale=alt.Scale(domain=["Before the Jan 2019 PDVSA sanctions", "After the sanctions"], range=[T.series[0], T.series[1]])),
         tooltip=[alt.Tooltip("year:O", title="Year"), alt.Tooltip("text:N", title="Output"), alt.Tooltip("change:N", title="Change")],
     )
     _labels = alt.Chart(_df[_df["year"].isin([2013, 2018, 2020])]).mark_text(dy=-8, fontSize=12, fontWeight=600, color=T.text).encode(
@@ -222,7 +220,7 @@ def _(T, alt, frame, kbd, show):
     )
     fig_sanctions = frame(
         _bars + _labels,
-        f"{share_before:.0%} of the 2013-2020 fall came before the sanctions on PDVSA",
+        [f"{share_before:.0%} of the 2013-2020 fall came", "before the sanctions on PDVSA"],
         "Crude oil production per year, thousand barrels a day",
         height=300,
     )
@@ -234,9 +232,9 @@ def _(T, alt, frame, kbd, show):
 def _(before, kbd, mo, share_before):
     mo.md(
         rf"""
-    From 2013 to 2018, before the sanctions on PDVSA in January 2019, production fell from {kbd[2013]:,.0f} to {kbd[2018]:,.0f} thousand barrels a day, down **{before / kbd[2013]:.0%}**. That was **{share_before:.0%}**, just over half, of everything lost between 2013 and 2020. The 2013-2018 years include the 2017 US financial sanctions. The sanctions then deepened the fall: output dropped by {1 - kbd[2019] / kbd[2018]:.0%} in 2019 and {1 - kbd[2020] / kbd[2019]:.0%} in 2020.
+    From 2013 to 2018, before the sanctions on PDVSA in January 2019, production fell from {kbd[2013]:,.0f} to {kbd[2018]:,.0f} thousand barrels a day, down **{before / kbd[2013]:.0%}**. That fall was **{share_before:.0%}**, just over half, of everything lost between 2013 and 2020. The 2013-2018 years include the 2017 US financial sanctions. The sanctions then deepened the fall: output dropped by {1 - kbd[2019] / kbd[2018]:.0%} in 2019 and {1 - kbd[2020] / kbd[2019]:.0%} in 2020.
 
-    How much the 2017 US financial sanctions affected output is debated, so this story marks the year without measuring it.
+    The chart in section 1 marks the 2017 US financial sanctions and does not measure their effect on output.
     """
     )
 
@@ -246,7 +244,7 @@ def _(mo):
     mo.md(r"""
     ## 3. Output fell while the oil price rose
 
-    The oil price and Venezuela's output are in different units, so this chart shows each line as a share of its 2013 level, the last year before the price crash. A value of 50 means half the 2013 level.
+    The Brent price and Venezuela's output are in different units, so this chart shows each line as a share of its 2013 level, the last year before the price crash. A value of 50 means half the 2013 level.
     """)
 
 
@@ -256,14 +254,14 @@ def _(T, alt, brent, frame, hover_rule, kbd, last_year, pd, show):
     output_fall = 1 - kbd[2018] / kbd[2016]
     _years = range(2000, last_year + 1)
     _df = pd.DataFrame(
-        {"year": list(_years), "Brent oil price": [brent[y] / brent[2013] * 100 for y in _years],
+        {"year": list(_years), "Brent price": [brent[y] / brent[2013] * 100 for y in _years],
          "Venezuela's output": [kbd[y] / kbd[2013] * 100 for y in _years]}
     ).melt("year", var_name="series", value_name="index")
     _wide = pd.DataFrame({"year": list(_years)})
-    _wide["price_text"] = [f"${brent[y]:,.0f} a barrel ({brent[y] / brent[2013] * 100:.0f})" for y in _years]
-    _wide["output_text"] = [f"{kbd[y]:,.0f} thousand barrels a day ({kbd[y] / kbd[2013] * 100:.0f})" for y in _years]
+    _wide["price_text"] = [f"${brent[y]:,.0f} a barrel ({brent[y] / brent[2013] * 100:.0f} where 2013 = 100)" for y in _years]
+    _wide["output_text"] = [f"{kbd[y]:,.0f} thousand barrels a day ({kbd[y] / kbd[2013] * 100:.0f} where 2013 = 100)" for y in _years]
 
-    _color = alt.Color("series:N", title=None, scale=alt.Scale(domain=["Venezuela's output", "Brent oil price"], range=[T.series[0], T.series[1]]))
+    _color = alt.Color("series:N", title=None, scale=alt.Scale(domain=["Venezuela's output", "Brent price"], range=[T.series[0], T.series[1]]))
     _scale = alt.Scale(domain=[2000, last_year + 3], zero=False)
     _x = alt.X("year:Q", title=None, axis=alt.Axis(format="d", tickCount=10), scale=_scale)
     _y = alt.Y("index:Q", title="2013 = 100", scale=alt.Scale(domain=[0, 140]))
@@ -286,27 +284,28 @@ def _(T, alt, brent, frame, hover_rule, kbd, last_year, pd, show):
     fig_price = frame(
         _band + _band_text + _base + _lines + _end_text + _rule + _dots,
         "When prices recovered, Venezuela's oil did not",
-        f"Each line as a share of its 2013 level (2013 = 100). From 2016 to 2018 the price rose {price_rise:.0%}; output fell {output_fall:.0%}",
+        ["Each line as a share of its 2013 level (2013 = 100).", f"From 2016 to 2018 the price rose {price_rise:.0%}; output fell {output_fall:.0%}"],
         height=320,
     )
-    show(fig_price, "EIA via vzdata; Brent from FRED (DCOILBRENTEU), yearly average")
+    show(fig_price, "EIA via vzdata; Brent from FRED, the St. Louis Fed's data service (DCOILBRENTEU), yearly average")
+    return output_fall, price_rise
 
 
 @app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    The 2014 price crash hit every oil exporter. But in the shaded years, 2016 to 2018, the oil price rose by about 60% while Venezuela's output fell by about a third, so the price does not explain the whole fall. The EIA points to mismanagement at PDVSA as well as low prices ([EIA, 2018](https://www.eia.gov/todayinenergy/detail.php?id=35312)).
+def _(mo, output_fall, price_rise):
+    mo.md(rf"""
+    In the shaded years, 2016 to 2018, the Brent price rose by about {price_rise:.0%} while Venezuela's output fell by about {output_fall:.0%}, so the price does not explain the whole fall. The EIA points to mismanagement at PDVSA as well as low prices ([EIA, 2018](https://www.eia.gov/todayinenergy/detail.php?id=35312)).
 
-    ## 4. From oil to people
+    ## 4. Oil value and income fell, and people left
 
-    The three panels show the value of the oil Venezuela pumped, the income of the average Venezuelan, and the number of Venezuelans living abroad. Hover over or tap one panel to see the same year in all three.
+    The three panels show the oil value, income per person, and the number of Venezuelans living abroad, as counted by UNHCR, the UN refugee agency. Hover or tap one panel to see the same year in all three.
     """)
 
 
 @app.cell
 def _(T, alt, frame, gdp_pc, last_year, low_gdp, oil_value, pd, people, show):
     _panels = [
-        ("Oil money (US$ billions)", oil_value.loc[2005:], lambda v: f"${v:,.0f} billion", (2013, 2020, last_year)),
+        ("Oil value (US$ billions)", oil_value.loc[2005:], lambda v: f"${v:,.0f} billion", (2013, 2020, last_year)),
         ("Income per person (2015 US$)", gdp_pc.loc[2005:], lambda v: f"${v:,.0f} a year", (2013, low_gdp, int(gdp_pc.index[-1]))),
         ("People abroad (millions)", people.loc[2018:] / 1e6, lambda v: f"{v:.1f} million", (2018, int(people.index[-1]))),
     ]
@@ -314,7 +313,8 @@ def _(T, alt, frame, gdp_pc, last_year, low_gdp, oil_value, pd, people, show):
     for _title, _s, _fmt, _keys in _panels:
         for _year, _v in _s.items():
             _rows.append({"panel": _title, "year": int(_year), "value": _v, "text": _fmt(_v),
-                          "label": (_fmt(_v).replace(" billion", "bn").replace(" a year", "").replace(" million", "M") + f" ({int(_year)})") if _year in _keys else ""})
+                          "label": (_fmt(_v).replace(" billion", "bn").replace(" a year", "").replace(" million", "M") + f" ({int(_year)})") if _year in _keys else "",
+                          "align": "right" if _year == _keys[-1] else "center"})
     chain = pd.DataFrame(_rows)
 
     _pick = alt.selection_point(fields=["year"], nearest=True, on="pointerover", empty=False, clear="pointerout")
@@ -324,7 +324,7 @@ def _(T, alt, frame, gdp_pc, last_year, low_gdp, oil_value, pd, people, show):
     _layers = alt.layer(
         _base.mark_area(color=T.series[0], opacity=0.12, line={"color": T.series[0], "strokeWidth": 2.5}),
         _base.mark_point(filled=True, size=70, color=T.series[0], stroke=T.surface, strokeWidth=2, opacity=1).transform_filter("datum.label != ''"),
-        _base.mark_text(dy=-12, fontSize=11, fontWeight=600, color=T.text).encode(text="label:N").transform_filter("datum.label != ''"),
+        _base.mark_text(dy=-12, fontSize=11, fontWeight=600, color=T.text, align=alt.expr("datum.align")).encode(text="label:N").transform_filter("datum.label != ''"),
         alt.Chart().mark_rule(color=T.axis).encode(
             x=_x, opacity=alt.condition(_pick, alt.value(1), alt.value(0)),
             tooltip=[alt.Tooltip("year:Q", title="Year"), alt.Tooltip("text:N", title="Value")],
@@ -336,11 +336,11 @@ def _(T, alt, frame, gdp_pc, last_year, low_gdp, oil_value, pd, people, show):
     ).properties(width=155, height=220)
     fig_chain = frame(
         _layers.facet(column=alt.Column("panel:N", sort=[p[0] for p in _panels], title=None)).resolve_scale(y="independent"),
-        "Oil money and income fell from 2014; the number abroad rose from 2017",
-        "Venezuela, 2005-2026. Oil money: output × Brent price. People abroad: UNHCR, from 2018",
+        ["Oil value and income fell from 2014;", "the number abroad rose from 2017"],
+        ["Venezuela, 2005-2026. Oil value: output × Brent price.", "People abroad: UNHCR, from 2018"],
         height=None,
     )
-    show(fig_chain, "EIA and FRED (oil value at the Brent price); World Bank NY.GDP.PCAP.KD; UNHCR. Via vzdata")
+    show(fig_chain, "EIA and FRED (oil value at the Brent price); World Bank GDP per person; UNHCR. Via vzdata")
 
 
 @app.cell
@@ -349,25 +349,30 @@ def _(gdp_drop, gdp_pc, low_gdp, mo, oil_drop, oil_value, people, remittances):
     remit_share = remittances.iloc[-1] / 1e9 / oil_value[remit_year]
     mo.md(
         rf"""
-    Between 2013 and 2020 the value of Venezuela's oil fell by about **{oil_drop:.0%}**. Over the same years, the income of the average Venezuelan fell by about **{gdp_drop:.0%}**, to about \${gdp_pc[low_gdp]:,.0f} a year in 2015 dollars, the lowest in the World Bank's series, which starts in 1960. And people left: by {int(people.index[-1])} UNHCR counted about **{people.iloc[-1] / 1e6:.1f} million** Venezuelans abroad.
+    Between 2013 and 2020 the oil value fell by about **{oil_drop:.0%}**. This value prices every barrel pumped at the Brent price, so it is an upper bound on revenue: Venezuela's heavy crude sells below Brent, part of the output is used at home, and joint-venture partners take a share. Use it for the size of the change, not the level.
 
-    The timing lines up: oil money and income both began to fall in 2014, the oil money fell furthest in 2015, and UNHCR's count of Venezuelans abroad began its steep rise from 2017. A chart cannot prove that one caused the next. But a country that earned almost all its dollars from oil lost almost all of those dollars, and the bolívar collapsed as inflation took off (see the bolívar story, [Fourteen zeros](../bolivar-14-zeros/)).
+    Over the same years, income per person fell by about **{gdp_drop:.0%}**, to about \${gdp_pc[low_gdp]:,.0f} a year, the lowest in the World Bank's series, which starts in 1960. The figures are in 2015 dollars, which adjusts for inflation. And people left: by {int(people.index[-1])} UNHCR counted about **{people.iloc[-1] / 1e6:.1f} million** Venezuelans abroad.
 
-    In {remit_year}, Venezuelans abroad sent home about **\${remittances.iloc[-1] / 1e9:.1f} billion** in remittances (World Bank). That is about {remit_share:.0%} of the value of all the oil the country pumped that year, and a major source of dollars for the families who receive it.
+    The timing lines up: oil value and income per person both began to fall in 2014, the oil value fell furthest in 2015, and UNHCR's count of Venezuelans abroad began its steep rise from 2017. A chart cannot prove that one caused the next. Oil made up nearly 96% of Venezuela's exports in 2013, and by 2020 almost all of that value was gone. The bolívar, the national currency, collapsed as inflation took off (see the bolívar story, [Fourteen zeros](../bolivar-14-zeros/)).
+
+    In {remit_year}, Venezuelans abroad sent home about **\${remittances.iloc[-1] / 1e9:.1f} billion** in remittances (World Bank). That is about {remit_share:.0%} of the value of all the oil the country pumped that year. That value is an upper bound on revenue, so the share of what the oil earned would be higher.
     """
     )
+    return remit_share, remit_year
 
 
 @app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    ## 5. The way back: how long would a recovery take?
+def _(mo, now_2013):
+    mo.md(f"""
+    ## 5. At the current pace, output regains its 2013 level around {now_2013:.0f}
     """)
 
 
 @app.cell
-def _(kbd, last_year, mo):
+def _(kbd, last_year, math, mo):
     growth = (kbd.iloc[-1] / kbd[2020]) ** (1 / (last_year - 2020)) - 1
+    now_2013 = last_year + math.log(kbd[2013] / kbd.iloc[-1]) / math.log(1 + growth)
+    now_peak = last_year + math.log(kbd[1997] / kbd.iloc[-1]) / math.log(1 + growth)
     pace = mo.ui.slider(1, 30, value=round(growth * 100), label="Yearly growth from now on (%)", show_value=True, full_width=True)
     mo.vstack(
         [
@@ -378,7 +383,7 @@ def _(kbd, last_year, mo):
             pace,
         ]
     )
-    return (pace,)
+    return growth, now_2013, now_peak, pace
 
 
 @app.cell
@@ -420,36 +425,32 @@ def _(T, alt, frame, hover_rule, kbd, last_year, math, pace, pd, show):
     )
     fig_recovery = frame(
         _target_rules + _target_text + _actual + _future + _reach_dots + _reach_text + _rule + _dot,
-        f"At {pace.value}% a year, output would regain its 2013 level around {reach_2013:.0f}"
-        if reach_2013 <= _end else f"At {pace.value}% a year, output would not regain its 2013 level before {_end}",
-        "Crude oil production, thousand barrels a day. Solid: actual. Dashed: if growth held at the rate you picked",
+        [f"At {pace.value}% a year, output would regain", f"its 2013 level around {reach_2013:.0f}"]
+        if reach_2013 <= _end else [f"At {pace.value}% a year, output would not regain", f"its 2013 level before {_end}"],
+        ["Crude oil production, thousand barrels a day.", "Solid: actual. Dashed: if growth held at the rate you picked"],
         height=320,
     )
     show(fig_recovery, "EIA via vzdata; projection is arithmetic, not a forecast")
 
 
 @app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    At its current pace of about 13% a year, production would get back to its 2013 level around **2033**, and to its 1997 peak around **2035**. Growth from a very low base is the easy part; keeping it up for a decade would likely need large investment in fields and refineries. These years are arithmetic from a constant growth rate, not a forecast.
-
-    Early figures for 2026 point to about 1 million barrels a day ([OilPrice](https://oilprice.com/Energy/Crude-Oil/Venezuelas-Oil-Production-Grows-at-a-Crucial-Time-Despite-Challenges.html)).
+def _(growth, mo, now_2013, now_peak, remit_share, remit_year):
+    mo.md(rf"""
+    At its current pace of about {growth:.0%} a year, production would get back to its 2013 level around **{now_2013:.0f}**, and to its 1997 peak around **{now_peak:.0f}**. These years are arithmetic from a constant growth rate, not a forecast. Early figures for 2026 point to about 1 million barrels a day ([OilPrice](https://oilprice.com/Energy/Crude-Oil/Venezuelas-Oil-Production-Grows-at-a-Crucial-Time-Despite-Challenges.html)).
 
     ## Conclusions
 
-    Venezuela still has the largest proven reserves on Earth. What paid for food and medicine was oil *pumped and sold*, and that fell by more than four fifths from its 1997 peak to its 2020 low. The state depended on one company for almost all its dollars, and that company's output collapsed.
+    Venezuela has the largest proven oil reserves on Earth, but the oil it pumped fell by more than four fifths from its 1997 peak to its 2020 low. PDVSA, the state oil company, is the government's largest revenue source ([EIA](https://www.eia.gov/international/analysis/country/VEN)).
 
-    The fall began before the PDVSA sanctions, and output kept falling while the oil price rose. The EIA names mismanagement and low prices as causes; how much the 2017 financial sanctions added is debated. The 2019 sanctions deepened a collapse that was already under way.
+    The fall began before the 2019 PDVSA sanctions, and output kept falling while the Brent price rose. The EIA names mismanagement and low prices as causes. This story does not measure how much the 2017 financial sanctions added. The 2019 sanctions deepened a collapse that was already under way.
 
-    The cost fell on people. Income per person fell by almost three quarters, and millions left. The money they send home is now worth about 18% of the value of the country's oil.
-
-    Even at today's growth rate, output would need until about 2033 to return to its 2013 level. Whether the people who left come back is a separate question.
+    Income per person fell by almost three quarters, and millions left. In {remit_year}, the money they sent home was worth about {remit_share:.0%} of the oil value, which is an upper bound on revenue. At today's growth rate, output would need until about {now_2013:.0f} to return to its 2013 level.
 
     ### Indicators to watch
 
-    - Output in 2026: whether EIA's annual crude figure confirms the roughly 1 million barrels a day reported so far. The charts update when `vzdata` refreshes its data.
-    - Where the oil money goes: higher output only helps people if the dollars reach the economy.
-    - Returns: whether the UNHCR count of Venezuelans abroad starts to fall. That would be the clearest sign that a recovery is real.
+    - Output in 2026: whether EIA's annual crude figure confirms the roughly 1 million barrels a day reported so far. The charts update when the [vzdata](https://github.com/rosyteran/venezuela-in-data) package refreshes its data.
+    - Where the dollars from oil go: higher output only helps people if the dollars reach the economy.
+    - People returning: whether the UNHCR count of Venezuelans abroad starts to fall.
     """)
 
 
@@ -459,10 +460,10 @@ def _(mo):
         {
             "Sources and caveats": mo.md(
                 r"""
-    - **Production:** EIA International, crude oil production, thousand barrels a day, downloaded and cleaned by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data). Values for 2008-2014 are round numbers (2,500, 2,510, 2,410) that look like estimates, so read that flat stretch as "about 2.5 million".
-    - **Oil value:** production × 365 × the yearly average Brent price (FRED `DCOILBRENTEU`, saved in this repo on 29 November 2026; 2026 is the average to 24 November). This is an **upper bound**, not revenue: Venezuela's heavy crude sells below Brent, part of the output is used at home, and joint-venture partners take a share. Use it for the size of the change, not the level.
-    - **Income:** World Bank GDP per person, constant 2015 US\$ (`NY.GDP.PCAP.KD`). Recent years are estimates, because Venezuela's official national accounts have large gaps ([IDB](https://publications.iadb.org/en/venezuela-still-upper-middle-income-country-estimating-gni-capita-2015-2021); page could not be re-checked in the November 2026 fact check).
-    - **People abroad:** UNHCR refugees, asylum seekers and "other people in need of international protection". That last category starts in 2018 and holds most of the total, so the series is charted from 2018 only. UNHCR's 2026 appeal uses a planning figure of about 7.9 million, a different measure from the 7.7 million population total charted here (planning figure not verified).
+    - **Production:** EIA International, crude oil production, thousand barrels a day, downloaded and cleaned by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data). Values for 2008-2014 are round numbers (2,500, 2,510, 2,410) that look like estimates, so read that flat stretch as "about 2.5 million barrels a day".
+    - **Oil value:** production × 365 × the yearly average Brent price (FRED `DCOILBRENTEU`, saved in the project repository on 29 November 2026; 2026 is the average to 24 November). This is an **upper bound**, not revenue (see section 4).
+    - **Income:** World Bank GDP per person, constant 2015 US\$ (`NY.GDP.PCAP.KD`). Recent years are estimates, because Venezuela's official national accounts have large gaps ([IDB](https://publications.iadb.org/en/venezuela-still-upper-middle-income-country-estimating-gni-capita-2015-2021)).
+    - **People abroad:** UNHCR refugees, asylum seekers and "other people in need of international protection". That last category starts in 2018 and holds most of the total, so the series is charted from 2018 only. UNHCR's 2026 appeal ([Global Appeal 2026](https://www.unhcr.org/sites/default/files/2025-12/Venezuela%20situation%20overview%20-%20Global%20Appeal%202026.pdf)) uses a planning figure of about 7.9 million, a different measure from the 7.7 million population total charted here (planning figure not verified).
     - **Remittances:** World Bank personal remittances received (`BX.TRF.PWKR.CD.DT`).
     - **Events:** the 2017 US financial sanctions and the January 2019 PDVSA sanctions are dated from the [research notes](https://github.com/rosyteran/venezuela-data-stories/blob/main/research_notes/Venezuela%20data%20story%20ideas/oil_gdp_corruption.md). The exact date of the 2017 order was not confirmed there. The PDVSA sanctions (28 January 2019, [US Treasury](https://home.treasury.gov/news/press-releases/sm594)) and the Chevron licence (26 November 2022, [US Treasury](https://home.treasury.gov/news/press-releases/jy1127)) are confirmed by Treasury press releases. The 2026 production figures come from secondary press.
     - **Indexed chart (section 3):** both lines are divided by their 2013 value, so they share one scale instead of two axes.
