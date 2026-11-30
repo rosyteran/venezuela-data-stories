@@ -91,7 +91,14 @@ Worked on 30 November 2026. DOJ pages were read in full through the Internet Arc
   - Marcelo Gutiérrez Acosta y Lara's charges were dismissed in Nov 2023.
   - Francisco Convit Guruceaga, Ralph Steinmann and Raúl Gorrín are fugitives. Gorrín is charged in separate cases (2018 and Oct 2024), not the Aug 2018 indictment.
   - Sources: [Stanford FCPA Clearinghouse](https://fcpa.stanford.edu/enforcement-action.html?id=721), case 18-cr-20685; DOJ and USAO releases. The story's wording ("several defendants pleaded guilty") stands.
-  - Next step: a docket check of 18-cr-20685 and 22-cr-20306 on CourtListener or PACER.
+  - Docket check, 30 Nov 2026, on CourtListener's RECAP copies of the PACER dockets (S.D. Fla.). It stopped partway, when the site asked for a human check.
+    - [Complaint, 1:18-mj-03119](https://www.courtlistener.com/?q=%22Convit+Guruceaga%22&type=r&court=flsd), 23 Jul 2018, names 8 defendants: Convit Guruceaga, Amparan Croquer, Urdaneta Aqui, Ortega, Hernández Frieri, Ramalho Gois, Krull, Gutiérrez Acosta y Lara.
+    - [1:18-cr-20685](https://www.courtlistener.com/docket/7704349/parties/united-states-v-guruceaga/), parties pages. Hernández Frieri: 46 months, terminated 4 May 2021. Ortega: 28 months, 17 May 2021. Urdaneta Aqui: 52 months, 21 Jun 2022. Gutiérrez Acosta y Lara: "Dismissed with Prejudice", 16 Nov 2023. Ramalho Gois: open, no disposition. Three more defendant entries are open; their names were not read.
+    - Krull, 1:18-cr-20682: terminated 29 Oct 2018, the DOJ sentencing date. His docket's disposition was not read.
+    - Ledo Nass, 1:23-cr-20089: 36 months, terminated 14 Jun 2023.
+    - Vuteff, 1:22-cr-20306: terminated 17 Dec 2024. The page shows "DISMISSED" for at least one count, but his sentence was not read. The 30 months comes from the USAO release only. One more defendant entry in that case (probably Steinmann) is open.
+    - Confirmed from dockets: 4 sentences (46, 28, 52 and 36 months), 1 dismissal and at least 5 open entries. Krull's 120 months and Vuteff's 30 still rest on DOJ releases. The total charged across all Money Flight cases is still unconfirmed: the docket count reached 10 named defendants across three cases, plus Krull.
+  - Next step, if needed: Vuteff's judgment and the names on the open 18-cr-20685 entries, read on PACER or with a CourtListener account.
 - **Andorra, PDVSA branch: still open.** No trial or verdict was found through November 2026.
   - About 29 people were summoned in Sep 2018 (Diari d'Andorra). Digital Andorra (11 Oct 2026) still describes one of them as "processat" since 2018.
   - The July 2025 BPA verdict concerns a different client.

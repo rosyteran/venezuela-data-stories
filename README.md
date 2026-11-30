@@ -1,6 +1,10 @@
 # Venezuela data stories
 
-Six data stories, in English and Spanish, on how economic mismanagement changed daily life in Venezuela. Each one is an interactive notebook that runs in your browser, draws its charts from public data (much of it collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data)) and cites every number to a source.
+Six data stories, in English and Spanish, on how economic mismanagement changed daily life in Venezuela. Each one is an interactive notebook that runs in your browser, draws its charts from public data (much of it downloaded by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data), a Python pipeline that fetches the official series) and cites every number to a source.
+
+Several series here exist nowhere else as free data: the street dollar rate, the minimum wage against the food basket, and the four 2018 inflation figures were typed in by hand from decrees and press reports, one source per row. Each story links its sources and fact checks below.
+
+Nothing to install: the stories run in the browser. Code is [MIT](LICENSE); text, charts and data are [CC BY 4.0](LICENSE-CC-BY-4.0).
 
 **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)** · **[Léalas en español →](https://rosyteran.github.io/venezuela-data-stories/es/)**
 
