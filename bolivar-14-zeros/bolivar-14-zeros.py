@@ -159,6 +159,7 @@ def _(
     last,
     math,
     mo,
+    money,
     tiles,
 ):
     # Check the headline before telling it: the three cuts must multiply to 10^14.
@@ -176,7 +177,7 @@ def _(
     tiles(
         [
             (f"${saved_2007:,.0f}", "1,000,000 bolívares at the end of 2007"),
-            ("1 billionth of a cent", f"the same savings, {last['date']:%B %Y}"),
+            (money(saved_now), f"the same savings, {last['date']:%B %Y}"),
             (f"{total_zeros} zeros", "removed from the currency, 2008-2021"),
             (f"{big_number(rise)}×", "rise in the price of a dollar since 2007"),
         ]
@@ -406,6 +407,11 @@ def _(T, alt, detected, frame, fx, hover_rule, math, pd, show):
     _undone = pd.DataFrame([{"day": _u["day"], "back": 5, "label": f"Undone after {_u['day']} days ({_u['date']:%b %Y})"}])
     _undone_dot = alt.Chart(_undone).mark_point(filled=True, size=120, color=T.series[0], stroke=T.surface, strokeWidth=2, opacity=1).encode(x=_x, y=_y)
     _undone_text = alt.Chart(_undone).mark_text(align="left", dx=10, dy=14, fontSize=12, fontWeight=600, color=T.text).encode(x=_x, y=_y, text="label:N")
+    # The day after the 2018 cut the official rate went from 2.48 to 59.85: a devaluation, not inflation.
+    _dev = _s18[_s18["day"] >= 1].iloc[0]
+    _deval = pd.DataFrame([{"day": _dev["day"], "back": _dev["back"], "label": f"{_dev['date']:%d %b %Y}: devaluation, +{_dev['back']:.1f} zeros in a day"}])
+    _deval_dot = alt.Chart(_deval).mark_point(filled=True, size=90, color=T.text_secondary, stroke=T.surface, strokeWidth=2, opacity=1).encode(x=_x, y=_y)
+    _deval_text = alt.Chart(_deval).mark_text(align="left", dx=10, dy=4, fontSize=11, color=T.text_secondary).encode(x=_x, y=_y, text="label:N")
     _now = pd.DataFrame([{"day": back_2021["day"], "back": back_2021["back"], "label": f"{back_2021['back']:.1f} of 6 back so far"}])
     _now_dot = alt.Chart(_now).mark_point(filled=True, size=120, color=T.series[1], stroke=T.surface, strokeWidth=2, opacity=1).encode(x=_x, y=_y)
     _now_text = alt.Chart(_now).mark_text(align="right", dx=-8, dy=-14, fontSize=12, fontWeight=600, color=T.text).encode(x=_x, y=_y, text="label:N")
@@ -417,9 +423,10 @@ def _(T, alt, detected, frame, fx, hover_rule, math, pd, show):
         x=_x, y=_y, color=_color, opacity=alt.condition(_pick, alt.value(1), alt.value(0))
     )
     fig_comeback = frame(
-        _target_rules + _target_text + _lines + _undone_dot + _undone_text + _now_dot + _now_text + _rule + _dots,
+        _target_rules + _target_text + _lines + _deval_dot + _deval_text + _undone_dot + _undone_text + _now_dot + _now_text + _rule + _dots,
         f"The 2018 cut was undone in {undone[2018]['day']} days",
-        "Zeros the price of a dollar has added back since each cut",
+        ["Zeros the price of a dollar has added back since each cut.",
+         f"The 2018 line includes the devaluation the day after the cut ({_dev['back']:.1f} zeros)"],
         height=320,
     )
     show(fig_comeback, "FRED series DEXVZUS via vzdata; cut dates found in the data")
@@ -434,7 +441,7 @@ def _(back_2018_2weeks, back_2021, fx, mo, undone):
 
     Inflation did the rest. Counted from the rate on the day of the cut, all five zeros were back in **{undone[2018]['day']} days**. On {undone[2018]['date']:%d %B %Y} a dollar cost {fx.set_index('date').loc[undone[2018]['date'], 'rate_reported']:,.0f} sovereign bolívares, more than the 248,210 bolívares fuertes of the day before the cut. Counted from the devalued rate of 59.85, about 3.7 zeros were back after two years and about 4.8 by September 2021, just before the next cut (FRED data, chart above).
 
-    The 2021 cut is being undone more slowly. About five years later, {back_2021['back']:.1f} of its six zeros are back. Inflation fell from hyperinflation to a few hundred percent a year, so the zeros return more slowly, but they still return.
+    The 2021 cut is being undone more slowly. About five years later, {back_2021['back']:.1f} of its six zeros are back. Inflation fell from hyperinflation to tens or hundreds of percent a year, so the zeros return more slowly, but they still return.
     """
     )
 
@@ -493,6 +500,8 @@ def _(mo):
     ### Savings calculator
 
     Pick a year and an amount. The calculator changes your dollars into bolívares at the end of that year, keeps them as cash with no interest, and converts them back at the official rate on each day since.
+
+    Before 2018 few people could buy or sell dollars at the official rate; most paid the much higher parallel rate. Treat the result as the loss at the government's own rate, not what a saver actually got.
     """)
 
 
@@ -602,9 +611,9 @@ def _(mo):
 
     People paid only in bolívares, such as pensioners and public employees, bore the loss.
 
-    ## 5. Venezuela's 14 zeros rank third among the nine cases shown
+    ## 5. Venezuela's 14 zeros are among the most on record
 
-    Zimbabwe removed 25 zeros in three cuts. Hungary in 1946 ended with a ratio of about 4 × 10<sup>29</sup> (a 4 followed by 29 zeros) old pengő per forint, the largest ratio shown. Venezuela removed more zeros than Germany in 1923.
+    Zimbabwe removed 25 zeros in three cuts. Hungary in 1946 ended with a ratio of about 4 × 10<sup>29</sup> (a 4 followed by 29 zeros) old pengő per forint, the largest ratio shown. Venezuela removed more zeros than Germany in 1923 and Brazil in 1986-94. Yugoslavia probably removed more than Venezuela (more than 20 zeros in 1990-94), but that total is my own arithmetic and no source confirms it, so it is not in the chart.
     """)
 
 
@@ -612,11 +621,13 @@ def _(mo):
 def _(T, alt, frame, pd, show, total_zeros):
     # Hand-entered from the research notes. Source: Wikipedia "Redenomination" (secondary), Zimbabwe
     # confirmed by Wikipedia "Hyperinflation in Zimbabwe". Hungary's 4e29 is a theoretical ratio.
+    # Brazil: 1,000 x 1,000 x 1,000 x 2,750 (1986, 1989, 1993, 1994), from the central bank (BCB) via the first fact check.
     zeros_by_country = pd.DataFrame(
         [
             ("Hungary (1946)", 29.6, "1 cut, theoretical ratio"),
             ("Zimbabwe (2006-09)", 25, "3 cuts"),
             ("Venezuela (2008-21)", 14, "3 cuts"),
+            ("Brazil (1986-94)", 12.4, "4 cuts"),
             ("Germany (1923)", 12, "1 cut"),
             ("Argentina (1983-92)", 11, "3 cuts"),
             ("Peru (1985-91)", 9, "2 cuts"),
@@ -640,11 +651,11 @@ def _(T, alt, frame, pd, show, total_zeros):
     _text = alt.Chart(zeros_by_country).mark_text(align="left", dx=6, fontSize=11, color=T.text).encode(x=_x, y=_y, text="label:N")
     fig_world = frame(
         _bars + _text,
-        "Venezuela's 14 zeros rank third among nine cases",
-        "Zeros removed from the currency. Not shown: Brazil (about 12, 1986-94) and Yugoslavia (more than 20, 1990-94, my calculation)",
-        height=300,
+        "Venezuela's 14 zeros: among the most on record",
+        "Zeros removed from the currency, selected cases. Not shown: Yugoslavia (more than 20, 1990-94, my unconfirmed arithmetic)",
+        height=330,
     )
-    show(fig_world, 'Wikipedia, "Redenomination" and "Hyperinflation in Zimbabwe" (secondary sources)')
+    show(fig_world, 'Wikipedia, "Redenomination" and "Hyperinflation in Zimbabwe" (secondary sources); Brazil from its central bank (BCB)')
 
 
 @app.cell(hide_code=True)
@@ -696,7 +707,7 @@ def _(mo, retrieved):
     - **Gap in the BCV data.** The BCV stopped publishing inflation data for several years (sources date the gap from 2015 or 2016) and released it only in May 2019.
     - **Series used.** The chart uses the IMF WEO series as downloaded by `vzdata` (65,374% for 2018, an annual average). Older IMF vintages differ widely: the October 2018 WEO projected 1.37 million%. The BCV and National Assembly figures are December over December.
     - **Secondary and unfetched sources.** Several numbers come from news articles or Wikipedia rather than primary documents. The original pages could not be fetched for these figures: the Bloomberg August 2018 article, the UNHCR and Colombia migration figures and the NPR article on Turkey.
-    - **Hand-entered comparisons.** The zeros-by-country chart uses ratios from Wikipedia's "Redenomination" page. Germany's total counts the single 1923 cut. Argentina and Peru are sums of their cuts.
+    - **Hand-entered comparisons.** The zeros-by-country chart uses ratios from Wikipedia's "Redenomination" page. Germany's total counts the single 1923 cut. Argentina, Peru and Brazil are sums of their cuts. Brazil's ratios come from its central bank ([BCB](https://bcb.gov.br/ingles/museu-espacos/refmone-i.asp?frame=1)).
     - **Research notes and fact check.** The notes with every URL are in [research_notes](https://github.com/rosyteran/venezuela-data-stories/tree/main/research_notes). The fact checks are in [first check](https://github.com/rosyteran/venezuela-data-stories/blob/main/reports/Bol%C3%ADvar%20story%20fact%20check.md) and the second check, [part 1](https://github.com/rosyteran/venezuela-data-stories/blob/main/research_notes/Story%20fact%20check%20November%202026/bolivar_part1.md) and [part 2](https://github.com/rosyteran/venezuela-data-stories/blob/main/research_notes/Story%20fact%20check%20November%202026/bolivar_part2.md).
     """
             )

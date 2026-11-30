@@ -30,7 +30,7 @@ A cut, or redenomination, removes zeros from the currency. Venezuela cut 3 zeros
 | | | |
 |---|---|---|
 | [<img src="bolivar-14-zeros/charts/01-cumulative-zeros.png" width="260" alt="Zeros removed: 3 in 2008, 5 in 2018, 6 in 2021">](bolivar-14-zeros/charts/01-cumulative-zeros.png)<br>1. Each cut was bigger, and came sooner | [<img src="bolivar-14-zeros/charts/02-dollar-in-old-bolivares.png" width="260" alt="A dollar cost 43 trillion times more bolívares of 2007 by 2026">](bolivar-14-zeros/charts/02-dollar-in-old-bolivares.png)<br>2. What one US dollar cost in bolívares | [<img src="bolivar-14-zeros/charts/03-zeros-comeback.png" width="260" alt="The 2018 cut was undone in 709 days">](bolivar-14-zeros/charts/03-zeros-comeback.png)<br>3. The zeros came back |
-| [<img src="bolivar-14-zeros/charts/04-inflation-and-cuts.png" width="260" alt="Every cut came during high inflation">](bolivar-14-zeros/charts/04-inflation-and-cuts.png)<br>4. Every cut came during high inflation | [<img src="bolivar-14-zeros/charts/05-savings-1m-bolivares.png" width="260" alt="$1,000 saved in bolívares in 2007 is worth 1/427 million of a cent today">](bolivar-14-zeros/charts/05-savings-1m-bolivares.png)<br>5. What 1,000,000 bolívares saved in 2007 is worth | [<img src="bolivar-14-zeros/charts/06-zeros-by-country.png" width="260" alt="Venezuela's 14 zeros rank third among nine cases">](bolivar-14-zeros/charts/06-zeros-by-country.png)<br>6. Venezuela's 14 zeros among selected currency cuts |
+| [<img src="bolivar-14-zeros/charts/04-inflation-and-cuts.png" width="260" alt="Every cut came during high inflation">](bolivar-14-zeros/charts/04-inflation-and-cuts.png)<br>4. Every cut came during high inflation | [<img src="bolivar-14-zeros/charts/05-savings-1m-bolivares.png" width="260" alt="$1,000 saved in bolívares in 2007 is worth 1/427 million of a cent today">](bolivar-14-zeros/charts/05-savings-1m-bolivares.png)<br>5. What 1,000,000 bolívares saved in 2007 is worth | [<img src="bolivar-14-zeros/charts/06-zeros-by-country.png" width="260" alt="Venezuela's 14 zeros: among the most on record">](bolivar-14-zeros/charts/06-zeros-by-country.png)<br>6. Venezuela's 14 zeros among selected currency cuts |
 
 **Behind the story:** [research report](reports/Bol%C3%ADvar%20redenominations%2014%20zeros.md) with a source for every number, its [research notes](research_notes/Bol%C3%ADvar%20redenominations%2014%20zeros/), and a [fact check](reports/Bol%C3%ADvar%20story%20fact%20check.md) that re-checked every claim and lists the few figures that could not be verified.
 
@@ -43,21 +43,21 @@ A cut, or redenomination, removes zeros from the currency. Venezuela cut 3 zeros
 
 Venezuela has the largest proven oil reserves in the world. In 2013 the oil it pumped was worth about $99 billion a year at world prices. By 2020 it was worth about $8 billion. The story follows the chain from oil to money to people.
 
-![Oil value and income fell from 2014; the number abroad rose from 2017](oil-collapse/charts/03-oil-money-income-people.png)
+![Oil and GDP fell from 2014; 3.1 million lived abroad by 2018](oil-collapse/charts/03-oil-money-income-people.png)
 
 **Key findings**
 
 - Just over half (51%) of the 2013-2020 fall in output came before the January 2019 US sanctions on PDVSA, the state oil company.
 - From 2016 to 2018 the Brent oil price rose 63%, but Venezuela's output fell 34%. Output fell much further than price rose.
-- Between 2013 and 2020 the value of Venezuela's oil fell about 92%, and income per person fell about 73%, to its lowest level since the World Bank series began in 1960.
+- Between 2013 and 2020 the value of Venezuela's oil fell about 92%, and GDP per person fell about 73%, to its lowest level since the World Bank series began in 1960.
 - By 2026 UNHCR counted about 7.7 million Venezuelans abroad. In 2025 they sent home $4.3 billion, about 18% of the value of the country's oil output that year.
-- Output has grown about 13% a year since 2020. At that pace it would return to its 2013 level only around 2033.
+- Output has grown about 13% a year since 2020. At that pace it would return to its 2013 level only around 2033. If it kept adding the same barrels each year instead (89,000 barrels a day), it would take until about 2042.
 
 **All charts** (click to open full size)
 
 | | | |
 |---|---|---|
-| [<img src="oil-collapse/charts/01-fifty-years-of-oil.png" width="260" alt="Venezuela's oil output has fallen twice since 1973">](oil-collapse/charts/01-fifty-years-of-oil.png)<br>1. Fifty years of Venezuelan oil | [<img src="oil-collapse/charts/02-price-vs-output.png" width="260" alt="When prices recovered, Venezuela's oil did not">](oil-collapse/charts/02-price-vs-output.png)<br>2. When prices recovered, Venezuela's oil did not | [<img src="oil-collapse/charts/03-oil-money-income-people.png" width="260" alt="Oil value and income fell from 2014; the number abroad rose from 2017">](oil-collapse/charts/03-oil-money-income-people.png)<br>3. First the oil money went, then income, then people |
+| [<img src="oil-collapse/charts/01-fifty-years-of-oil.png" width="260" alt="Venezuela's oil output has fallen twice since 1973">](oil-collapse/charts/01-fifty-years-of-oil.png)<br>1. Fifty years of Venezuelan oil | [<img src="oil-collapse/charts/02-price-vs-output.png" width="260" alt="When prices recovered, Venezuela's oil did not">](oil-collapse/charts/02-price-vs-output.png)<br>2. When prices recovered, Venezuela's oil did not | [<img src="oil-collapse/charts/03-oil-money-income-people.png" width="260" alt="Oil and GDP fell from 2014; 3.1 million lived abroad by 2018">](oil-collapse/charts/03-oil-money-income-people.png)<br>3. Oil value and GDP fell, and people left |
 
 **Behind the story:** the [research notes](research_notes/Venezuela%20data%20story%20ideas/oil_gdp_corruption.md) on oil, GDP and corruption.
 
@@ -83,7 +83,7 @@ Every month CENDAS-FVM, the research centre of Venezuela's teachers' federation,
 
 | | | |
 |---|---|---|
-| [<img src="wage-vs-basket/charts/01-wages-needed.png" width="260" alt="Feeding a family took 2.2 minimum wages. Now it takes 5,040">](wage-vs-basket/charts/01-wages-needed.png)<br>1. Two paychecks, then five thousand | [<img src="wage-vs-basket/charts/02-every-raise-melted.png" width="260" alt="Half gone in 66 days: 9 of 14 raises melted before the next one came">](wage-vs-basket/charts/02-every-raise-melted.png)<br>2. Raises with a half-life | [<img src="wage-vs-basket/charts/03-paid-in-bonuses.png" width="260" alt="Even with every bonus, a month's pay buys 32% of a family's food (Oct 2026)">](wage-vs-basket/charts/03-paid-in-bonuses.png)<br>3. A wage in name only |
+| [<img src="wage-vs-basket/charts/01-wages-needed.png" width="260" alt="Feeding a family took 2.2 minimum wages. Now it takes 5,040">](wage-vs-basket/charts/01-wages-needed.png)<br>1. Two paychecks, then five thousand | [<img src="wage-vs-basket/charts/02-every-raise-melted.png" width="260" alt="9 of 14 raises lost half their dollar value before the next one; those took a median of 66 days">](wage-vs-basket/charts/02-every-raise-melted.png)<br>2. Raises with a half-life | [<img src="wage-vs-basket/charts/03-paid-in-bonuses.png" width="260" alt="Even with every bonus, a month's pay buys 32% of a family's food (Oct 2026)">](wage-vs-basket/charts/03-paid-in-bonuses.png)<br>3. A wage in name only |
 
 **Behind the story:** a [fact check](research_notes/Story%20fact%20check%20November%202026/wage_story.md) that re-opened the source of every row and claim, with the [per-fact evidence](research_notes/Story%20fact%20check%20November%202026/wage_story_evidence/).
 
