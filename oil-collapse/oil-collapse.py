@@ -309,9 +309,9 @@ def _(mo):
 @app.cell
 def _(T, alt, frame, gdp_pc, last_year, low_gdp, oil_value, pd, people, show):
     _panels = [
-        ("Oil money: value of output, US$ billions", oil_value.loc[2005:], lambda v: f"${v:,.0f} billion", (2013, 2020, last_year)),
-        ("Income per person: GDP per person, 2015 US$", gdp_pc.loc[2005:], lambda v: f"${v:,.0f} a year", (2013, low_gdp, int(gdp_pc.index[-1]))),
-        ("People abroad: millions (UNHCR, from 2018)", people.loc[2018:] / 1e6, lambda v: f"{v:.1f} million", (2018, int(people.index[-1]))),
+        ("Oil money (US$ billions)", oil_value.loc[2005:], lambda v: f"${v:,.0f} billion", (2013, 2020, last_year)),
+        ("Income per person (2015 US$)", gdp_pc.loc[2005:], lambda v: f"${v:,.0f} a year", (2013, low_gdp, int(gdp_pc.index[-1]))),
+        ("People abroad (millions)", people.loc[2018:] / 1e6, lambda v: f"{v:.1f} million", (2018, int(people.index[-1]))),
     ]
     _rows = []
     for _title, _s, _fmt, _keys in _panels:
@@ -336,11 +336,11 @@ def _(T, alt, frame, gdp_pc, last_year, low_gdp, oil_value, pd, people, show):
             opacity=alt.condition(_pick, alt.value(1), alt.value(0))
         ),
         data=chain,
-    ).properties(width=250, height=220)
+    ).properties(width=155, height=220)
     fig_chain = frame(
         _layers.facet(column=alt.Column("panel:N", sort=[p[0] for p in _panels], title=None)).resolve_scale(y="independent"),
         "First the oil money went, then income, then people",
-        "Venezuela, 2005–2026",
+        "Venezuela, 2005–2026. Oil money: output × Brent price. People abroad: UNHCR, from 2018",
         height=None,
     )
     show(fig_chain, "EIA and FRED (oil value at the Brent price); World Bank NY.GDP.PCAP.KD; UNHCR. Via vzdata")
