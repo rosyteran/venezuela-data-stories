@@ -16,7 +16,7 @@ def _(mo):
     mo.md(r"""
     # The most oil on Earth, and almost none of it pumped
 
-    *After 2013 the value of the oil Venezuela pumped fell by more than 90%, income per person fell by almost three quarters, and millions of Venezuelans left. Data, 1973-2026.*
+    *After 2013 the value of the oil Venezuela pumped fell by more than 90%, GDP per person fell by almost three quarters, and millions of Venezuelans left. Data, 1973-2026.*
     """)
 
 
@@ -145,7 +145,7 @@ def _(gdp_pc, mo, oil_value, people, tiles):
         [
             ("303 billion barrels", "proven reserves in 2023, the largest in the world"),
             (f"${oil_value[2013]:.0f}bn → ${oil_value[2020]:.0f}bn", "oil value, 2013 → 2020"),
-            (f"−{gdp_drop:.0%}", f"income per person, 2013 → {low_gdp}"),
+            (f"−{gdp_drop:.0%}", f"GDP per person, 2013 → {low_gdp}"),
             (f"{people.iloc[-1] / 1e6:.1f} million", f"Venezuelans abroad, {int(people.index[-1])}"),
         ]
     )
@@ -156,6 +156,8 @@ def _(gdp_pc, mo, oil_value, people, tiles):
 def _(mo):
     mo.md(r"""
     Venezuela sits on about **303 billion barrels** of proven oil reserves (2023), the largest in the world and roughly 17% of the global total ([US Energy Information Administration, EIA](https://www.eia.gov/international/analysis/country/VEN)). Oil was almost all of what the country sold abroad: nearly 96% of its exports in 2013 ([Statista](https://www.statista.com/statistics/1241042/venezuela-petroleum-industry-share-exports/)).
+
+    "GDP per person" is the World Bank's gross domestic product divided by the population, in 2015 dollars: the usual stand-in for average income.
 
     "Oil value", in the second tile above, is the oil Venezuela pumped, priced at the Brent price, the world benchmark price for crude oil. Section 4 explains why it is an upper bound on revenue.
     """)
@@ -250,10 +252,10 @@ def _(T, alt, frame, kbd, show):
 
 
 @app.cell
-def _(before, kbd, mo, share_before):
+def _(before, brent, kbd, mo, share_before):
     mo.md(
         rf"""
-    From 2013 to 2018, before the sanctions on PDVSA in January 2019, production fell from {kbd[2013]:,.0f} to {kbd[2018]:,.0f} thousand barrels a day, down **{before / kbd[2013]:.0%}**. That fall was **{share_before:.0%}**, just over half, of everything lost between 2013 and 2020. The 2013-2018 years include the 2017 US financial sanctions. The sanctions then deepened the fall: output dropped by {1 - kbd[2019] / kbd[2018]:.0%} in 2019 and {1 - kbd[2020] / kbd[2019]:.0%} in 2020.
+    From 2013 to 2018, before the sanctions on PDVSA in January 2019, production fell from {kbd[2013]:,.0f} to {kbd[2018]:,.0f} thousand barrels a day, down **{before / kbd[2013]:.0%}** (the 2013 figure is an EIA estimate; see Sources and caveats). That fall was **{share_before:.0%}**, just over half, of everything lost between 2013 and 2020. The 2013-2018 years include the 2017 US financial sanctions. After the PDVSA sanctions output fell faster: by {1 - kbd[2019] / kbd[2018]:.0%} in 2019 and {1 - kbd[2020] / kbd[2019]:.0%} in 2020. Those years had other shocks too. In 2020 the COVID-19 pandemic cut world demand for oil and Brent averaged \${brent[2020]:.0f} a barrel, against \${brent[2018]:.0f} in 2018. This data cannot separate the effect of the sanctions from those shocks.
 
     The chart in section 1 marks the 2017 US financial sanctions and does not measure their effect on output.
     """
@@ -317,9 +319,9 @@ def _(mo, output_fall, price_rise):
     mo.md(rf"""
     In the shaded years, 2016 to 2018, the Brent price rose by about {price_rise:.0%} while Venezuela's output fell by about {output_fall:.0%}, so the price does not explain the whole fall. The EIA points to mismanagement at PDVSA as well as low prices ([EIA, 2018](https://www.eia.gov/todayinenergy/detail.php?id=35312)).
 
-    ## 4. Oil value and income fell, and people left
+    ## 4. Oil value and GDP fell, and people left
 
-    The three panels show the oil value, income per person, and the number of Venezuelans living abroad, as counted by UNHCR, the UN refugee agency. Hover or tap one panel to see the same year in all three.
+    The three panels show the oil value, GDP per person, and the number of Venezuelans living abroad, as counted by UNHCR, the UN refugee agency. Hover or tap one panel to see the same year in all three.
     """)
 
 
@@ -327,7 +329,7 @@ def _(mo, output_fall, price_rise):
 def _(T, alt, frame, gdp_pc, last_year, low_gdp, oil_value, pd, people, show):
     _panels = [
         ("Oil value (US$ billions)", oil_value.loc[2005:], lambda v: f"${v:,.0f} billion", (2013, 2020, last_year)),
-        ("Income per person (2015 US$)", gdp_pc.loc[2005:], lambda v: f"${v:,.0f} a year", (2013, low_gdp, int(gdp_pc.index[-1]))),
+        ("GDP per person (2015 US$)", gdp_pc.loc[2005:], lambda v: f"${v:,.0f} a year", (2013, low_gdp, int(gdp_pc.index[-1]))),
         ("People abroad (millions)", people.loc[2018:] / 1e6, lambda v: f"{v:.1f} million", (2018, int(people.index[-1]))),
     ]
     _rows = []
@@ -357,7 +359,7 @@ def _(T, alt, frame, gdp_pc, last_year, low_gdp, oil_value, pd, people, show):
     ).properties(width=155, height=220)
     fig_chain = frame(
         _layers.facet(column=alt.Column("panel:N", sort=[p[0] for p in _panels], title=None)).resolve_scale(y="independent"),
-        ["Oil value and income fell from 2014;", "the number abroad rose from 2017"],
+        ["Oil and GDP fell from 2014;", f"{people[2018] / 1e6:.1f} million lived abroad by 2018"],
         ["Venezuela, 2005-2026. Oil value: output × Brent price.", "People abroad: UNHCR, from 2018"],
         height=None,
     )
@@ -368,13 +370,15 @@ def _(T, alt, frame, gdp_pc, last_year, low_gdp, oil_value, pd, people, show):
 def _(gdp_drop, gdp_pc, low_gdp, mo, oil_drop, oil_value, people, remittances):
     remit_year = int(remittances.index[-1])
     remit_share = remittances.iloc[-1] / 1e9 / oil_value[remit_year]
+    _drops = oil_value.loc[2013:].diff()
+    _drop_year = int(_drops.idxmin())
     mo.md(
         rf"""
     Between 2013 and 2020 the oil value fell by about **{oil_drop:.0%}**. This value prices every barrel pumped at the Brent price, so it is an upper bound on revenue: Venezuela's heavy crude sells below Brent, part of the output is used at home, and joint-venture partners take a share. Use it for the size of the change, not the level.
 
-    Over the same years, income per person fell by about **{gdp_drop:.0%}**, to about \${gdp_pc[low_gdp]:,.0f} a year, the lowest in the World Bank's series, which starts in 1960. The figures are in 2015 dollars, which adjusts for inflation. And people left: by {int(people.index[-1])} UNHCR counted about **{people.iloc[-1] / 1e6:.1f} million** Venezuelans abroad.
+    Over the same years, GDP per person fell by about **{gdp_drop:.0%}**, to about \${gdp_pc[low_gdp]:,.0f} a year, the lowest in the World Bank's series, which starts in 1960. The figures are in 2015 dollars, which adjusts for inflation. And people left: by {int(people.index[-1])} UNHCR counted about **{people.iloc[-1] / 1e6:.1f} million** Venezuelans abroad.
 
-    The timing lines up: oil value and income per person both began to fall in 2014, the oil value fell furthest in 2015, and UNHCR's count of Venezuelans abroad began its steep rise from 2017. A chart cannot prove that one caused the next. Oil made up nearly 96% of Venezuela's exports in 2013, and by 2020 almost all of that value was gone. The bolívar, the national currency, collapsed as inflation took off (see the bolívar story, [Fourteen zeros](../bolivar-14-zeros/)).
+    The timing lines up: oil value and GDP per person both began to fall in 2014, and the oil value had its largest one-year drop in dollars in {_drop_year} (−\${-_drops[_drop_year]:.0f} billion). UNHCR's count in its current form starts in 2018, when it already held about {people[2018] / 1e6:.1f} million Venezuelans abroad, so it cannot show the year the departures began. A chart cannot prove that one caused the next. Oil made up nearly 96% of Venezuela's exports in 2013, and by 2020 almost all of that value was gone. The bolívar, the national currency, collapsed as inflation took off (see the bolívar story, [Fourteen zeros](../bolivar-14-zeros/)).
 
     In {remit_year}, Venezuelans abroad sent home about **\${remittances.iloc[-1] / 1e9:.1f} billion** in remittances (World Bank). That is about {remit_share:.0%} of the value of all the oil the country pumped that year. That value is an upper bound on revenue, so the share of what the oil earned would be higher.
     """
@@ -383,9 +387,9 @@ def _(gdp_drop, gdp_pc, low_gdp, mo, oil_drop, oil_value, people, remittances):
 
 
 @app.cell(hide_code=True)
-def _(mo, now_2013):
+def _(growth, mo, now_2013):
     mo.md(f"""
-    ## 5. At the current pace, output regains its 2013 level around {now_2013:.0f}
+    ## 5. At {growth:.0%} a year, output would regain its 2013 level around {now_2013:.0f}
     """)
 
 
@@ -394,6 +398,9 @@ def _(kbd, last_year, math, mo):
     growth = (kbd.iloc[-1] / kbd[2020]) ** (1 / (last_year - 2020)) - 1
     now_2013 = last_year + math.log(kbd[2013] / kbd.iloc[-1]) / math.log(1 + growth)
     now_peak = last_year + math.log(kbd[1997] / kbd.iloc[-1]) / math.log(1 + growth)
+    # A second, slower scenario: the same barrels added every year instead of the same percentage.
+    gain = (kbd.iloc[-1] - kbd[2020]) / (last_year - 2020)
+    linear_2013 = last_year + (kbd[2013] - kbd.iloc[-1]) / gain
     pace = mo.ui.slider(1, 30, value=round(growth * 100), label="Yearly growth from now on (%)", show_value=True, full_width=True)
     mo.vstack(
         [
@@ -404,11 +411,11 @@ def _(kbd, last_year, math, mo):
             pace,
         ]
     )
-    return growth, now_2013, now_peak, pace
+    return gain, growth, linear_2013, now_2013, now_peak, pace
 
 
 @app.cell
-def _(T, alt, frame, hover_rule, kbd, last_year, math, pace, pd, show):
+def _(T, alt, frame, gain, hover_rule, kbd, last_year, math, pace, pd, show):
     def year_at(target, rate):
         return last_year + math.log(target / kbd.iloc[-1]) / math.log(1 + rate)
 
@@ -429,6 +436,9 @@ def _(T, alt, frame, hover_rule, kbd, last_year, math, pace, pd, show):
     _y = alt.Y("kbd:Q", title="Thousand barrels a day", scale=alt.Scale(domain=[0, 3700]), axis=alt.Axis(format=",.0f"))
     _actual = alt.Chart(_hist).mark_line(color=T.series[0], strokeWidth=2.5).encode(x=_x, y=_y)
     _future = alt.Chart(_proj).mark_line(color=T.series[1], strokeWidth=2.5, strokeDash=[5, 4], clip=True).encode(x=_x, y=_y)
+    _lin = pd.DataFrame({"year": range(last_year, _end + 1)})
+    _lin["kbd"] = kbd.iloc[-1] + gain * (_lin["year"] - last_year)
+    _linear = alt.Chart(_lin).mark_line(color=T.text_secondary, strokeWidth=2, strokeDash=[1, 3], clip=True).encode(x=_x, y=_y)
     _targets = pd.DataFrame(
         [{"kbd": kbd[2013], "label": f"2013 level: {kbd[2013]:,.0f}", "year": reach_2013, "when": f"about {reach_2013:.0f}"},
          {"kbd": kbd[1997], "label": f"1997 peak: {kbd[1997]:,.0f}", "year": reach_peak, "when": f"about {reach_peak:.0f}"}]
@@ -445,27 +455,28 @@ def _(T, alt, frame, hover_rule, kbd, last_year, math, pace, pd, show):
         x=_x, y=_y, opacity=alt.condition(_pick, alt.value(1), alt.value(0))
     )
     fig_recovery = frame(
-        _target_rules + _target_text + _actual + _future + _reach_dots + _reach_text + _rule + _dot,
+        _target_rules + _target_text + _actual + _linear + _future + _reach_dots + _reach_text + _rule + _dot,
         [f"At {pace.value}% a year, output would regain", f"its 2013 level around {reach_2013:.0f}"]
         if reach_2013 <= _end else [f"At {pace.value}% a year, output would not regain", f"its 2013 level before {_end}"],
-        ["Crude oil production, thousand barrels a day.", "Solid: actual. Dashed: if growth held at the rate you picked"],
+        ["Crude oil production, thousand barrels a day.", "Solid: actual. Dashed: if growth held at the rate you picked.",
+         f"Dotted: if output kept adding {gain:,.0f} thousand barrels a day each year"],
         height=320,
     )
     show(fig_recovery, "EIA via vzdata; projection is arithmetic, not a forecast")
 
 
 @app.cell(hide_code=True)
-def _(growth, mo, now_2013, now_peak, remit_share, remit_year):
+def _(gain, growth, linear_2013, mo, now_2013, now_peak, remit_share, remit_year):
     mo.md(rf"""
-    At its current pace of about {growth:.0%} a year, production would get back to its 2013 level around **{now_2013:.0f}**, and to its 1997 peak around **{now_peak:.0f}**. These years are arithmetic from a constant growth rate, not a forecast. Early figures for 2026 point to about 1 million barrels a day ([OilPrice](https://oilprice.com/Energy/Crude-Oil/Venezuelas-Oil-Production-Grows-at-a-Crucial-Time-Despite-Challenges.html)).
+    At its current pace of about {growth:.0%} a year, production would get back to its 2013 level around **{now_2013:.0f}**, and to its 1997 peak around **{now_peak:.0f}**. Growth measured from the 2020 low is flattered by that low starting point. If output instead kept adding the same {gain:,.0f} thousand barrels a day each year, its average since 2020, it would reach the 2013 level only around **{linear_2013:.0f}** (dotted line). These years are arithmetic from a constant growth rate, not a forecast. Early figures for 2026 point to about 1 million barrels a day ([OilPrice](https://oilprice.com/Energy/Crude-Oil/Venezuelas-Oil-Production-Grows-at-a-Crucial-Time-Despite-Challenges.html)).
 
     ## Conclusions
 
     Venezuela has the largest proven oil reserves on Earth, but the oil it pumped fell by more than four fifths from its 1997 peak to its 2020 low. PDVSA, the state oil company, is the government's largest revenue source ([EIA](https://www.eia.gov/international/analysis/country/VEN)).
 
-    The fall began before the 2019 PDVSA sanctions, and output kept falling while the Brent price rose. The EIA names mismanagement and low prices as causes. This story does not measure how much the 2017 financial sanctions added. The 2019 sanctions deepened a collapse that was already under way.
+    The fall began before the 2019 PDVSA sanctions, and output kept falling while the Brent price rose. The EIA names mismanagement and low prices as causes. This story does not measure how much the 2017 financial sanctions added. Output fell faster after the 2019 sanctions, in years that also brought COVID-19 and a price crash.
 
-    Income per person fell by almost three quarters, and millions left. In {remit_year}, the money they sent home was worth about {remit_share:.0%} of the oil value, which is an upper bound on revenue. At today's growth rate, output would need until about {now_2013:.0f} to return to its 2013 level.
+    GDP per person fell by almost three quarters, and millions left. In {remit_year}, the money they sent home was worth about {remit_share:.0%} of the oil value, which is an upper bound on revenue. At today's growth rate, output would need until about {now_2013:.0f} to return to its 2013 level, or until about {linear_2013:.0f} if it only kept adding the same barrels each year.
 
     ### Indicators to watch
 
@@ -483,8 +494,8 @@ def _(mo):
                 r"""
     - **Production:** EIA International, crude oil production, thousand barrels a day, downloaded and cleaned by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data). Values for 2008-2014 are round numbers (2,500, 2,510, 2,410) that look like estimates, so read that flat stretch as "about 2.5 million barrels a day".
     - **Oil value:** production × 365 × the yearly average Brent price (FRED `DCOILBRENTEU`, saved in the project repository on 29 November 2026; 2026 is the average to 24 November). This is an **upper bound**, not revenue (see section 4).
-    - **Income:** World Bank GDP per person, constant 2015 US\$ (`NY.GDP.PCAP.KD`). Recent years are estimates, because Venezuela's official national accounts have large gaps ([IDB](https://publications.iadb.org/en/venezuela-still-upper-middle-income-country-estimating-gni-capita-2015-2021)).
-    - **People abroad:** UNHCR refugees, asylum seekers and "other people in need of international protection". That last category starts in 2018 and holds most of the total, so the series is charted from 2018 only. UNHCR's 2026 appeal ([Global Appeal 2026](https://www.unhcr.org/sites/default/files/2025-12/Venezuela%20situation%20overview%20-%20Global%20Appeal%202026.pdf)) uses a planning figure of about 7.9 million, a different measure from the 7.7 million population total charted here (planning figure not verified).
+    - **GDP per person:** World Bank GDP per person, constant 2015 US\$ (`NY.GDP.PCAP.KD`). Recent years are estimates, because Venezuela's official national accounts have large gaps ([IDB](https://publications.iadb.org/en/venezuela-still-upper-middle-income-country-estimating-gni-capita-2015-2021)).
+    - **People abroad:** UNHCR refugees, asylum seekers and "other people in need of international protection". That last category starts in 2018 and holds most of the total, so the series is charted from 2018 only. The jump from about 0.16 million in 2017 to 3.1 million in 2018 is that change of category, not a one-year exodus. UNHCR's 2026 appeal ([Global Appeal 2026](https://www.unhcr.org/sites/default/files/2025-12/Venezuela%20situation%20overview%20-%20Global%20Appeal%202026.pdf)) uses a planning figure of about 7.9 million, a different measure from the 7.7 million population total charted here (planning figure not verified).
     - **Remittances:** World Bank personal remittances received (`BX.TRF.PWKR.CD.DT`).
     - **Events:** the 2017 US financial sanctions and the January 2019 PDVSA sanctions are dated from the [research notes](https://github.com/rosyteran/venezuela-data-stories/blob/main/research_notes/Venezuela%20data%20story%20ideas/oil_gdp_corruption.md). The exact date of the 2017 order was not confirmed there. The PDVSA sanctions (28 January 2019, [US Treasury](https://home.treasury.gov/news/press-releases/sm594)) and the Chevron licence (26 November 2022, [US Treasury](https://home.treasury.gov/news/press-releases/jy1127)) are confirmed by Treasury press releases. The 2026 production figures come from secondary press.
     - **Indexed chart (section 3):** both lines are divided by their 2013 value, so they share one scale instead of two axes.

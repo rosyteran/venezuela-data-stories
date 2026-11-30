@@ -61,7 +61,7 @@ async def _(mo):
         is_usd = _d["food_bonus_currency"].eq("USD")
         food = (_d["food_bonus"] * _d["food_bonus_currency"].map(OLD)).where(~is_usd, _d["food_bonus"] * _d["rate_old_bolivares"])
         public = _d["public_sector_bonus_usd"].fillna(0) * _d["rate_old_bolivares"]
-        return pd.DataFrame({"base_old": base, "total_old": base + food + public, "rate_old": _d["rate_old_bolivares"]})
+        return pd.DataFrame({"base_old": base, "food_old": base + food, "total_old": base + food + public, "rate_old": _d["rate_old_bolivares"]})
 
 
     # Each basket month against the decree in force on the last day of that month.
@@ -71,7 +71,10 @@ async def _(mo):
     # When CENDAS gave only a dollar figure, compare in dollars at the official rate instead.
     _basket_old = basket["basket_old"].fillna(basket["basket_usd"] * basket["rate_old"])
     basket["wages_base"] = _basket_old / basket["base_old"]
-    basket["wages_total"] = _basket_old / basket["total_old"]
+    # Two bonus lines, because they describe different workers: the food bonus goes to every worker,
+    # the economic war bonus (from May 2023) only to the public sector.
+    basket["wages_food"] = _basket_old / basket["food_old"]
+    basket["wages_public"] = (_basket_old / basket["total_old"]).where(basket["total_old"] > basket["food_old"])
     basket["label"] = pd.to_datetime(basket["month"]).dt.strftime("%b %Y")
     latest = basket.iloc[-1]
 
@@ -162,7 +165,7 @@ def _(basket, dollars, latest, mo, tiles):
             (f"{first['wages_base']:.1f} → {latest['wages_base']:,.0f}", f"minimum wages per month of a family's food, {first['label']} → {latest['label']}"),
             (f"{minutes:.0f} minutes", f"of a family's food paid for by a month's base wage, {latest['label']}"),
             (dollars(latest["base_old"] / latest["rate_old"]), f"the base wage, Bs 130 (bolívares), in dollars, {latest['label']}"),
-            (f"{dollars(latest['total_old'] / latest['rate_old'])} vs {dollars(latest['basket_usd'])}", f"wage plus bonuses vs the food basket, {latest['label']}"),
+            (f"{dollars(latest['total_old'] / latest['rate_old'])} vs {dollars(latest['basket_usd'])}", f"public-sector pay with every bonus vs the food basket, {latest['label']}"),
         ]
     )
     return first, minutes
@@ -192,17 +195,28 @@ def _(mo):
 
 @app.cell
 def _(T, alt, basket, frame, hover_rule, pd, show):
-    _long = basket.melt(id_vars=["end", "label"], value_vars=["wages_base", "wages_total"], var_name="kind", value_name="wages").dropna()
-    _names = {"wages_base": "Base wage only", "wages_total": "Wage plus bonuses"}
+    # Leave the line open where no CENDAS report was found for more than six months, so it does not draw a path the data lacks.
+    _seg = (basket["end"].diff() > pd.Timedelta(days=200)).cumsum()
+    _long = basket.assign(seg=_seg).melt(
+        id_vars=["end", "label", "seg"], value_vars=["wages_base", "wages_food", "wages_public"], var_name="kind", value_name="wages"
+    ).dropna()
+    _names = {"wages_base": "Base wage only", "wages_food": "Plus food bonus (all workers)", "wages_public": "Plus public-sector bonus"}
     _long["kind"] = _long["kind"].map(_names)
+
+
+    def _count(v, unit):
+        return "not paid" if pd.isna(v) else (f"{v:,.1f}" if v < 10 else f"{v:,.0f}") + unit
+
+
     _wide = basket[["end", "label"]].assign(
-        base_text=basket["wages_base"].map(lambda v: f"{v:,.1f} wages" if v < 10 else f"{v:,.0f} wages"),
-        total_text=basket["wages_total"].map(lambda v: "not known" if pd.isna(v) else (f"{v:,.1f}" if v < 10 else f"{v:,.0f}") + " incomes"),
+        base_text=basket["wages_base"].map(lambda v: _count(v, " wages")),
+        food_text=basket["wages_food"].map(lambda v: "not known" if pd.isna(v) else _count(v, " incomes")),
+        public_text=basket["wages_public"].map(lambda v: _count(v, " incomes")),
     )
-    _color = alt.Color("kind:N", title=None, scale=alt.Scale(domain=list(_names.values()), range=[T.series[0], T.series[1]]))
+    _color = alt.Color("kind:N", title=None, scale=alt.Scale(domain=list(_names.values()), range=[T.series[0], T.series[2], T.series[1]]))
     _x = alt.X("end:T", title=None, axis=alt.Axis(format="%Y", tickCount=10))
     _y = alt.Y("wages:Q", title="Minimum wages needed (log scale)", scale=alt.Scale(type="log", domain=[1, 10000]), axis=alt.Axis(format=",.0f"))
-    _lines = alt.Chart(_long).mark_line(strokeWidth=2.5, point=alt.OverlayMarkDef(size=18, filled=True)).encode(x=_x, y=_y, color=_color)
+    _lines = alt.Chart(_long).mark_line(strokeWidth=2.5, point=alt.OverlayMarkDef(size=18, filled=True)).encode(x=_x, y=_y, color=_color, detail="seg:N")
     _events = pd.DataFrame(
         [{"end": pd.Timestamp("2018-08-20"), "label": "Aug 2018:\n5 zeros removed\nfrom the bolívar", "y": 8},
          {"end": pd.Timestamp("2022-03-15"), "label": "Mar 2022:\nwage frozen\nat Bs 130", "y": 58}]
@@ -215,11 +229,15 @@ def _(T, alt, basket, frame, hover_rule, pd, show):
     _end_text = alt.Chart(_ends).mark_text(align="left", dx=6, dy=-10, fontSize=12, fontWeight=600, color=T.text).encode(
         x=_x, y=_y, text=alt.Text("wages:Q", format=",.1~f")
     )
-    _rule, _pick = hover_rule(_wide, _x, "end", [alt.Tooltip("label:N", title="Month"), alt.Tooltip("base_text:N", title="Base wage only"), alt.Tooltip("total_text:N", title="Wage plus bonuses")])
+    _rule, _pick = hover_rule(
+        _wide, _x, "end",
+        [alt.Tooltip("label:N", title="Month"), alt.Tooltip("base_text:N", title=_names["wages_base"]),
+         alt.Tooltip("food_text:N", title=_names["wages_food"]), alt.Tooltip("public_text:N", title=_names["wages_public"])],
+    )
     fig_wages = frame(
         _event_rules + _event_text + _lines + _end_text + _rule,
         f"Feeding a family took {basket['wages_base'].iloc[0]:.1f} minimum wages. Now it takes {basket['wages_base'].iloc[-1]:,.0f}",
-        "Monthly minimum wages needed to buy the CENDAS family food basket",
+        ["Monthly minimum wages needed to buy the CENDAS family food basket.", "Gaps: no CENDAS report found for more than six months"],
         height=340,
     )
     show(fig_wages, "CENDAS-FVM food basket and minimum wage decrees, typed in from press reports (see Sources and caveats below)")
@@ -236,7 +254,9 @@ def _(basket, mo):
 
     Since March 2022 the base wage has stayed at Bs 130, while prices kept rising. In bolívares that is the whole story of the Base wage only line after 2022: one fixed number divided into a rising one.
 
-    The Wage plus bonuses line adds the food bonus (cestaticket; from November 2015, earlier amounts could not be sourced) and, from May 2023, the economic war bonus paid to public-sector workers. With all of them, the basket cost **{_bonus['wages_total'].min():.1f} to {_bonus['wages_total'].max():.1f}** monthly incomes (wage plus all bonuses) between May 2023 and {basket['label'].iloc[-1]}. Bonuses raise pay but do not cover the basket.
+    The two bonus lines describe different workers, so they are kept apart. The food bonus (cestaticket) goes to every worker with a formal job; the line starts in November 2015 because earlier amounts could not be sourced. From May 2023 a third line adds the economic war bonus, which only public-sector workers get. Both bonus lines drop in May 2023, when the food bonus rose to US\$40 and was fixed in dollars.
+
+    Between May 2023 and {basket['label'].iloc[-1]}, the basket cost **{_bonus['wages_food'].min():.1f} to {_bonus['wages_food'].max():.1f}** monthly incomes for a worker with the wage and the food bonus, and **{_bonus['wages_public'].min():.1f} to {_bonus['wages_public'].max():.1f}** for a public-sector worker with every bonus. Bonuses raise pay but do not cover the basket.
     """
     )
 
@@ -290,7 +310,7 @@ def _(T, alt, dollars, frame, fx, hover_rule, in_force, pd, show, wages):
     _last_text = alt.Chart(_last).mark_text(align="right", dx=-4, dy=-12, fontSize=12, fontWeight=600, color=T.text).encode(x=_x, y=_y, text="text:N")
     fig_melt = frame(
         _line + _rule + _dot + _dots + _last_text,
-        f"Half gone in {halving.median():.0f} days: {halving.notna().sum()} of {len(halving)} raises melted before the next one came",
+        f"{halving.notna().sum()} of {len(halving)} raises lost half their dollar value before the next one; those took a median of {halving.median():.0f} days",
         "Monthly base minimum wage in US dollars at the official rate, by day. Dots mark wage decrees. Log scale: each gridline is ten times the one below",
         height=330,
     )
@@ -305,7 +325,7 @@ def _(dollars, floating_from, halving, in_force, mo, pd, wages):
     _now = in_force([pd.Timestamp.today()], pd.DataFrame(index=[0])).iloc[0]
     mo.md(
         rf"""
-    Raises came fast: {len(halving)} since {floating_from:%B %Y}. {halving.notna().sum()} of them lost half their dollar value before the next one. A raise that lost half its value did so in a median of **{halving.median():.0f} days**.
+    Raises came fast: {len(halving)} since {floating_from:%B %Y}. {halving.notna().sum()} of them lost half their dollar value before the next one. A raise that lost half its value did so in a median of **{halving.median():.0f} days**. The other {halving.isna().sum()} were replaced by a new raise before they lost half, so this median describes only the raises that halved.
 
     The last base-wage raise, on 15 March 2022, set the base wage at Bs 130, worth about **\{dollars(_then['base_old'] / _then['rate_old'])}** that day. At the latest official rate in the data the same Bs 130 is worth **\{dollars(_now['base_old'] / _now['rate_old'])}**.
     """
@@ -382,9 +402,9 @@ def _(basket, mo):
 @app.cell
 def _(T, alt, basket, frame, mo, pd, pick_month, show):
     _row = basket[basket["month"] == pick_month.value].iloc[0]
+    _pays = ["Base wage only", "Plus food bonus", "Plus public-sector bonus"]
     _days = pd.DataFrame(
-        [{"pay": "Base wage only", "days": 30 / _row["wages_base"]},
-         {"pay": "Wage plus bonuses", "days": 30 / _row["wages_total"] if pd.notna(_row["wages_total"]) else None}]
+        {"pay": _pays, "days": [30 / _row[c] for c in ("wages_base", "wages_food", "wages_public")]}
     ).dropna()
 
 
@@ -398,10 +418,10 @@ def _(T, alt, basket, frame, mo, pd, pick_month, show):
 
     _days["text"] = _days["days"].map(_say)
     _x = alt.X("days:Q", title="Days of food for a family of five", scale=alt.Scale(domain=[0, 30], clamp=True))
-    _y = alt.Y("pay:N", title=None, sort=["Base wage only", "Wage plus bonuses"])
+    _y = alt.Y("pay:N", title=None, sort=_pays)
     _month = alt.Chart(pd.DataFrame({"days": [30]})).mark_bar(color=T.grid, height=18).encode(x=_x)
     _bars = alt.Chart(_days).mark_bar(height=18, cornerRadiusEnd=3).encode(
-        x=_x, y=_y, color=alt.Color("pay:N", legend=None, scale=alt.Scale(domain=["Base wage only", "Wage plus bonuses"], range=[T.series[0], T.series[1]])),
+        x=_x, y=_y, color=alt.Color("pay:N", legend=None, scale=alt.Scale(domain=_pays, range=[T.series[0], T.series[2], T.series[1]])),
         tooltip=[alt.Tooltip("pay:N", title="Pay"), alt.Tooltip("text:N", title="Covers")],
     )
     _text = alt.Chart(_days).mark_text(align="left", dx=6, fontSize=12, fontWeight=600, color=T.text).encode(
@@ -412,7 +432,7 @@ def _(T, alt, basket, frame, mo, pd, pick_month, show):
         _grey + _bars + _text,
         f"{_row['label']}: a month on the base wage fed a family for {_say(30 / _row['wages_base'])}",
         "Grey bar: a 30-day month. The basket is the monthly cost of food for a family of five",
-        height=110,
+        height=55 * len(_days),
     )
     mo.vstack([show(_fig, "CENDAS-FVM; minimum wage decrees"), mo.md(f"CENDAS figure for {_row['label']}: [source]({_row['source_url']}).")])
 
@@ -444,14 +464,15 @@ def _(mo):
                 r"""
     #### Sources
 
-    - **Minimum wage table.** No ready-made wage series exists. The table (`public/minimum_wage.csv`) was typed in by hand from Gaceta Oficial decrees as reported by the press, law firms (KPMG, Forvis Mazars, Littler) and Wikipedia. Each row has its source URL and a confidence flag. No source states the food bonus amounts before November 2015, so "wage plus bonuses" starts then. The 2023-2026 bonus steps are announcements; only the 2023 one was found in the Gaceta Oficial. The US\$190 step is dated by its first payment, 13 March 2026.
+    - **Minimum wage table.** No ready-made wage series exists. The table (`public/minimum_wage.csv`) was typed in by hand from Gaceta Oficial decrees as reported by the press, law firms (KPMG, Forvis Mazars, Littler) and Wikipedia. Each row has its source URL and a confidence flag. No source states the food bonus amounts before November 2015, so "wage plus bonuses" starts then. The 2023-2026 bonus steps are announcements; only the 2023 one was found in the Gaceta Oficial. The US\$190 step is dated by its first payment, 13 March 2026. The US\$240 step is dated by its announcement, 30 April 2026, so April 2026 counts it; the date of its first payment was not found.
     - **Food basket.** CENDAS-FVM's Canasta Alimentaria Familiar, the monthly cost of about 60 foods for a family of five (57 in 2013, 58 in 2016). It is food only; CENDAS's wider basket (Canasta Básica Familiar) adds services and other goods, and headlines often mix the two. The table (`public/food_basket_cendas.csv`) was typed in from press reports of CENDAS releases, because the CENDAS website could not be opened. Two values (December 2014, June 2015) are the food part of the wider basket, matched to the food basket through later CENDAS figures. No figure from CENDA, a different organisation, is used. In March 2022 the source's headline and body disagree (US\$417.16 vs 471.16); 471.16 is used.
     - **Dollar values.** The official rate (FRED `DEXVZUS`, via [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data)). The street rate was higher for most of these years, so dollar values here are, if anything, too generous. Before February 2018 the official rate barely moved: about Bs 4.29 a dollar until February 2013, 6.28 until March 2016 and about 10 until February 2018 (visible in the FRED series itself). Section 2 starts after that.
 
     #### Method and checks
 
     - **Wages needed.** The basket's cost divided by the wage decree in force on the last day of that month. Where CENDAS gave a bolívar figure, both are in bolívares and no exchange rate is used. Where it gave only a dollar figure (most months from 2022), the wage is converted at the official rate on the last day of the month, so the count can differ from CENDAS's own by a few percent. The notebook checks its counts against the ones CENDAS publishes, and all but four agree within 6%. In August 2016, February 2018 and April 2018 CENDAS divided by the next month's raise. In October 2020 CENDAS kept the old wage (Bs 400,000), because the raise to Bs 1,200,000 was paid without a published decree. This story counts the raise from October 2020, when it applied retroactively. Some reports date it 1 November.
-    - **Wage plus bonuses** is the most a minimum-wage worker could receive, not what a typical private-sector worker gets.
+    - **One earner, one family.** "Wages needed" sets one worker's pay against the food of a family of five, as CENDAS does. Many households have more than one earner, so a household's position can be better than the count suggests.
+    - **The bonus lines.** "Plus food bonus" is what any formally employed minimum-wage worker should get. "Plus public-sector bonus" is the most a minimum-wage worker could receive, not what a typical private-sector worker gets.
     - **Currencies.** Amounts are in the bolívar of the day: bolívar fuerte (to August 2018), bolívar soberano (to September 2021), bolívar digital (since). The notebook converts all of them to pre-2008 bolívares before dividing, as in the [Fourteen zeros](../bolivar-14-zeros/) story.
 
     #### Open items
