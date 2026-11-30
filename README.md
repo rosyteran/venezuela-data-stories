@@ -1,15 +1,17 @@
 # Venezuela data stories
 
-Six data stories on how economic mismanagement changed daily life in Venezuela: the bolívar lost 14 zeros in three cuts, the oil money vanished, a month of minimum wage now buys about 9 minutes of food, in 2018 four inflation figures for the same year were more than ten times apart, that year a dollar cost about 26,700 times more on the street than at the official rate, and from 2013 to 2020 the economy shrank by about three quarters, more than Syria's in its civil war. Each story is a notebook that draws its charts from public data collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data) and cites its numbers to sources. **[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)** · **[Léalas en español →](https://rosyteran.github.io/venezuela-data-stories/es/)**
+Six data stories, in English and Spanish, on how economic mismanagement changed daily life in Venezuela. Each one is an interactive notebook that runs in your browser, draws its charts from public data (much of it collected by [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data)) and cites every number to a source.
+
+**[Read them in your browser →](https://rosyteran.github.io/venezuela-data-stories/)** · **[Léalas en español →](https://rosyteran.github.io/venezuela-data-stories/es/)**
 
 | Story | Question | Read it | Other versions | Status |
 |---|---|---|---|---|
-| [Fourteen zeros](#fourteen-zeros) | Venezuela removed 14 zeros from the bolívar in 2008, 2018 and 2021. Why did the zeros keep coming back? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/bolivar-14-zeros/) | [Static notebook](bolivar-14-zeros/bolivar-14-zeros.ipynb)  [run locally](#run-the-stories) | Done, [fact-checked](reports/Bol%C3%ADvar%20story%20fact%20check.md) (a few open items) |
-| [The most oil on Earth](#the-most-oil-on-earth-and-almost-none-of-it-pumped) | Venezuela has the world's largest oil reserves. Why did its oil money vanish, and what did that do to its people? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/) | [Static notebook](oil-collapse/oil-collapse.ipynb)  [Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/oil_story.md) (a few open items) |
-| [A month of work, nine minutes of food](#a-month-of-work-nine-minutes-of-food) | In 2013, about two minimum wages fed a family for a month. By 2026 it took five thousand. How did a wage lose a race with a bag of groceries? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/wage-vs-basket/) | none | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/wage_story.md) (a few open items) |
-| [Four inflation numbers for one year](#four-inflation-numbers-for-one-year) | In 2018 the central bank said 130,060%, the IMF 929,790%, the National Assembly 833,997% and Steve Hanke 80,000%. Who do you believe? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/four-inflation-numbers/) | none | Draft, [sources and checks](research_notes/Four%20inflation%20numbers%20November%202026/sources_and_checks.md) (two figures low-confidence) |
-| [The dollar with two prices](#the-dollar-with-two-prices) | Venezuela fixed the price of a dollar in 2003, and the street set its own. How far apart did the two prices drift? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/street-dollar/) | none | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/street_dollar_snapshots.md) (a few open items) |
-| [Worse than a war](#worse-than-a-war) | Venezuela's economy shrank more than in the Great Depression or in a civil war. Where did it go? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/worse-than-war/) | none | Draft, [sources and checks](research_notes/Worse%20than%20a%20war%20November%202026/sources_and_checks.md) (a few open items) |
+| [Fourteen zeros](#fourteen-zeros) | Venezuela removed 14 zeros from the bolívar in 2008, 2018 and 2021. Why did the zeros keep coming back? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/bolivar-14-zeros/) | [Español](https://rosyteran.github.io/venezuela-data-stories/bolivar-14-zeros/es/) · [static notebook](bolivar-14-zeros/bolivar-14-zeros.ipynb) · [run locally](#run-the-stories) | Done, [fact-checked](reports/Bol%C3%ADvar%20story%20fact%20check.md) (a few open items) |
+| [The most oil on Earth](#the-most-oil-on-earth-and-almost-none-of-it-pumped) | Venezuela has the world's largest oil reserves. Why did its oil money vanish, and what did that do to its people? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/) | [Español](https://rosyteran.github.io/venezuela-data-stories/oil-collapse/es/) · [static notebook](oil-collapse/oil-collapse.ipynb) · [Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/oil_story.md) (a few open items) |
+| [A month of work, nine minutes of food](#a-month-of-work-nine-minutes-of-food) | In 2013, about two minimum wages fed a family for a month. By 2026 it took five thousand. How did a wage lose a race with a bag of groceries? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/wage-vs-basket/) | [Español](https://rosyteran.github.io/venezuela-data-stories/wage-vs-basket/es/) | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/wage_story.md) (a few open items) |
+| [Four inflation numbers for one year](#four-inflation-numbers-for-one-year) | In 2018 the central bank said 130,060%, the IMF 929,790%, the National Assembly 833,997% and Steve Hanke 80,000%. Who do you believe? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/four-inflation-numbers/) | [Español](https://rosyteran.github.io/venezuela-data-stories/four-inflation-numbers/es/) | Draft, [sources and checks](research_notes/Four%20inflation%20numbers%20November%202026/sources_and_checks.md) (two figures low-confidence) |
+| [The dollar with two prices](#the-dollar-with-two-prices) | Venezuela fixed the price of a dollar in 2003, and the street set its own. How far apart did the two prices drift? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/street-dollar/) | [Español](https://rosyteran.github.io/venezuela-data-stories/street-dollar/es/) | Done, [fact-checked](research_notes/Story%20fact%20check%20November%202026/street_dollar_snapshots.md) (a few open items) |
+| [Worse than a war](#worse-than-a-war) | Venezuela's economy shrank more than in the Great Depression or in a civil war. Where did it go? | [Interactive story](https://rosyteran.github.io/venezuela-data-stories/worse-than-war/) | [Español](https://rosyteran.github.io/venezuela-data-stories/worse-than-war/es/) | Done, [fact-checked](research_notes/Worse%20than%20a%20war%20November%202026/sources_and_checks.md) (two open items) |
 
 ## Fourteen zeros
 
@@ -36,8 +38,7 @@ A cut, or redenomination, removes zeros from the currency. Venezuela cut 3 zeros
 
 **Behind the story:** [research report](reports/Bol%C3%ADvar%20redenominations%2014%20zeros.md) with a source for every number, its [research notes](research_notes/Bol%C3%ADvar%20redenominations%2014%20zeros/), and a [fact check](reports/Bol%C3%ADvar%20story%20fact%20check.md) that re-checked every claim and lists the few figures that could not be verified.
 
-> [!NOTE]
-> The exchange rate is the official rate (FRED series `DEXVZUS`). The street rate was often much higher, so these numbers understate the loss. The comparison with other countries is entered by hand from the research notes.
+**About the data:** The exchange rate is the official rate (FRED series `DEXVZUS`). The street rate was often much higher, so these numbers understate the loss. The comparison with other countries is entered by hand from the research notes.
 
 ## The most oil on Earth, and almost none of it pumped
 
@@ -63,8 +64,7 @@ Venezuela has the largest proven oil reserves in the world. In 2013 the oil it p
 
 **Behind the story:** the [research notes](research_notes/Venezuela%20data%20story%20ideas/oil_gdp_corruption.md) on oil, GDP and corruption.
 
-> [!NOTE]
-> Every claim was checked against its source on 29 November 2026 ([notes](research_notes/Story%20fact%20check%20November%202026/oil_story.md)). A few items stay open, such as a possible revision in EIA's output series. The oil value is output times the Brent price, an upper bound rather than revenue. UNHCR's migration count is charted from 2018 because a new category starts that year.
+**About the data:** Every claim was checked against its source on 29 November 2026 ([notes](research_notes/Story%20fact%20check%20November%202026/oil_story.md)). A few items stay open, such as a possible revision in EIA's output series. The oil value is output times the Brent price, an upper bound rather than revenue. UNHCR's migration count is charted from 2018 because a new category starts that year.
 
 ## A month of work, nine minutes of food
 
@@ -89,8 +89,7 @@ Every month CENDAS-FVM, the research centre of Venezuela's teachers' federation,
 
 **Behind the story:** a [fact check](research_notes/Story%20fact%20check%20November%202026/wage_story.md) that re-opened the source of every row and claim, with the [per-fact evidence](research_notes/Story%20fact%20check%20November%202026/wage_story_evidence/).
 
-> [!NOTE]
-> No ready-made wage or basket series exists. Both tables ([minimum_wage.csv](wage-vs-basket/public/minimum_wage.csv), [food_basket_cendas.csv](wage-vs-basket/public/food_basket_cendas.csv)) were typed in from decrees and press reports. Every row has a source URL, a confidence flag and a `fact_check` result. Food bonus amounts before November 2015 could not be sourced and were removed. No CENDAS report was found for May to December 2025.
+**About the data:** No ready-made wage or basket series exists. Both tables ([minimum_wage.csv](wage-vs-basket/public/minimum_wage.csv), [food_basket_cendas.csv](wage-vs-basket/public/food_basket_cendas.csv)) were typed in from decrees and press reports. Every row has a source URL, a confidence flag and a `fact_check` result. Food bonus amounts before November 2015 could not be sourced and were removed. No CENDAS report was found for May to December 2025.
 
 ## Four inflation numbers for one year
 
@@ -117,8 +116,7 @@ In 2018 Venezuela's central bank published no inflation figures, and four others
 
 **Behind the story:** the [sources and checks](research_notes/Four%20inflation%20numbers%20November%202026/sources_and_checks.md), with every figure's evidence and the claims that were refuted.
 
-> [!NOTE]
-> The 2018 figures were typed in by hand into [inflation_2018_figures.csv](four-inflation-numbers/public/inflation_2018_figures.csv), one row per figure with a source URL and a confidence flag. Two are low-confidence: the IMF's 929,790% (one source, Wikipedia citing The Wall Street Journal) and Hanke's 80,000% (the article could not be opened). The central bank's basis is inferred from the IMF's matching figures. vzdata's monthly series starts in 2023, so 2018 cannot be rebuilt month by month.
+**About the data:** The 2018 figures were typed in by hand into [inflation_2018_figures.csv](four-inflation-numbers/public/inflation_2018_figures.csv), one row per figure with a source URL and a confidence flag. Two are low-confidence: the IMF's 929,790% (one source, Wikipedia citing The Wall Street Journal) and Hanke's 80,000% (the article could not be opened). The central bank's basis is inferred from the IMF's matching figures. vzdata's monthly series starts in 2023, so 2018 cannot be rebuilt month by month.
 
 ## The dollar with two prices
 
@@ -140,12 +138,11 @@ Venezuela's government fixed the price of a dollar in February 2003, and for fif
 
 | | | |
 |---|---|---|
-| [<img src="street-dollar/charts/01-street-vs-official.png" width="260" alt="In January 2018 a dollar cost about 26,730 times more on the street">](street-dollar/charts/01-street-vs-official.png)<br>1. Twenty-three years in one ratio | [<img src="street-dollar/charts/02-menu-of-dollars.png" width="260" alt="The government had several official prices for a dollar. The street paid more than any of them">](street-dollar/charts/02-menu-of-dollars.png)<br>2. A menu of dollars | [<img src="street-dollar/charts/03-street-premium.png" width="260" alt="The street premium fell to a few percent in 2023, then came back">](street-dollar/charts/03-street-premium.png)<br>4. The gap closes, then comes back |
+| [<img src="street-dollar/charts/01-street-vs-official.png" width="260" alt="In January 2018 a dollar cost about 26,730 times more on the street">](street-dollar/charts/01-street-vs-official.png)<br>1. Twenty-three years in one ratio | [<img src="street-dollar/charts/02-menu-of-dollars.png" width="260" alt="The government had several official prices for a dollar. The street paid more than any of them">](street-dollar/charts/02-menu-of-dollars.png)<br>2. A menu of dollars | [<img src="street-dollar/charts/03-street-premium.png" width="260" alt="The street premium fell to a few percent in 2023, then came back">](street-dollar/charts/03-street-premium.png)<br>3. The gap closes, then comes back |
 
 **Behind the story:** a [research report](reports/Venezuela%20street%20dollar%20rate.md) on every source of the street rate, and fact checks of the [street prices](research_notes/Story%20fact%20check%20November%202026/street_dollar_snapshots.md) and the [exchange-control timeline](research_notes/Story%20fact%20check%20November%202026/street_dollar_timeline.md).
 
-> [!NOTE]
-> No free daily history of the street rate exists. Every street price ([street_snapshots.csv](street-dollar/public/street_snapshots.csv)) and official rate change ([fx_timeline.csv](street-dollar/public/fx_timeline.csv)) was typed in from a press report, with its URL, the quoted passage and a check status. Trackers measured the street price in different ways, so the story shows each report as its own dot. There is no street price for 2005.
+**About the data:** No free daily history of the street rate exists. Every street price ([street_snapshots.csv](street-dollar/public/street_snapshots.csv)) and official rate change ([fx_timeline.csv](street-dollar/public/fx_timeline.csv)) was typed in from a press report, with its URL, the quoted passage and a check status. Trackers measured the street price in different ways, so the story shows each report as its own dot. There is no street price for 2005.
 
 ## Worse than a war
 
@@ -158,7 +155,7 @@ Venezuela's economy lost about three quarters of its size between 2013 and 2020,
 **Key findings**
 
 - By 2020 Venezuela's real GDP was about 75% below 2013 on the IMF's growth rates, and 74% on the World Bank's series. The US fell about 26% from 1929 to 1933; Syria's deepest point in its civil war was about 55% below 2010.
-- The largest corruption amount has no verdict: prosecutors put the PDVSA-Cripto damage at $21 billion. Cases closed by a guilty plea are smaller, such as the national treasurer's more than $1 billion in bribes.
+- The largest corruption amount has no verdict: prosecutors put the PDVSA-Cripto damage at $21 billion, and the state attorney's office later raised it to $23 billion. Cases closed by a guilty plea are smaller, such as the national treasurer's more than $1 billion in bribes.
 - Installed generating capacity grew from 31.6 GW (2013) to 34.4 GW (2019) while the average power produced fell from 15.4 to 9.7 GW.
 - On 7 March 2019 the blackout left only 2% of the country connected to the internet (NetBlocks). Oil output fell from 1,271 to 905 thousand barrels a day between January and March 2019 (EIA), after US sanctions on PDVSA and then the blackouts.
 - At the IMF's projected growth, the economy would be back to its 2013 size only around 2041.
@@ -172,8 +169,7 @@ Venezuela's economy lost about three quarters of its size between 2013 and 2020,
 
 **Behind the story:** the [sources and checks](research_notes/Worse%20than%20a%20war%20November%202026/sources_and_checks.md), with every figure's evidence and the claims that were refuted.
 
-> [!NOTE]
-> The "88%" fall often attributed to the IMF could not be traced to any IMF series, so the story uses the IMF's and the World Bank's own data. The corruption amounts measure different things (bribes, laundered funds, alleged damage) and are not added up; each row of [corruption_ledger.csv](worse-than-war/public/corruption_ledger.csv) has its source and legal status. Some DOJ pages could only be read through search snippets or other outlets, and some NetBlocks times are approximate.
+**About the data:** The "88%" fall often attributed to the IMF could not be traced to any IMF series, so the story uses the IMF's and the World Bank's own data. The corruption amounts measure different things (bribes, laundered funds, alleged damage) and are not added up; each row of [corruption_ledger.csv](worse-than-war/public/corruption_ledger.csv) has its source and legal status. Some NetBlocks times are approximate.
 
 ## Repository layout
 
@@ -207,6 +203,8 @@ worse-than-war/
 pages/index.html           home page of the browser apps
 pages/es/index.html        Spanish home page
 .github/workflows/pages.yml  builds the browser apps on every push to main
+.github/workflows/checks.yml runs every story, English and Spanish, on each pull request and push to main
+LICENSE, LICENSE-CC-BY-4.0  the two licences (see Licence)
 reports/                   research reports and fact checks, one per topic
 research_notes/            cited notes behind each report
 ```
@@ -215,11 +213,9 @@ research_notes/            cited notes behind each report
 
 **In your browser:** open [the stories site](https://rosyteran.github.io/venezuela-data-stories/). Each story runs as an interactive marimo app, with Python running in your browser (WebAssembly). Hover over any chart for exact values; the bolívar story has a savings calculator and the oil story a recovery slider. It needs no install or login. The first load takes about a minute.
 
-**Wage and inflation stories:** browser only; they have no static notebook.
+**Oil story in Colab:** [open it in Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) and choose *Runtime → Run all*. It loads its data from GitHub, so it needs no setup.
 
-**Oil story:** [open it in Colab](https://colab.research.google.com/github/rosyteran/venezuela-data-stories/blob/main/oil-collapse/oil-collapse.ipynb) and choose *Runtime → Run all*. It loads its data from GitHub, so it needs no setup.
-
-**Bolívar story:** it runs locally. You need [uv](https://docs.astral.sh/uv/). The notebook reads its data from `venezuela-in-data`, so clone both repos into this layout:
+**Any story on your computer:** you need [uv](https://docs.astral.sh/uv/). The stories load their data with `vzdata` from [venezuela-in-data](https://github.com/rosyteran/venezuela-in-data), so clone both repos into this layout:
 
 ```bash
 mkdir venezuela && cd venezuela
@@ -227,14 +223,13 @@ git clone https://github.com/rosyteran/venezuela-in-data ai-finance-projects/ven
 git clone https://github.com/rosyteran/venezuela-data-stories data-stories
 cd data-stories/bolivar-14-zeros
 
-# live marimo notebook
-uv run --project ../../ai-finance-projects/venezuela-in-data --with marimo --with altair marimo edit bolivar-14-zeros.py
-# or JupyterLab
+# live marimo notebook; works the same in any story folder, and <story>-es.py is the Spanish version
+uv run --project ../../ai-finance-projects/venezuela-in-data --with 'marimo>=0.26' --with altair marimo edit bolivar-14-zeros.py
+# or the static Bolívar notebook in JupyterLab
 uv run --project ../../ai-finance-projects/venezuela-in-data --with jupyter jupyter lab bolivar-14-zeros.ipynb
 ```
 
-> [!TIP]
-> To refresh the data first, run `uv run vzdata all` inside `ai-finance-projects/venezuela-in-data`.
+To refresh the data first, run `uv run vzdata all` inside `ai-finance-projects/venezuela-in-data`.
 
 ## Sources
 
@@ -254,3 +249,7 @@ uv run --project ../../ai-finance-projects/venezuela-in-data --with jupyter jupy
 - Internet connectivity in March 2019: [NetBlocks](https://netblocks.org/reports/slow-recovery-as-venezuela-power-outage-approaches-4th-day-GXADaLBg) reports, typed into [connectivity_march_2019.csv](worse-than-war/public/connectivity_march_2019.csv)
 - Corruption cases: court documents and press reports, one source per row in [corruption_ledger.csv](worse-than-war/public/corruption_ledger.csv); [Transparency International CPI](https://www.transparency.org/en/countries/venezuela)
 - Decrees, dates and effects on people: listed with links in each report and its research notes
+
+## Licence
+
+The code (notebook cells, `scripts/`, `pages/` and `.github/`) is under the [MIT licence](LICENSE). The story text, charts and hand-typed data files are under [CC BY 4.0](LICENSE-CC-BY-4.0): reuse them with credit to Rosany Straub and a link to this repository. Data downloaded from the IMF, the World Bank, FRED, the EIA and the other sources above stays under each source's own terms.
