@@ -22,6 +22,32 @@ def _(mo):
     """)
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    # Fact check of the published page, 30 Nov 2026: 57 claims checked against the data files and their sources.
+    _chips = [("48", "verificadas", "#1a7f37"), ("6", "corregidas", "#bf8700"), ("2", "sin respaldo, reescritas", "#cf222e"), ("1", "no verificable", "#6e7781")]
+    _chip_html = "".join(
+        f'<span style="display:inline-flex;gap:0.35rem;align-items:baseline;padding:0.2rem 0.6rem;border-radius:999px;'
+        f'border:1px solid {c};color:{c};font-size:0.85rem"><b>{n}</b>{label}</span>'
+        for n, label, c in _chips
+    )
+    _changes = [
+        "Declaraciones de culpabilidad: el texto decía tres casos; el gráfico muestra cuatro. Se añade la Operación Money Flight (1.200 millones de dólares).",
+        "Datos del Banco Central: no dejó simplemente de publicar en 2018. Los datos divulgados en 2019 llegaban hasta 2018, y en abril de 2026 publicó solo tasas de crecimiento.",
+        "PDVSA-Cripto: la fiscalía dijo 21.000 millones de dólares y luego la Procuraduría lo elevó a 23.000 millones; ahora se dan ambas cifras. Ya no se nombra al regulador de criptoactivos, porque la fuente citada no lo nombra.",
+        "Apagón de marzo de 2019: \"los 23 estados\" pasa a \"la mayoría de los 23 estados\", y la hora de las 4:56 p. m. ahora cita su fuente.",
+        "Lecturas de internet: el 11 de marzo eran 76 horas de apagón, no \"el cuarto día\"; la lectura de 63% del 12 de marzo fue en la tarde en Venezuela, como ya decía esta versión.",
+        "Redacción ajustada: EE. UU. \"volvió a\" (no \"superó\") su nivel de 1929 en 1936, por 0,3%; el 74% de la CEPAL es de 2020; las causas del apagón y la declaración de Alex Saab siguen las palabras de las fuentes.",
+        "Sin verificar: los puntajes de Transparencia Internacional de 2012, 2016 y 2020 vienen de la copia de Our World in Data y no se contrastaron con Transparencia Internacional.",
+    ]
+    _items = "".join(f"<li>{c}</li>" for c in _changes)
+    mo.Html(
+        '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin:0.25rem 0 0.5rem">'
+        f'<span style="font-size:0.85rem;opacity:0.75">Verificación, 30 nov 2026:</span>{_chip_html}</div>'
+        f'<details style="font-size:0.85rem;opacity:0.85"><summary>Qué cambió</summary><ul>{_items}</ul></details>'
+    )
+
+
 @app.cell
 async def _(mo):
     # Setup: load vzdata's chart colors and the data. Hidden in the app.
@@ -255,11 +281,11 @@ def _(at, gdp, low, mo):
         rf"""
     Las guerras rompen las economías rápido. Libia perdió la mitad de su producción en 2011, el primer año de su guerra civil. Yemen perdió {100 - at('Yemen, civil war', 2015):.0f}% en 2015 y Ucrania {100 - at('Ukraine, Russian invasion', 2022):.0f}% en 2022.
 
-    La caída de Venezuela empezó más lenta y no se detuvo. La producción se contrajo durante {_shrinking} años seguidos, {-_g.loc[2019]:.0f}% solo en 2019 y {-_g.loc[2020]:.0f}% solo en 2020. En 2020 la economía era **{100 - _ven:.0f}%** más pequeña que en 2013 según las cifras del FMI y {100 - _wb:.0f}% según las del Banco Mundial. La CEPAL, la comisión económica de la ONU para América Latina, también da 74% ([CEPAL](https://repositorio.cepal.org/bitstream/handle/11362/46504/79/PO2020_Venezuela_en.pdf)).
+    La caída de Venezuela empezó más lenta y no se detuvo. La producción se contrajo durante {_shrinking} años seguidos, {-_g.loc[2019]:.0f}% solo en 2019 y {-_g.loc[2020]:.0f}% solo en 2020. En 2020 la economía era **{100 - _ven:.0f}%** más pequeña que en 2013 según las cifras del FMI y {100 - _wb:.0f}% según las del Banco Mundial. La CEPAL, la comisión económica de la ONU para América Latina, también estimó 74% en 2020 ([CEPAL](https://repositorio.cepal.org/bitstream/handle/11362/46504/79/PO2020_Venezuela_en.pdf)).
 
-    La Gran Depresión es la referencia habitual de un desastre económico. La producción de EE. UU. cayó {100 - at('United States, Great Depression', 1933):.0f}% entre 1929 y 1933 y volvió a superar su nivel de 1929 en {_us_back}. Siete años después de 2013, la economía de Venezuela era una cuarta parte de lo que fue. Siria, en su punto más bajo en {_syr['year']}, estaba en {_syr['index']:.0f}% de su tamaño de antes de la guerra.
+    La Gran Depresión es la referencia habitual de un desastre económico. La producción de EE. UU. cayó {100 - at('United States, Great Depression', 1933):.0f}% entre 1929 y 1933 y volvió a su nivel de 1929 en {_us_back}. Siete años después de 2013, la economía de Venezuela era una cuarta parte de lo que fue. Siria, en su punto más bajo en {_syr['year']}, estaba en {_syr['index']:.0f}% de su tamaño de antes de la guerra.
 
-    El Banco Central de Venezuela dejó de publicar las cuentas nacionales en 2018, así que toda cifra posterior es una estimación. Informes de prensa citan a menudo una caída de 80% o 88% y la atribuyen al FMI. Ninguna serie del FMI da esas cifras, así que esta historia no las usa.
+    El Banco Central de Venezuela pasó años sin publicar cuentas nacionales. Los datos que divulgó en 2019 llegaban hasta 2018, y en abril de 2026 publicó solo tasas de crecimiento para los años siguientes ([Caracas Chronicles](https://www.caracaschronicles.com/2026/04/08/the-hidden-figures-in-venezuelas-latest-gdp-report/)), así que las cifras de esos años son estimaciones. Informes de prensa citan a menudo una caída de 80% o 88% y la atribuyen al FMI. Ninguna serie del FMI da esas cifras, así que esta historia no las usa.
     """
     )
 
@@ -316,9 +342,9 @@ def _(cpi, ledger, mo, num):
     _src = lambda case, name: f"[{name}]({_r.loc[case, 'source_url']})"
     mo.md(
         rf"""
-    Los tres casos que terminaron en declaraciones de culpabilidad, todos en tribunales de EE. UU., están entre los más pequeños. Alejandro Andrade, extesorero nacional, admitió haber recibido más de **1.000 millones de dólares** en sobornos y fue condenado a 10 años de prisión ({_src('Alejandro Andrade, national treasurer', 'OCCRP')}). Odebrecht, la constructora brasileña, admitió haber pagado unos 98 millones de dólares en sobornos en Venezuela ({_src('Odebrecht bribes in Venezuela', 'acuerdo de culpabilidad')}). Alex Saab, aliado del gobierno de Nicolás Maduro, se declaró culpable en septiembre de 2026 de lavar dinero de contratos para las cajas de comida subsidiada y aceptó entregar 195 millones de dólares ({_src('Alex Saab, CLAP food contracts', 'OCCRP')}).
+    Cuatro casos del gráfico incluyen declaraciones de culpabilidad, todos en tribunales de EE. UU., y ninguno supera los 1.200 millones de dólares. En la Operación Money Flight, un esquema de 1.200 millones de dólares para lavar dinero sacado de PDVSA, un exdirector ejecutivo de PDVSA y un banquero suizo estuvieron entre quienes se declararon culpables; el banquero fue condenado a 10 años ([Departamento de Justicia de EE. UU.](https://www.justice.gov/opa/pr/former-swiss-bank-executive-sentenced-prison-role-billion-dollar-international-money)). Alejandro Andrade, extesorero nacional, admitió haber recibido más de **1.000 millones de dólares** en sobornos y fue condenado a 10 años de prisión ({_src('Alejandro Andrade, national treasurer', 'OCCRP')}). Odebrecht, la constructora brasileña, admitió haber pagado unos 98 millones de dólares en sobornos en Venezuela ({_src('Odebrecht bribes in Venezuela', 'acuerdo de culpabilidad')}). Alex Saab, aliado del gobierno de Nicolás Maduro, se declaró culpable en septiembre de 2026 de lavar sobornos vinculados a los CLAP, el programa estatal de distribución de alimentos, y aceptó entregar 195 millones de dólares ({_src('Alex Saab, CLAP food contracts', 'OCCRP')}).
 
-    El monto más grande no tiene sentencia. En el caso PDVSA-Cripto se acusa a funcionarios de la petrolera estatal y del regulador de criptoactivos de entregar cargamentos de petróleo que nunca se pagaron. La fiscalía calcula el daño en **{num(_cr['amount_usd_bn'] * 1000)} millones de dólares** ([CriptoNoticias]({_cr['source_url']})). Transparencia Venezuela y Ecoanalítica estimaron 16.960 millones de dólares. El juicio comenzó en Caracas en abril de 2026.
+    El monto más grande no tiene sentencia. En el caso PDVSA-Cripto se acusa a funcionarios de la petrolera estatal y a otros de despachar petróleo cuyo pago nunca llegó al Tesoro. Al abrirse el juicio en Caracas en abril de 2026, la fiscalía calculó el daño en **{num(_cr['amount_usd_bn'] * 1000)} millones de dólares**, y luego la Procuraduría lo elevó a 23.000 millones ([CriptoNoticias]({_cr['source_url']})). Transparencia Venezuela estimó 16.960 millones de dólares.
 
     Transparencia Internacional califica a los países de 0, muy corrupto, a 100, muy limpio. La puntuación de Venezuela fue bajando durante el colapso: {_s[2012]} en 2012, {_s[2016]} en 2016, {_s[2020]} en 2020 y {_s[2025]} en 2025, cuando ocupó el puesto 180 de 182 países ([Transparencia Internacional]({cpi['source_url'].iloc[-1]})).
     """
@@ -389,7 +415,7 @@ def _(mo):
     mo.md(r"""
     ## 4. Marzo de 2019
 
-    A las 4:56 p. m. del 7 de marzo de 2019 se fue la luz en los 23 estados. El primer apagón duró hasta el 14 de marzo ([EIA](https://www.eia.gov/international/content/analysis/countries_long/venezuela)). Los ingenieros culparon a un incendio bajo las líneas de 765 kV que llevan la electricidad desde Guri y a años sin mantenimiento. El gobierno culpó a un sabotaje de EE. UU. y no presentó pruebas (informes de prensa resumidos por [Wikipedia](https://en.wikipedia.org/wiki/2019_Venezuelan_blackouts)). Hubo más apagones el 25, 29, 30 y 31 de marzo.
+    A las 4:56 p. m. del 7 de marzo de 2019 se fue la luz en la mayoría de los 23 estados del país ([Wikipedia](https://en.wikipedia.org/wiki/2019_Venezuelan_blackouts)). El primer apagón duró hasta el 14 de marzo ([EIA](https://www.eia.gov/international/content/analysis/countries_long/venezuela)). Ingenieros y fuentes de Corpoelec, la empresa eléctrica estatal, culparon a un incendio de vegetación bajo las líneas de 765 kV que llevan la electricidad desde Guri, tras años de poca inversión y mal mantenimiento. El gobierno culpó a un sabotaje de EE. UU. y no presentó pruebas (informes de prensa resumidos por Wikipedia). Hubo más apagones el 25, 29, 30 y 31 de marzo.
 
     NetBlocks, un grupo que mide la conectividad a internet, publicó lecturas durante el mes. Sin electricidad se caen las antenas de telefonía y los módems de los hogares, así que sus lecturas siguen el apagón.
     """)
@@ -429,7 +455,7 @@ def _(mo, net):
     _n = net.set_index("time_utc")["connectivity_pct"]
     mo.md(
         rf"""
-    La primera noche solo **{_n.min():.0f}%** del país estaba en línea. El 11 de marzo, el cuarto día, la conectividad había subido a {_n.loc['2019-03-11 12:50']:.0f}%. En la tarde del 12 de marzo, 119 horas después de iniciado el apagón, llegó a {_n.loc['2019-03-12 19:55']:.0f}%. El apagón del 29 de marzo la devolvió a {_n.loc['2019-03-29 23:10']:.0f}%.
+    La primera noche solo **{_n.min():.0f}%** del país estaba en línea. El 11 de marzo, 76 horas después de iniciado el apagón, la conectividad había subido a {_n.loc['2019-03-11 12:50']:.0f}%. El 12 de marzo, tras 119 horas, llegó a {_n.loc['2019-03-12 19:55']:.0f}%. El apagón del 29 de marzo la devolvió a {_n.loc['2019-03-29 23:10']:.0f}%.
     """
     )
 
@@ -508,7 +534,7 @@ def _(LAST, at, gdp, mo):
         rf"""
     La economía crece todos los años desde 2021. En {LAST} estaba en **{_now:.0f}%** de su tamaño de 2013 según las cifras del FMI. El FMI proyecta un crecimiento de {' y '.join(f"{f'{v:g}'.replace('.', ',')}% en {y}" for y, v in _g.items())}. Si el crecimiento se mantuviera en {f'{_last_rate:g}'.replace('.', ',')}% anual después de eso, la economía recuperaría su tamaño de 2013 hacia **{_back}**.
 
-    Los cortes de luz no terminaron en 2019. El Comité de Afectados por los Apagones, un grupo ciudadano, contó 192.310 fallas eléctricas de enero a noviembre de 2022 ([El Diario](https://eldiario.com/2022/12/14/casi-200-000-fallas-electricas-se-han-registrado-en-venezuela-durante-el-ano-2022/)). En la encuesta de hogares ENCOVI 2025 de la Universidad Católica Andrés Bello, 39% de los hogares dijo tener apagones todos los días, de varias horas (según reportó Infobae).
+    Los cortes de luz no terminaron en 2019. El Comité de Afectados por los Apagones, un grupo ciudadano, contó 192.310 fallas eléctricas de enero a noviembre de 2022 ([El Diario](https://eldiario.com/2022/12/14/casi-200-000-fallas-electricas-se-han-registrado-en-venezuela-durante-el-ano-2022/)). En la encuesta de hogares ENCOVI 2025 de la Universidad Católica Andrés Bello, 39% de los hogares dijo tener apagones todos los días, de varias horas ([presentación de ENCOVI 2025](https://morfema.press/wp-content/uploads/2026/05/ENCOVI-2025_presentacion_UCAB-07-05-2026.pdf)).
     """
     )
 
@@ -519,13 +545,13 @@ def _(mo):
     ## Resumen
 
     - Entre 2013 y 2020 la economía de Venezuela se redujo cerca de tres cuartas partes. EE. UU. perdió 26% en la Gran Depresión. Siria perdió 55% en el peor momento de su guerra civil.
-    - Los casos de corrupción vinculados al Estado suman miles de millones de dólares. Los que terminaron en declaración de culpabilidad son los más pequeños. El mayor, PDVSA-Cripto, con 21.000 millones de dólares, sigue en juicio.
+    - Los casos de corrupción vinculados al Estado suman miles de millones de dólares. Los cuatro casos con declaraciones de culpabilidad son de 1.200 millones de dólares o menos. El mayor, PDVSA-Cripto, con un daño de 21.000 a 23.000 millones de dólares según la fiscalía, sigue en juicio.
     - La capacidad eléctrica instalada creció mientras la electricidad producida cayó más de un tercio. En marzo de 2019 la red falló durante una semana, la conectividad a internet cayó a 2% y la producción de petróleo bajó entre 21% y 28% en un mes.
     - Al ritmo que proyecta el FMI, la economía recupera su tamaño de 2013 hacia 2041.
 
     ## Qué vigilar
 
-    - Las cifras de crecimiento del FMI y del Banco Central de Venezuela, y si el BCV vuelve a publicar las cuentas nacionales.
+    - Las cifras de crecimiento del FMI y del Banco Central de Venezuela, y si el BCV publica cuentas nacionales completas, no solo tasas de crecimiento.
     - La sentencia del caso PDVSA-Cripto y la condena de Alex Saab en Miami.
     - Las fallas eléctricas que cuenta el Comité de Afectados por los Apagones y la inversión en las plantas termoeléctricas.
     """)
